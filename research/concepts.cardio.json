@@ -1,0 +1,1348 @@
+{
+  "domain": "cardio-phys",
+  "concepts": [
+    {
+      "id": "cardiac-output-determinants",
+      "title": "Cardiac Output, Stroke Volume, and the Three Determinants (Preload, Afterload, Contractility)",
+      "category": "Hemodynamics",
+      "summary": "Cardiac output is the product of stroke volume and heart rate. Stroke volume is set by preload (LV end-diastolic volume/wall stress), afterload (the wall stress the ventricle must generate to eject, dominated by aortic pressure), and contractility (the inotropic state, independent of loading conditions). Mean arterial pressure is the product of cardiac output and total peripheral resistance, so any change in CO or SVR that is not offset by the other changes blood pressure.",
+      "keyEquations": [
+        {
+          "name": "Cardiac output",
+          "formula": "CO = SV x HR",
+          "units": "L/min = (L/beat) x (beats/min)",
+          "notes": "At very high heart rates (>~150/min in an untrained adult) diastolic filling time falls enough that SV drops and CO plateaus or falls. This is why ventricular tachycardia and rapid AF cause hypotension."
+        },
+        {
+          "name": "Fick principle",
+          "formula": "CO = VO2 / (CaO2 - CvO2)",
+          "units": "mL O2/min divided by mL O2/mL blood",
+          "notes": "Rate of O2 consumption divided by the arteriovenous O2 content difference. A widened A-V O2 difference implies low CO (extraction is increased); a narrowed A-V O2 difference implies high-output states or shunt."
+        },
+        {
+          "name": "Stroke volume and ejection fraction",
+          "formula": "SV = EDV - ESV;  EF = SV / EDV = (EDV - ESV) / EDV",
+          "units": "mL; unitless fraction",
+          "notes": "EF is an index of contractility but is load-dependent; it is falsely reassuring in mitral regurgitation, where much of the ejected volume goes backward into the low-pressure left atrium."
+        },
+        {
+          "name": "Mean arterial pressure",
+          "formula": "MAP = CO x TPR;  MAP ~ DBP + (1/3) x pulse pressure",
+          "units": "mm Hg",
+          "notes": "The 1/3 approximation assumes a resting heart rate where diastole occupies about two-thirds of the cycle. At tachycardic rates diastole shortens and MAP approaches the arithmetic mean of SBP and DBP."
+        },
+        {
+          "name": "Pulse pressure",
+          "formula": "PP = SBP - DBP;  PP is proportional to SV / arterial compliance",
+          "units": "mm Hg",
+          "notes": "Increased PP: aortic regurgitation, stiff aorta of aging (isolated systolic hypertension), hyperthyroidism, anemia, patent ductus arteriosus, obstructive sleep apnea, exercise. Decreased PP: aortic stenosis, cardiogenic shock, cardiac tamponade, advanced heart failure, hypovolemia."
+        },
+        {
+          "name": "Poiseuille resistance",
+          "formula": "R = 8 x eta x L / (pi x r^4);  Q = deltaP / R",
+          "units": "resistance in mm Hg/(mL/min) or dyn.s.cm^-5",
+          "notes": "Resistance varies with the FOURTH power of radius: halving vessel radius increases resistance 16-fold. Viscosity (eta) rises in polycythemia, hyperproteinemic states (multiple myeloma), and hereditary spherocytosis; it falls in anemia."
+        },
+        {
+          "name": "Systemic and pulmonary vascular resistance",
+          "formula": "SVR = 80 x (MAP - CVP) / CO;  PVR = 80 x (mean PAP - PCWP) / CO",
+          "units": "dyn.s.cm^-5",
+          "notes": "Omit the factor of 80 to express in Wood units (mm Hg/L/min). PVR uses PCWP because wedge pressure estimates left atrial (pulmonary venous) pressure, the downstream pressure of the pulmonary bed."
+        },
+        {
+          "name": "Laplace wall stress",
+          "formula": "sigma = (P x r) / (2h)",
+          "units": "dyn/cm^2",
+          "notes": "P = intraventricular pressure, r = chamber radius, h = wall thickness. Explains why a dilated ventricle has high wall stress and high O2 demand, and why concentric hypertrophy (increased h) normalizes wall stress in pressure overload."
+        }
+      ],
+      "facts": [
+        "Preload is best defined as end-diastolic sarcomere length; clinically it is approximated by LV end-diastolic volume, and even more loosely by LVEDP, PCWP, or CVP. Venous tone and blood volume are the dominant physiologic determinants.",
+        "Afterload for the left ventricle is dominated by aortic (systemic) diastolic pressure at the moment of valve opening, plus wall stress by Laplace; for the right ventricle it is pulmonary vascular resistance.",
+        "Contractility is the intrinsic inotropic state at any given preload and afterload; the pressure-volume loop index of contractility is the slope of the end-systolic pressure-volume relation (ESPVR, Emax).",
+        "Contractility is increased by: catecholamines acting at beta-1 receptors (Gs -> cAMP -> PKA -> phosphorylation of L-type Ca channels and phospholamban), increased intracellular calcium, decreased extracellular sodium (slows NCX extrusion), digoxin (Na/K-ATPase inhibition raises intracellular Na, so NCX extrudes less Ca).",
+        "Contractility is decreased by: beta-1 blockade, non-dihydropyridine calcium channel blockers (verapamil, diltiazem), systolic heart failure, acidosis, hypoxia/hypercapnia, class IA and IC antiarrhythmics.",
+        "Myocardial oxygen demand rises with increased contractility, afterload (wall stress), heart rate, and ventricular diameter/wall tension.",
+        "During exercise-driven tachycardia STROKE VOLUME is maintained or modestly increased, because sympathetic drive simultaneously augments contractility and venous return and offsets the shortened filling time; cardiac output therefore RISES about 4-6 fold rather than plateauing. The CO plateau/fall described above applies to pathologic tachycardia (rates >~150-180/min, ventricular tachycardia, rapid AF), where the rate rise is not accompanied by increased venous return.",
+        "Right and left ventricular outputs must be equal at steady state; a persistent mismatch produces pulmonary edema (LV output < RV output) or systemic congestion."
+      ],
+      "arrows": [
+        {
+          "scenario": "Acute hemorrhage of 15% blood volume, before compensation",
+          "changes": {
+            "bloodVolume": "decrease",
+            "preload": "decrease",
+            "sv": "decrease",
+            "co": "decrease",
+            "map": "decrease"
+          },
+          "explanation": "Loss of intravascular volume lowers mean systemic filling pressure and venous return, so end-diastolic volume falls and stroke volume falls along the Frank-Starling curve. MAP falls because CO falls faster than SVR can rise."
+        },
+        {
+          "scenario": "Acute hemorrhage of 15% blood volume, after baroreflex compensation",
+          "changes": {
+            "sympatheticTone": "increase",
+            "hr": "increase",
+            "contractility": "increase",
+            "svr": "increase",
+            "venousTone": "increase",
+            "map": "noChange",
+            "co": "decrease"
+          },
+          "explanation": "Baroreceptor unloading raises sympathetic outflow: tachycardia, increased inotropy, arteriolar constriction, and venoconstriction that mobilizes unstressed volume. MAP is defended toward normal even though cardiac output remains subnormal."
+        },
+        {
+          "scenario": "Pure alpha-1 agonist infusion (phenylephrine) in a healthy person",
+          "changes": {
+            "svr": "increase",
+            "afterload": "increase",
+            "map": "increase",
+            "venousTone": "increase",
+            "preload": "increase",
+            "hr": "decrease",
+            "co": "decrease"
+          },
+          "explanation": "Arteriolar constriction raises SVR and MAP; the rise in MAP unloads onto the baroreflex and produces vagally mediated reflex BRADYCARDIA, so cardiac output falls. Stroke volume is a net wash and is deliberately not scored here: increased afterload opposes ejection, while alpha-1 venoconstriction raises preload and the slower rate lengthens filling. The reliably tested triad is increased SVR, increased MAP, and reflex decreased heart rate."
+        },
+        {
+          "scenario": "Chronic severe anemia (high-output state)",
+          "changes": {
+            "svr": "decrease",
+            "co": "increase",
+            "sv": "increase",
+            "hr": "increase",
+            "map": "noChange"
+          },
+          "explanation": "Reduced viscosity and hypoxia-driven vasodilation lower SVR; CO rises to maintain oxygen delivery. MAP is roughly preserved because the fall in SVR is matched by the rise in CO. The A-V O2 content difference is narrowed."
+        }
+      ],
+      "pitfalls": [
+        "Preload is not the same as blood volume. A patient can be volume-overloaded yet have low LV preload (e.g., massive pulmonary embolism, tamponade, tension pneumothorax) because filling is mechanically obstructed.",
+        "Afterload is not the same as blood pressure. Aortic stenosis raises afterload dramatically while systemic arterial pressure may be normal or low, because the obstruction is at the valve.",
+        "Ejection fraction is a load-dependent index, not a pure measure of contractility. In mitral regurgitation a 'normal' EF of 55% actually signals impaired myocardium.",
+        "The MAP = DBP + 1/3 PP shortcut fails at tachycardic rates; do not apply it to a patient with HR 160.",
+        "Increasing heart rate does not linearly increase cardiac output; beyond a threshold, loss of diastolic filling time drops SV enough that CO falls."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Cardiovascular Physiology",
+        "Costanzo Physiology 7e, ch. 4 (Cardiovascular Physiology)",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 22",
+        "https://cvphysiology.com/cardiac-function/cf001"
+      ]
+    },
+    {
+      "id": "frank-starling",
+      "title": "The Frank-Starling Relationship",
+      "category": "Cardiac mechanics",
+      "summary": "Within physiologic limits, the force of ventricular contraction increases with end-diastolic fiber length. Stretching sarcomeres toward their optimal length (~2.2 micrometers) improves actin-myosin overlap AND increases myofilament calcium sensitivity, so stroke volume rises as end-diastolic volume rises. This is an intrinsic property of myocardium (no neural or humoral input required) and is the mechanism that automatically matches left ventricular output to venous return.",
+      "keyEquations": [
+        {
+          "name": "Starling relation (qualitative)",
+          "formula": "SV = f(EDV) at fixed contractility and afterload",
+          "units": "mL vs mL",
+          "notes": "The curve is steep at low volumes and plateaus at high volumes. Unlike skeletal muscle, healthy cardiac muscle operates on the ascending limb and does not truly descend; apparent decline reflects pathology."
+        },
+        {
+          "name": "Ventricular function (Starling) curve axes",
+          "formula": "y = stroke volume or cardiac output;  x = LVEDV, LVEDP, PCWP, or right atrial pressure",
+          "units": "mL/beat or L/min vs mL or mm Hg",
+          "notes": "Substituting a pressure for a volume on the x-axis is valid only if ventricular compliance is constant, which is precisely what changes in HFpEF."
+        }
+      ],
+      "facts": [
+        "Mechanism has two components: (1) improved thick-thin filament overlap at longer sarcomere length, and (2) length-dependent activation, i.e., stretch increases troponin C affinity for calcium.",
+        "Increased contractility shifts the Frank-Starling curve UP and to the LEFT: greater stroke volume at any given end-diastolic volume, and a lower end-diastolic volume for the same output.",
+        "Decreased contractility (systolic heart failure, beta blockade, verapamil, myocardial ischemia) shifts the curve DOWN and to the RIGHT.",
+        "Increased afterload shifts the curve down (less stroke volume for any preload); the failing ventricle is far more afterload-sensitive than the normal ventricle, which is why afterload reduction is a mainstay of HFrEF therapy.",
+        "The Frank-Starling mechanism explains why the two ventricles stay balanced: if RV output transiently exceeds LV output, LV filling rises and LV stroke volume automatically increases.",
+        "In chronic systolic heart failure the ventricle operates on a flattened curve far to the right; small increases in filling pressure produce little additional output but marked pulmonary congestion.",
+        "Pericardial constraint and pericardial disease (tamponade, constriction) impose a hard ceiling on end-diastolic volume, truncating the Starling curve regardless of intrinsic contractility."
+      ],
+      "arrows": [
+        {
+          "scenario": "Rapid IV crystalloid bolus in a euvolemic healthy adult",
+          "changes": {
+            "bloodVolume": "increase",
+            "preload": "increase",
+            "sv": "increase",
+            "co": "increase"
+          },
+          "explanation": "Added volume raises mean systemic filling pressure and venous return; the normal ventricle sits on the steep part of the Starling curve, so end-diastolic volume and stroke volume both rise."
+        },
+        {
+          "scenario": "Same fluid bolus in decompensated HFrEF",
+          "changes": {
+            "preload": "increase",
+            "sv": "noChange",
+            "co": "noChange",
+            "urineOutput": "decrease"
+          },
+          "explanation": "The failing ventricle operates on the flat portion of a depressed Starling curve; additional filling raises LVEDP and pulmonary capillary pressure (worsening edema) without meaningfully increasing forward stroke volume."
+        },
+        {
+          "scenario": "Dobutamine infusion in HFrEF",
+          "changes": {
+            "contractility": "increase",
+            "sv": "increase",
+            "co": "increase",
+            "preload": "decrease",
+            "myocardialO2Demand": "increase"
+          },
+          "explanation": "Beta-1 agonism shifts the Starling curve up and left, so the ventricle ejects more from a smaller end-diastolic volume; filling pressures fall while oxygen consumption rises."
+        }
+      ],
+      "pitfalls": [
+        "Healthy cardiac muscle does not have a true descending limb. A patient whose output falls with volume loading is showing pericardial constraint, ventricular interdependence, or worsening mitral regurgitation, not literal overstretch of sarcomeres.",
+        "Filling PRESSURE (PCWP, LVEDP, CVP) is a proxy for filling VOLUME only when compliance is normal. A stiff HFpEF ventricle has a high LVEDP at a normal or small EDV.",
+        "The Frank-Starling curve and the cardiac function curve of the Guyton diagram are the same relationship plotted with different axes; do not treat them as separate phenomena.",
+        "Length-dependent calcium sensitization is part of the mechanism; answering 'increased filament overlap' alone is incomplete on newer questions."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Cardiac output variables / Starling curves",
+        "Costanzo Physiology 7e, ch. 4",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 22",
+        "https://cvphysiology.com/cardiac-function/cf003"
+      ]
+    },
+    {
+      "id": "pressure-volume-loop",
+      "title": "The Left Ventricular Pressure-Volume Loop: Phases, Valve Events, and Loading Deformations",
+      "category": "Cardiac mechanics",
+      "summary": "The PV loop plots LV pressure against LV volume through one cardiac cycle, traversed counterclockwise. Its four phases are bounded by the four valve events (mitral close, aortic open, aortic close, mitral open). The area inside the loop is stroke work. The upper-left corner rides on the end-systolic pressure-volume relation (ESPVR), whose slope is contractility; the lower boundary is the end-diastolic pressure-volume relation (EDPVR), which reflects diastolic compliance.",
+      "keyEquations": [
+        {
+          "name": "Stroke work",
+          "formula": "SW = area enclosed by the PV loop ~ SV x mean aortic pressure",
+          "units": "mm Hg.mL (or joules)",
+          "notes": "Pressure work (raising the loop) is far more oxygen-costly than volume work (widening the loop). This is why aortic stenosis causes angina more readily than aortic regurgitation at comparable stroke work."
+        },
+        {
+          "name": "ESPVR (contractility)",
+          "formula": "P_es = Emax x (V_es - V0)",
+          "units": "mm Hg vs mL",
+          "notes": "Emax is the load-independent index of contractility. Steeper and left-shifted = more contractile; flatter and right-shifted = failing."
+        },
+        {
+          "name": "EDPVR (compliance)",
+          "formula": "Nonlinear exponential relation of end-diastolic pressure to end-diastolic volume",
+          "units": "mm Hg vs mL",
+          "notes": "Shifted up and to the LEFT (steeper) in a stiff, non-compliant ventricle: concentric LVH, HFpEF, restrictive cardiomyopathy, ischemia, cardiac amyloidosis."
+        }
+      ],
+      "facts": [
+        "Phase 1 - Isovolumetric contraction: begins at MITRAL VALVE CLOSURE (S1), ends at AORTIC VALVE OPENING. Both valves are shut; pressure rises steeply at constant volume. This is the period of highest myocardial oxygen consumption.",
+        "Phase 2 - Systolic ejection: aortic valve open, from aortic valve opening to AORTIC VALVE CLOSURE (S2). Volume falls from EDV to ESV. Comprises rapid ejection then reduced ejection.",
+        "Phase 3 - Isovolumetric relaxation: begins at AORTIC VALVE CLOSURE (S2), ends at MITRAL VALVE OPENING. Both valves shut; pressure falls steeply at constant volume (ESV).",
+        "Phase 4 - Ventricular filling: mitral valve open, from mitral valve opening to mitral valve closure. Comprises rapid passive filling (S3 arises here if present), diastasis/reduced filling, and atrial systole (S4 arises here if present).",
+        "The width of the loop is stroke volume; the rightmost point is EDV; the leftmost point is ESV; the top of the loop approximates peak LV systolic pressure.",
+        "INCREASED PRELOAD: the loop widens to the right. EDV increases, ESV is essentially unchanged (the loop still ends on the same ESPVR), so stroke volume and stroke work increase.",
+        "INCREASED AFTERLOAD: the aortic valve opens at a higher pressure, so the loop becomes taller and narrower. ESV increases, stroke volume falls, and EDV is unchanged on the very first beat (it rises on subsequent beats because of retained residual volume).",
+        "INCREASED CONTRACTILITY: the ESPVR rotates steeper/leftward, so ESV falls, stroke volume and EF rise, and the loop widens leftward. Preload falls on subsequent beats.",
+        "Decreased compliance (stiff ventricle) shifts the EDPVR up and left: the same EDV now generates a much higher LVEDP.",
+        "The dicrotic notch on the aortic (not LV) pressure tracing marks aortic valve closure; it does not appear on the LV pressure tracing."
+      ],
+      "arrows": [
+        {
+          "scenario": "Isolated increase in venous return (leg raise) - single-beat effect on the PV loop",
+          "changes": {
+            "preload": "increase",
+            "sv": "increase",
+            "afterload": "noChange",
+            "contractility": "noChange"
+          },
+          "explanation": "EDV shifts right while ESV stays on the same ESPVR, so the loop widens: stroke volume and stroke work increase with no change in the inotropic state."
+        },
+        {
+          "scenario": "Isolated increase in afterload (aortic clamp) - single-beat effect on the PV loop",
+          "changes": {
+            "afterload": "increase",
+            "sv": "decrease",
+            "preload": "noChange",
+            "myocardialO2Demand": "increase"
+          },
+          "explanation": "The aortic valve opens at a higher pressure and closes at a higher, larger end-systolic volume, so the loop is taller and narrower. Stroke volume falls; wall stress and oxygen demand rise."
+        },
+        {
+          "scenario": "Beta-1 agonist (isoproterenol/dobutamine) effect on the PV loop",
+          "changes": {
+            "contractility": "increase",
+            "sv": "increase",
+            "preload": "decrease",
+            "myocardialO2Demand": "increase"
+          },
+          "explanation": "The ESPVR steepens, end-systolic volume falls, and the loop widens leftward. Because the ventricle empties more completely, end-diastolic volume falls on subsequent beats."
+        },
+        {
+          "scenario": "Acute myocardial ischemia of the anterior wall",
+          "changes": {
+            "contractility": "decrease",
+            "sv": "decrease",
+            "preload": "increase",
+            "co": "decrease"
+          },
+          "explanation": "The ESPVR flattens (systolic failure) and the EDPVR steepens (ischemic diastolic stiffening, an ATP-dependent relaxation defect), so ESV rises, stroke volume falls, and filling pressures climb."
+        }
+      ],
+      "pitfalls": [
+        "Isovolumetric contraction begins at mitral valve CLOSURE (S1), not at aortic valve opening; aortic opening ENDS that phase. Reversing these is the classic PV loop error.",
+        "On the first beat only, increased afterload does not change EDV. Multi-beat steady state does raise EDV. Read the question stem for 'immediately' versus 'after several beats'.",
+        "The dicrotic notch belongs to the aortic pressure curve; students often mislabel it on the LV curve.",
+        "S3 occurs during rapid passive filling (early diastole), not during atrial contraction; S4 is the atrial kick against a stiff ventricle. S4 is impossible in atrial fibrillation.",
+        "Contractility changes ESV directly; preload changes EDV directly. Answering 'increased contractility raises EDV' inverts the causality."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Pressure-volume loops and cardiac cycle",
+        "Costanzo Physiology 7e, ch. 4",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 22",
+        "https://cvphysiology.com/cardiac-function/cf012"
+      ]
+    },
+    {
+      "id": "pv-loop-valvular-and-hf",
+      "title": "Pressure-Volume Loops in Valvular Disease and Heart Failure",
+      "category": "Cardiac mechanics / Pathophysiology",
+      "summary": "Each valve lesion and each heart-failure phenotype deforms the PV loop in a recognizable way. The two regurgitant lesions abolish one of the isovolumetric phases; the two stenotic lesions restrict a boundary of the loop. HFrEF flattens the ESPVR; HFpEF steepens the EDPVR.",
+      "keyEquations": [
+        {
+          "name": "Regurgitant fraction",
+          "formula": "RF = (total SV - forward SV) / total SV",
+          "units": "fraction",
+          "notes": "In chronic mitral or aortic regurgitation, total stroke volume is large but forward (effective) stroke volume may be normal or low."
+        }
+      ],
+      "facts": [
+        "AORTIC STENOSIS: pressure overload. The loop is TALL and NARROW; peak LV systolic pressure is markedly elevated with a systolic pressure gradient across the valve. ESV rises, stroke volume falls, isovolumetric contraction is prolonged. Concentric hypertrophy follows (sarcomeres added in parallel), which steepens the EDPVR. Classic triad: angina, syncope on exertion, heart failure; harsh crescendo-decrescendo systolic murmur radiating to the carotids with pulsus parvus et tardus.",
+        "AORTIC REGURGITATION: combined volume and pressure overload. The ISOVOLUMETRIC RELAXATION PHASE IS ABOLISHED (the loop loses its vertical LEFT border, the limb at ESV) because the aortic valve never fully closes, so the ventricle begins filling from the aorta the instant LV pressure falls below aortic pressure. The loop is very WIDE with markedly increased EDV and increased total stroke volume. Aortic diastolic pressure falls, so pulse pressure widens (water-hammer/Corrigan pulse, head bobbing, Quincke pulses). Eccentric hypertrophy (sarcomeres in series).",
+        "MITRAL REGURGITATION: volume overload with reduced effective afterload. The ISOVOLUMETRIC CONTRACTION PHASE IS ABOLISHED because blood escapes into the left atrium as soon as LV pressure exceeds LA pressure. The loop loses its vertical RIGHT border (the isovolumetric contraction limb at EDV), shifts right, and ESV is LOW (the ventricle unloads into a low-pressure chamber). Total stroke volume rises but forward stroke volume falls. Holosystolic blowing murmur radiating to the axilla; large LA v wave.",
+        "MITRAL STENOSIS: impaired LV filling. The loop is SMALL and shifted LEFT; EDV and stroke volume are reduced, LV systolic pressure is normal or low, and the LV is generally spared. The left atrium is the chamber under pressure: elevated LA pressure and PCWP with a diastolic transmitral gradient, causing pulmonary congestion, atrial fibrillation, and eventually pulmonary hypertension and right heart failure. Opening snap followed by a mid-diastolic rumble; shorter A2-to-opening-snap interval means more severe stenosis.",
+        "HFrEF (systolic dysfunction): the ESPVR is FLATTENED and shifted RIGHT. ESV rises markedly, EDV rises, stroke volume and ejection fraction fall (EF <= 40%). The loop is narrow, shifted right, and shorter (peak systolic pressure is often reduced). Eccentric remodeling; S3 gallop.",
+        "HFpEF (diastolic dysfunction): the EDPVR is shifted UP and LEFT (stiff, non-compliant ventricle). EDV is normal or small but LVEDP is high; stroke volume is normal or reduced; ejection fraction is preserved (>= 50%). The loop is narrow and shifted LEFT and TALL. Associated with hypertension, concentric LVH, aging, restrictive/infiltrative disease; S4 gallop.",
+        "In chronic compensated MR, ejection fraction overestimates myocardial function; an EF that has fallen below about 60% already indicates significant LV dysfunction and is a surgical trigger."
+      ],
+      "arrows": [
+        {
+          "scenario": "Severe chronic aortic stenosis",
+          "changes": {
+            "afterload": "increase",
+            "sv": "decrease",
+            "co": "decrease",
+            "myocardialO2Demand": "increase",
+            "preload": "increase"
+          },
+          "explanation": "Fixed outflow obstruction imposes a huge pressure load; the tall narrow loop means high wall stress and high oxygen demand while forward output falls. Concentric hypertrophy raises LVEDP and predisposes to subendocardial ischemia and exertional angina even with normal coronaries."
+        },
+        {
+          "scenario": "Acute severe mitral regurgitation (ruptured papillary muscle after inferior MI)",
+          "changes": {
+            "preload": "increase",
+            "afterload": "decrease",
+            "co": "decrease",
+            "map": "decrease",
+            "adh": "increase",
+            "sympatheticTone": "increase"
+          },
+          "explanation": "The unprepared, non-compliant left atrium cannot accommodate the regurgitant volume, so LA and pulmonary venous pressures spike and flash pulmonary edema develops. Total stroke volume rises but forward output and blood pressure fall, triggering neurohormonal activation."
+        },
+        {
+          "scenario": "Chronic severe aortic regurgitation",
+          "changes": {
+            "preload": "increase",
+            "sv": "increase",
+            "co": "noChange",
+            "afterload": "increase"
+          },
+          "explanation": "Regurgitant flow during diastole markedly raises EDV; total stroke volume rises so forward output is initially maintained. The dilated ventricle has a large radius, so by Laplace wall stress (afterload) is elevated despite the low aortic diastolic pressure. Vasodilators reduce the regurgitant fraction."
+        },
+        {
+          "scenario": "Mitral stenosis with new-onset rapid atrial fibrillation",
+          "changes": {
+            "hr": "increase",
+            "preload": "decrease",
+            "sv": "decrease",
+            "co": "decrease"
+          },
+          "explanation": "Tachycardia shortens diastole, which is exactly when the stenotic valve must fill the ventricle, and loss of the atrial kick removes a filling contribution the stenotic valve depends on. LA pressure rises acutely and the patient decompensates into pulmonary edema."
+        },
+        {
+          "scenario": "HFpEF with hypertensive urgency",
+          "changes": {
+            "afterload": "increase",
+            "preload": "increase",
+            "sv": "decrease",
+            "co": "decrease"
+          },
+          "explanation": "A stiff ventricle on a steep EDPVR translates a small volume increase into a large rise in LVEDP; the increased afterload further impairs ejection. This produces flash pulmonary edema with a preserved ejection fraction."
+        }
+      ],
+      "pitfalls": [
+        "Aortic regurgitation abolishes ISOVOLUMETRIC RELAXATION (loss of the loop's LEFT vertical limb, at ESV); mitral regurgitation abolishes ISOVOLUMETRIC CONTRACTION (loss of the loop's RIGHT vertical limb, at EDV). Swapping these is the single most common PV loop mistake. Remember the loop runs counterclockwise: contraction is the right limb, relaxation the left.",
+        "In mitral stenosis the left ventricle is generally normal; the pathology and the pressure live in the left atrium and pulmonary circulation. Do not attribute LV dysfunction to isolated MS.",
+        "HFpEF is 'preserved EF', not 'normal heart'. Filling pressures are high and mortality is comparable to HFrEF.",
+        "Acute regurgitant lesions behave completely differently from chronic ones: acute MR/AR present with pulmonary edema and shock without cardiomegaly, because compensatory dilation has not had time to occur.",
+        "Aortic stenosis narrows the pulse pressure; aortic regurgitation widens it. Both can produce a systolic murmur, so use the pulse contour to discriminate."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Valvular disease and pressure-volume loops",
+        "Costanzo Physiology 7e, ch. 4",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 22",
+        "https://cvphysiology.com/heart-disease/hd004"
+      ]
+    },
+    {
+      "id": "cardiac-vascular-function-curves",
+      "title": "Cardiac and Vascular Function Curves and Their Intersection (Guyton Diagram)",
+      "category": "Integrated hemodynamics",
+      "summary": "Plotting cardiac output and venous return against right atrial pressure on the same axes produces two curves whose intersection is the operating point of the circulation, where cardiac output must equal venous return. The cardiac function curve is the Frank-Starling relation; the vascular function (venous return) curve slopes downward and crosses zero flow at the mean systemic filling pressure. Volume, venous tone, arteriolar resistance, and inotropy each shift these curves in characteristic ways.",
+      "keyEquations": [
+        {
+          "name": "Venous return",
+          "formula": "VR = (MSFP - RAP) / venous resistance",
+          "units": "L/min",
+          "notes": "MSFP (mean systemic filling pressure, ~7 mm Hg) is the pressure everywhere in the circulation when the heart is stopped; it is set by blood volume and venous compliance/tone."
+        },
+        {
+          "name": "Steady-state constraint",
+          "formula": "CO = VR at the intersection point",
+          "units": "L/min",
+          "notes": "Any perturbation moves the system along one curve until the new intersection is reached; the equilibrium RAP and CO are read off the crossing point."
+        }
+      ],
+      "facts": [
+        "Vascular function curve: x-axis is right atrial pressure, y-axis is venous return. It slopes DOWNWARD - raising RAP opposes venous return. The x-intercept (zero flow) is the mean systemic filling pressure, approximately 7 mm Hg.",
+        "INCREASED BLOOD VOLUME (transfusion, sodium retention) or INCREASED VENOUS TONE (sympathetic venoconstriction, alpha-1 agonists) shifts the vascular function curve to the RIGHT in PARALLEL, raising MSFP. Result: higher cardiac output AND higher right atrial pressure.",
+        "DECREASED BLOOD VOLUME (hemorrhage, diuresis) or VENODILATION (nitroglycerin, spinal anesthesia) shifts the vascular function curve LEFT in parallel, lowering MSFP. Result: lower cardiac output and lower right atrial pressure.",
+        "DECREASED ARTERIOLAR RESISTANCE (TPR) ROTATES the vascular function curve upward/steeper around a roughly unchanged x-intercept: more venous return at any given RAP. Increased TPR rotates it flatter. Changing arteriolar resistance does not appreciably change MSFP because arterioles hold little blood volume. Caveat: a pure arterial vasodilator also shifts the CARDIAC function curve slightly up (afterload falls), so texts differ on the net right atrial pressure - Costanzo predicts CO up with RAP roughly unchanged, whereas the venous-return-dominant analysis (and the classic large AV fistula) gives CO up with RAP up. The unambiguous, testable part is that CO rises.",
+        "Cardiac function curve: x-axis is right atrial pressure (preload), y-axis is cardiac output. INCREASED INOTROPY shifts it UP and LEFT; DECREASED INOTROPY (heart failure, beta blockade, verapamil) shifts it DOWN and RIGHT. Increased afterload shifts it down.",
+        "Classic paired results: increased inotropy alone -> CO increases, RAP DECREASES (the stronger heart pumps the venous reservoir down). Increased blood volume alone -> CO increases, RAP INCREASES. The direction of the RAP change is the discriminator.",
+        "Heart failure alone -> CO decreases, RAP increases. Hemorrhage alone -> CO decreases, RAP decreases.",
+        "Arteriovenous fistula (a large low-resistance shunt): TPR falls, so the vascular function curve rotates steeper AND venous return rises; the result is increased CO with increased RAP - a high-output state.",
+        "Exercise combines several shifts: increased inotropy (cardiac curve up), sympathetic venoconstriction and muscle pump (vascular curve right), and skeletal muscle arteriolar vasodilation (vascular curve rotated steeper). Net: markedly increased cardiac output with a nearly unchanged or slightly reduced right atrial pressure."
+      ],
+      "arrows": [
+        {
+          "scenario": "Isolated positive inotrope (digoxin in HFrEF) with volume held constant",
+          "changes": {
+            "contractility": "increase",
+            "co": "increase",
+            "preload": "decrease"
+          },
+          "explanation": "The cardiac function curve shifts up and left while the vascular function curve is unchanged; the new intersection sits at a higher cardiac output and a LOWER right atrial pressure."
+        },
+        {
+          "scenario": "Isolated volume expansion with no change in cardiac function",
+          "changes": {
+            "bloodVolume": "increase",
+            "venousTone": "noChange",
+            "co": "increase",
+            "preload": "increase"
+          },
+          "explanation": "The vascular function curve shifts right in parallel (higher MSFP) while the cardiac curve is unchanged; the new intersection is at both a higher cardiac output and a higher right atrial pressure."
+        },
+        {
+          "scenario": "Nitroglycerin (predominantly venodilator) in a normal person",
+          "changes": {
+            "venousTone": "decrease",
+            "preload": "decrease",
+            "co": "decrease",
+            "myocardialO2Demand": "decrease"
+          },
+          "explanation": "Venodilation increases venous capacitance and lowers mean systemic filling pressure, shifting the vascular function curve left; the intersection moves to a lower cardiac output and a lower right atrial pressure. Reduced preload is exactly the anti-anginal mechanism."
+        },
+        {
+          "scenario": "Acute decompensated systolic heart failure",
+          "changes": {
+            "contractility": "decrease",
+            "co": "decrease",
+            "preload": "increase",
+            "bloodVolume": "increase",
+            "reninActivity": "increase"
+          },
+          "explanation": "The cardiac function curve falls, so the intersection moves to lower CO and higher RAP. Renal hypoperfusion then activates RAAS and expands volume, shifting the vascular curve right - which raises filling pressures further and produces congestion without restoring output."
+        },
+        {
+          "scenario": "Large arteriovenous fistula",
+          "changes": {
+            "svr": "decrease",
+            "co": "increase",
+            "preload": "increase",
+            "map": "decrease"
+          },
+          "explanation": "A low-resistance parallel pathway lowers TPR and rotates the vascular function curve steeper, so venous return and cardiac output both climb and right atrial pressure rises. Mean arterial pressure falls unless CO rises enough to compensate."
+        }
+      ],
+      "pitfalls": [
+        "The x-intercept of the vascular function curve is mean systemic filling pressure (~7 mm Hg), not zero. Blood volume and venous tone move it; arteriolar resistance essentially does not.",
+        "A change in TPR ROTATES the vascular function curve; a change in volume or venous tone SHIFTS it in parallel. Confusing rotation with translation gives the wrong RAP prediction.",
+        "Increased inotropy LOWERS right atrial pressure. It is counterintuitive but is the highest-yield discriminator on this topic.",
+        "Both curves have right atrial pressure on the x-axis but the causality runs opposite ways: on the cardiac curve RAP is the cause of output; on the vascular curve RAP is the back-pressure opposing return.",
+        "In real perturbations (exercise, hemorrhage, heart failure) BOTH curves move. Exam items usually isolate one; read carefully for the word 'isolated' or 'alone'."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Cardiac and vascular function curves",
+        "Costanzo Physiology 7e, ch. 4",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 22-23",
+        "https://cvphysiology.com/cardiac-function/cf018"
+      ]
+    },
+    {
+      "id": "cardiac-cycle",
+      "title": "The Cardiac Cycle: Pressure, Volume, ECG, and Heart Sound Correlation",
+      "category": "Cardiac mechanics",
+      "summary": "One cardiac cycle links five simultaneous tracings: aortic, left ventricular, and left atrial pressures; ventricular volume; the ECG; and the phonocardiogram. Electrical events precede the mechanical events they trigger. Systole spans S1 to S2; diastole spans S2 to the next S1 and is the longer phase at resting heart rates.",
+      "keyEquations": [
+        {
+          "name": "Diastolic filling time fraction",
+          "formula": "At HR 75, diastole ~0.55 s of a 0.8 s cycle (~2/3); tachycardia shortens diastole disproportionately",
+          "units": "seconds",
+          "notes": "Underlies both the MAP approximation and the vulnerability of coronary perfusion and mitral stenosis to tachycardia."
+        }
+      ],
+      "facts": [
+        "Sequence of the cycle: atrial systole -> isovolumetric ventricular contraction -> rapid ejection -> reduced ejection -> isovolumetric relaxation -> rapid ventricular filling -> reduced filling (diastasis).",
+        "ECG correlations: the P wave precedes atrial contraction; the QRS precedes isovolumetric contraction and mitral valve closure (S1); the T wave corresponds to ventricular repolarization, and aortic valve closure (S2) occurs at about the end of the T wave.",
+        "S1 = mitral and tricuspid closure (M1 before T1); loudest at the apex. S2 = aortic and pulmonic closure (A2 before P2); loudest at the base.",
+        "S3 occurs in early diastole during rapid passive filling. Caused by a dilated, volume-overloaded ventricle. Normal in children, pregnancy, and young athletes; pathologic in HFrEF, mitral or tricuspid regurgitation, and dilated cardiomyopathy.",
+        "S4 occurs in late diastole ('atrial kick') as the atrium contracts against a stiff, non-compliant ventricle. Associated with concentric LVH, hypertension, HFpEF, hypertrophic cardiomyopathy, and ischemia. S4 CANNOT occur in atrial fibrillation.",
+        "Physiologic splitting of S2: inspiration decreases intrathoracic pressure, increasing venous return to the right heart and delaying P2, while pulmonary venous capacitance rises and slightly hastens A2 - so the A2-P2 gap widens on inspiration.",
+        "Wide splitting: delayed RV emptying (pulmonic stenosis, right bundle branch block); splitting widens further with inspiration. Fixed splitting: atrial septal defect (left-to-right shunt equalizes the respiratory variation). Paradoxical splitting: delayed A2 (aortic stenosis, left bundle branch block) so P2 precedes A2 and the split NARROWS on inspiration.",
+        "Left atrial pressure curve has a, c, and v waves analogous to the JVP; the LA v wave becomes giant in mitral regurgitation and is transmitted to the PCWP tracing.",
+        "The aortic pressure tracing shows a rapid systolic upstroke, a dicrotic notch (incisura) at aortic valve closure, and a diastolic runoff; aortic pressure exceeds LV pressure throughout diastole.",
+        "The mitral valve opens when LV pressure falls below LA pressure; that transition is silent normally but produces an OPENING SNAP in mitral stenosis."
+      ],
+      "arrows": [
+        {
+          "scenario": "Onset of atrial fibrillation in a patient with LVH",
+          "changes": {
+            "preload": "decrease",
+            "sv": "decrease",
+            "co": "decrease",
+            "hr": "increase"
+          },
+          "explanation": "Loss of the atrial kick removes up to 20-30% of ventricular filling, and the stiff LVH ventricle depends heavily on it. The a wave and the S4 both disappear."
+        },
+        {
+          "scenario": "Sinus tachycardia at HR 160",
+          "changes": {
+            "hr": "increase",
+            "preload": "decrease",
+            "sv": "decrease",
+            "myocardialO2Demand": "increase"
+          },
+          "explanation": "Tachycardia shortens diastole far more than systole, cutting both ventricular filling time and coronary perfusion time while raising oxygen demand - the setup for demand ischemia."
+        }
+      ],
+      "pitfalls": [
+        "S1 marks the START of isovolumetric contraction and of systole, not the start of ejection. Ejection begins later, at aortic valve opening.",
+        "Aortic and mitral valve OPENING are normally silent; only valve CLOSURE generates the normal heart sounds. Audible opening implies pathology (opening snap, ejection click).",
+        "Fixed splitting means the split does not vary with respiration - it does not mean the split is absent.",
+        "Paradoxical splitting NARROWS with inspiration; wide splitting WIDENS with inspiration. Getting the respiratory direction backward is a common error.",
+        "S3 is early diastolic and S4 is late diastolic (pre-systolic). Do not place S3 at atrial contraction."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Cardiac cycle and heart sounds",
+        "Costanzo Physiology 7e, ch. 4",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 22",
+        "https://cvphysiology.com/heart-sounds/hs001"
+      ]
+    },
+    {
+      "id": "jugular-venous-pulse",
+      "title": "Jugular Venous Pulse Waveforms (a, c, x, v, y) and Their Pathologic Changes",
+      "category": "Physical diagnosis / Hemodynamics",
+      "summary": "The internal jugular vein is a manometer for right atrial pressure. Its pulsation has three positive waves (a, c, v) and two negative descents (x, y). Recognizing which wave is exaggerated, blunted, or absent identifies right-sided valve disease, pericardial disease, and conduction disease.",
+      "keyEquations": [
+        {
+          "name": "JVP estimation",
+          "formula": "JVP (cm H2O) = vertical height of pulsation above the sternal angle + 5 cm",
+          "units": "cm H2O (divide by ~1.36 for mm Hg)",
+          "notes": "Normal is <= 8-9 cm H2O (roughly CVP <= 6 mm Hg). The sternal angle sits about 5 cm above the right atrium in most body positions."
+        }
+      ],
+      "facts": [
+        "a wave = right ATRIAL contraction, occurring just after the P wave. ABSENT in atrial fibrillation (no organized atrial contraction).",
+        "LARGE a wave: any obstruction to right atrial emptying or a stiff right ventricle - tricuspid stenosis, pulmonic stenosis, pulmonary hypertension, right ventricular hypertrophy.",
+        "CANNON a wave: the right atrium contracts against a CLOSED tricuspid valve. Seen in complete (third-degree) AV block and other causes of AV dissociation, ventricular tachycardia, and premature ventricular/junctional beats.",
+        "c wave = bulging of the tricuspid valve into the right atrium during right ventricular isovolumetric contraction (with a contribution from the adjacent carotid pulse).",
+        "x descent = atrial relaxation plus downward pulling of the tricuspid annulus during ventricular systole (the 'systolic collapse'). Normally the dominant descent.",
+        "x descent is REDUCED OR ABSENT in tricuspid regurgitation (regurgitant flow fills the atrium during systole) and in atrial fibrillation. It is PROMINENT in cardiac tamponade and constrictive pericarditis.",
+        "v wave = passive right atrial filling from the venae cavae against a closed tricuspid valve, peaking at the end of ventricular systole.",
+        "GIANT v wave (or a fused 'cv' wave that obliterates the x descent) = TRICUSPID REGURGITATION. On the PCWP tracing the analogous giant v wave indicates mitral regurgitation.",
+        "y descent = tricuspid valve opening with rapid right atrial emptying into the right ventricle in early diastole.",
+        "y descent ABSENT OR BLUNTED = CARDIAC TAMPONADE (the pericardial fluid prevents early diastolic filling throughout diastole). y descent STEEP AND PROMINENT = CONSTRICTIVE PERICARDITIS (Friedreich sign; early filling is rapid and unimpeded until the rigid pericardium abruptly stops it) and severe tricuspid regurgitation.",
+        "KUSSMAUL SIGN = a paradoxical RISE in JVP with inspiration. Seen in constrictive pericarditis, restrictive cardiomyopathy, right ventricular infarction, and tricuspid stenosis; classically ABSENT in uncomplicated cardiac tamponade.",
+        "PULSUS PARADOXUS = an inspiratory fall in systolic blood pressure of more than 10 mm Hg. Classic for cardiac tamponade; also seen in severe asthma/COPD, constrictive pericarditis, and croup.",
+        "Hepatojugular (abdominojugular) reflux - a sustained JVP rise with abdominal compression - suggests right heart failure or impaired right ventricular compliance."
+      ],
+      "arrows": [
+        {
+          "scenario": "Cardiac tamponade",
+          "changes": {
+            "preload": "decrease",
+            "sv": "decrease",
+            "co": "decrease",
+            "map": "decrease",
+            "hr": "increase",
+            "sympatheticTone": "increase"
+          },
+          "explanation": "Pericardial pressure equalizes across all four chambers, restricting diastolic filling. JVP is elevated with a preserved (often prominent) x descent and an ABSENT y descent; Beck triad is hypotension, distended neck veins, and muffled heart sounds, with pulsus paradoxus and electrical alternans."
+        },
+        {
+          "scenario": "Third-degree (complete) AV block",
+          "changes": {
+            "hr": "decrease",
+            "co": "decrease",
+            "conductionAV": "decrease"
+          },
+          "explanation": "Atria and ventricles beat independently, so the atrium intermittently contracts against a closed tricuspid valve, producing intermittent CANNON a waves. Note that in third-degree block there is NO measurable PR interval at all - P waves march through independently of the QRS. Progressive PR prolongation belongs to first-degree and Mobitz I block, not to complete block."
+        },
+        {
+          "scenario": "Severe tricuspid regurgitation",
+          "changes": {
+            "preload": "increase",
+            "co": "decrease"
+          },
+          "explanation": "Systolic regurgitation into the right atrium abolishes the x descent and creates a giant v wave with a rapid y descent; findings include a holosystolic murmur at the left lower sternal border that increases with inspiration (Carvallo sign), pulsatile liver, and peripheral edema."
+        },
+        {
+          "scenario": "Constrictive pericarditis",
+          "changes": {
+            "preload": "increase",
+            "sv": "decrease",
+            "co": "decrease"
+          },
+          "explanation": "A rigid pericardium permits brisk early diastolic filling that halts abruptly, producing a prominent y descent, a pericardial knock, and Kussmaul sign. JVP is elevated with prominent x AND y descents."
+        }
+      ],
+      "pitfalls": [
+        "Tamponade blunts the y descent; constrictive pericarditis exaggerates it. This is the single highest-yield JVP discrimination and it is frequently reversed.",
+        "Kussmaul sign is classically absent in tamponade even though the JVP is high; its presence should push you toward constriction, RV infarct, or restrictive cardiomyopathy.",
+        "Cannon a waves require AV dissociation - the atrium contracting against a closed tricuspid valve. A merely 'large' a wave (tricuspid stenosis, pulmonary hypertension) is a different finding.",
+        "The a wave is absent in atrial fibrillation; a question describing prominent a waves excludes AF.",
+        "A giant v wave on the wedge (PCWP) tracing implies MITRAL regurgitation, whereas a giant v wave in the jugular venous pulse implies TRICUSPID regurgitation.",
+        "The JVP is a venous, biphasic, non-palpable, respiration-varying pulsation; do not confuse it with the single-peaked palpable carotid pulse."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Jugular venous pulse / Pericardial disease",
+        "Costanzo Physiology 7e, ch. 4",
+        "StatPearls: Physiology, Jugular Venous Pulsation (NBK534125)",
+        "https://www.ncbi.nlm.nih.gov/books/NBK300/"
+      ]
+    },
+    {
+      "id": "myocardial-oxygen-supply-demand",
+      "title": "Myocardial Oxygen Supply and Demand",
+      "category": "Coronary physiology",
+      "summary": "Because the heart extracts oxygen nearly maximally at rest, it cannot meet increased demand by extracting more; it must increase coronary blood flow. Ischemia results whenever demand (heart rate, contractility, wall stress) outstrips supply (coronary flow, perfusion pressure, oxygen content). Every anti-anginal drug works by lowering one demand determinant or raising one supply determinant.",
+      "keyEquations": [
+        {
+          "name": "Determinants of myocardial oxygen demand (MVO2)",
+          "formula": "MVO2 increases with heart rate, contractility, and ventricular wall stress (sigma = P x r / 2h)",
+          "units": "mL O2/100 g/min",
+          "notes": "Resting MVO2 is roughly 8-10 mL O2 per 100 g of myocardium per minute, about ten times that of resting skeletal muscle."
+        },
+        {
+          "name": "Rate-pressure (double) product",
+          "formula": "RPP = HR x systolic blood pressure",
+          "units": "mm Hg x beats/min (conventionally reported as a unitless number, e.g. 70 x 120 = 8400)",
+          "notes": "A clinically usable bedside index of myocardial oxygen demand; angina in a given patient tends to occur at a reproducible RPP threshold."
+        },
+        {
+          "name": "Coronary perfusion pressure (left ventricle)",
+          "formula": "CPP = aortic DIASTOLIC pressure - LVEDP",
+          "units": "mm Hg",
+          "notes": "Explains why tachycardia, aortic regurgitation (low aortic diastolic pressure), and elevated LVEDP (heart failure, aortic stenosis) all reduce subendocardial perfusion."
+        },
+        {
+          "name": "Oxygen delivery",
+          "formula": "O2 delivery = coronary blood flow x CaO2; CaO2 = 1.34 x [Hb] x SaO2 + 0.003 x PaO2",
+          "units": "mL O2/min",
+          "notes": "Anemia, carbon monoxide poisoning, and hypoxemia all reduce content-based supply independent of flow."
+        }
+      ],
+      "facts": [
+        "Myocardial oxygen extraction at rest is about 70-80%, the highest of any organ; coronary sinus blood is the most desaturated venous blood in the body. Increased demand must therefore be met almost entirely by increased FLOW.",
+        "Isovolumetric contraction is the most oxygen-costly phase of the cardiac cycle because wall tension is maximal while no external work is performed.",
+        "Pressure work is more oxygen-expensive than volume work: doubling ventricular pressure costs far more oxygen than doubling stroke volume.",
+        "Increased heart rate is doubly harmful in ischemia: it raises demand while shortening diastole, which is when the left ventricle is perfused.",
+        "Concentric hypertrophy in aortic stenosis or hypertension increases muscle mass (demand) and raises LVEDP (reducing perfusion pressure), so angina can occur with angiographically normal coronaries.",
+        "Nitrates lower demand chiefly by venodilation -> decreased preload -> decreased wall stress; beta blockers lower heart rate and contractility; calcium channel blockers lower afterload (dihydropyridines) or heart rate and contractility (verapamil, diltiazem); ranolazine inhibits the late sodium current, reducing calcium overload and wall tension without affecting heart rate or blood pressure.",
+        "Stable angina is demand-driven ischemia on a fixed stenosis (typically >70% luminal narrowing); unstable angina and NSTEMI are supply-driven from plaque rupture with non-occlusive thrombus; Prinzmetal (vasospastic) angina is supply-driven from coronary vasospasm and occurs at rest with transient ST elevation."
+      ],
+      "arrows": [
+        {
+          "scenario": "Exercise in a patient with a fixed 80% LAD stenosis",
+          "changes": {
+            "hr": "increase",
+            "contractility": "increase",
+            "myocardialO2Demand": "increase",
+            "co": "increase",
+            "map": "increase"
+          },
+          "explanation": "Demand rises sharply while flow through the fixed stenosis cannot increase, because distal coronary resistance vessels are already maximally dilated at rest to compensate. Subendocardial ischemia produces exertional angina with ST depression."
+        },
+        {
+          "scenario": "Nitroglycerin given for angina",
+          "changes": {
+            "venousTone": "decrease",
+            "preload": "decrease",
+            "myocardialO2Demand": "decrease",
+            "hr": "increase",
+            "map": "decrease"
+          },
+          "explanation": "Venodilation lowers LV volume and wall stress, cutting oxygen demand; the fall in blood pressure produces reflex tachycardia, which is why nitrates are typically combined with a beta blocker."
+        },
+        {
+          "scenario": "Beta blocker for chronic stable angina",
+          "changes": {
+            "hr": "decrease",
+            "contractility": "decrease",
+            "myocardialO2Demand": "decrease",
+            "co": "decrease",
+            "preload": "increase"
+          },
+          "explanation": "Reduced heart rate and inotropy lower demand and lengthen diastole, improving subendocardial perfusion. End-diastolic volume rises slightly (a modest opposing effect on wall stress) but net oxygen demand falls substantially."
+        },
+        {
+          "scenario": "Severe anemia (hemoglobin 5 g/dL) in a patient with coronary disease",
+          "changes": {
+            "co": "increase",
+            "hr": "increase",
+            "myocardialO2Demand": "increase",
+            "svr": "decrease"
+          },
+          "explanation": "Reduced arterial oxygen content cuts supply while the compensatory high-output state raises demand; this can precipitate angina or demand-related (type 2) myocardial infarction without any acute plaque event."
+        }
+      ],
+      "pitfalls": [
+        "The heart cannot meaningfully increase oxygen extraction to meet demand; answers invoking 'increased extraction' for exercising myocardium are wrong. Skeletal muscle, by contrast, does increase extraction substantially.",
+        "Coronary perfusion pressure uses aortic DIASTOLIC pressure, not mean or systolic pressure, for the left ventricle.",
+        "Increasing contractility with an inotrope in ischemic heart disease raises oxygen demand and can worsen ischemia; this is a mechanism behind increased mortality with chronic inotrope use.",
+        "Nitrates reduce preload much more than afterload at usual doses; attributing their anti-anginal effect primarily to coronary vasodilation is incorrect for stable angina (it is correct for vasospastic angina).",
+        "Wall stress depends on radius AND thickness. Hypertrophy reduces wall stress per unit muscle but increases total muscle mass and therefore total oxygen demand."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Myocardial oxygen demand / Ischemic heart disease",
+        "Costanzo Physiology 7e, ch. 4",
+        "Katzung Basic & Clinical Pharmacology, Drugs Used in Angina Pectoris",
+        "https://cvphysiology.com/cad/cad003"
+      ]
+    },
+    {
+      "id": "coronary-flow-physiology",
+      "title": "Coronary Circulation and Its Diastolic Dependence",
+      "category": "Coronary physiology",
+      "summary": "Coronary blood flow is controlled almost entirely by local metabolic factors, dominated by adenosine and nitric oxide, and is remarkably independent of sympathetic tone in the net. Left ventricular perfusion occurs almost exclusively during diastole because systolic myocardial compression collapses intramural vessels; the subendocardium is therefore the most ischemia-vulnerable layer.",
+      "keyEquations": [
+        {
+          "name": "Coronary flow at rest",
+          "formula": "~250 mL/min, approximately 5% of cardiac output; can increase 4-5 fold (coronary flow reserve)",
+          "units": "mL/min",
+          "notes": "Coronary flow reserve is exhausted early in significant epicardial stenosis because distal arterioles have already dilated to maintain resting flow."
+        },
+        {
+          "name": "Coronary perfusion pressure",
+          "formula": "CPP = aortic diastolic pressure - LVEDP",
+          "units": "mm Hg",
+          "notes": "Left ventricular; the right ventricle is perfused throughout the cardiac cycle because its intramural pressures are low."
+        }
+      ],
+      "facts": [
+        "Left coronary artery flow is maximal in EARLY DIASTOLE and falls to near zero (or reverses) during isovolumetric contraction, when the intramural pressure exceeds the coronary driving pressure.",
+        "The RIGHT coronary artery perfuses the right ventricle throughout systole and diastole because right ventricular systolic pressure (~25 mm Hg) is well below aortic pressure.",
+        "The SUBENDOCARDIUM is the most vulnerable region: it is compressed hardest during systole and is at the distal end of the perfusion gradient. Global hypoperfusion therefore produces subendocardial infarcts and ST depression.",
+        "The dominant local metabolic vasodilators are ADENOSINE (from ATP breakdown) and NITRIC OXIDE; hypoxia, increased CO2, H+, and K+ also contribute. The heart, like the brain, is under near-pure local metabolic control.",
+        "Sympathetic stimulation activates both alpha-1 (constriction) and beta-2 (dilation) coronary receptors, but the increased metabolic demand generated by beta-1 cardiac stimulation produces overwhelming metabolic vasodilation - so net coronary flow rises. This is 'functional sympatholysis'.",
+        "Coronary autoregulation maintains flow across roughly 60-140 mm Hg of perfusion pressure.",
+        "CORONARY STEAL: a potent arteriolar dilator (dipyridamole, adenosine, regadenoson) dilates vessels in normally perfused territory, diverting flow away from a stenosed territory whose arterioles are already maximally dilated. This is the principle behind pharmacologic stress testing and a mechanism of ischemia in coronary steal syndrome.",
+        "Coronary anatomy essentials: the left main divides into the LAD (anterior 2/3 of septum, anterior wall, apex) and the left circumflex (lateral wall); the RCA supplies the right ventricle and, in right-dominant circulation (~85%), gives the posterior descending artery supplying the posterior 1/3 of the septum and the inferior wall. The RCA also usually supplies the SA node (~60%) and AV node (~90%), which is why inferior MI causes bradycardia and AV block.",
+        "The LAD is the most commonly occluded coronary artery.",
+        "Reperfusion after ischemia can cause reperfusion injury via oxygen free radicals and calcium overload, and contraction band necrosis."
+      ],
+      "arrows": [
+        {
+          "scenario": "Tachycardia at HR 180",
+          "changes": {
+            "hr": "increase",
+            "myocardialO2Demand": "increase",
+            "preload": "decrease",
+            "co": "decrease"
+          },
+          "explanation": "Diastole shortens disproportionately, so left ventricular coronary perfusion time collapses while demand rises. Combined with reduced filling, this is the mechanism of ischemia and hypotension in sustained tachyarrhythmias."
+        },
+        {
+          "scenario": "Dipyridamole or regadenoson pharmacologic stress test in a patient with a critical LAD stenosis",
+          "changes": {
+            "svr": "decrease",
+            "map": "decrease",
+            "hr": "increase",
+            "myocardialO2Demand": "increase"
+          },
+          "explanation": "Adenosine-mediated arteriolar dilation increases flow in normal territories but not in the maximally dilated post-stenotic bed, creating a perfusion defect on imaging (coronary steal). This can provoke true ischemia and chest pain."
+        },
+        {
+          "scenario": "Severe aortic regurgitation",
+          "changes": {
+            "preload": "increase",
+            "afterload": "increase",
+            "myocardialO2Demand": "increase"
+          },
+          "explanation": "Aortic diastolic pressure falls sharply while LVEDP rises, so coronary perfusion pressure (aortic diastolic minus LVEDP) is squeezed from both ends - subendocardial ischemia can occur despite normal coronary arteries."
+        }
+      ],
+      "pitfalls": [
+        "Left ventricular coronary flow peaks in DIASTOLE, not systole. Only right ventricular flow is meaningfully systolic.",
+        "Net coronary flow increases with sympathetic stimulation despite alpha-1 receptors being present, because local metabolites override neural constriction.",
+        "Coronary flow reserve, not resting flow, is what fails first in stenosis. Resting flow is normal until stenosis is very severe (>~90%), so a normal resting perfusion scan does not exclude significant disease.",
+        "Adenosine dilates coronary ARTERIOLES but its therapeutic use in SVT is via A1 receptors slowing AV nodal conduction - a completely different action at a different receptor and site.",
+        "The subendocardium, not the subepicardium, is the watershed layer; ST DEPRESSION reflects subendocardial ischemia while ST ELEVATION reflects transmural injury."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Coronary circulation / Autoregulation",
+        "Costanzo Physiology 7e, ch. 4 (Special Circulations)",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 24",
+        "https://cvphysiology.com/blood-flow/bf007"
+      ]
+    },
+    {
+      "id": "baroreceptor-reflex",
+      "title": "The Baroreceptor Reflex and the Valsalva Maneuver",
+      "category": "Autonomic control",
+      "summary": "Arterial baroreceptors are stretch receptors in the carotid sinus and aortic arch that provide moment-to-moment negative feedback control of arterial pressure. Increased stretch increases afferent firing to the nucleus tractus solitarius, which increases vagal outflow and inhibits sympathetic outflow, lowering pressure. The Valsalva maneuver is the classic four-phase bedside test of this reflex arc.",
+      "keyEquations": [
+        {
+          "name": "Reflex arc logic",
+          "formula": "Increased arterial stretch -> increased afferent firing -> increased vagal, decreased sympathetic outflow -> decreased HR, contractility, SVR, venous tone -> decreased MAP",
+          "units": "n/a",
+          "notes": "The reverse chain applies to hypotension. Baroreceptors respond to the RATE of change as well as absolute stretch, and they adapt (reset) over days to a chronically elevated pressure - which is why they do not correct chronic hypertension."
+        }
+      ],
+      "facts": [
+        "CAROTID SINUS receptors sit at the bifurcation of the common carotid; afferents travel in the nerve of Hering, a branch of the GLOSSOPHARYNGEAL NERVE (CN IX), to the nucleus tractus solitarius in the medulla. They respond to BOTH increases and decreases in arterial pressure.",
+        "AORTIC ARCH receptors send afferents in the aortic depressor nerve, a branch of the VAGUS NERVE (CN X), also to the nucleus tractus solitarius. Their firing threshold is roughly 30 mm Hg HIGHER than the carotid sinus (about 100-110 mm Hg versus about 50 mm Hg), so the aortic receptors mainly police pressure PEAKS while the carotid sinus covers the troughs. On Step 1 this is taught as: carotid sinus responds to BOTH increases and decreases in pressure; aortic arch responds mainly to INCREASES.",
+        "Efferent limb: vagal (parasympathetic) fibers to the SA and AV nodes from the nucleus ambiguus/dorsal motor nucleus, and sympathetic fibers from the rostral ventrolateral medulla via the intermediolateral cell column to the heart (beta-1) and vasculature (alpha-1).",
+        "RESPONSE TO HYPOTENSION (e.g., hemorrhage, standing up): decreased stretch -> decreased afferent firing -> decreased vagal tone and increased sympathetic outflow -> increased heart rate, increased contractility, arteriolar constriction (increased SVR), and venoconstriction (increased venous return). Result: pressure is defended.",
+        "RESPONSE TO HYPERTENSION: increased stretch -> increased afferent firing -> increased vagal tone and sympathetic withdrawal -> bradycardia, decreased contractility, vasodilation, venodilation. Result: pressure falls.",
+        "CAROTID SINUS MASSAGE mechanically stretches the sinus, mimicking hypertension: increased afferent firing produces vagally mediated bradycardia and AV nodal slowing. It is used diagnostically and to terminate AV-nodal-dependent supraventricular tachycardia. Carotid sinus hypersensitivity causes syncope in older adults (e.g., turning the head, tight collars).",
+        "OCCLUSION OF THE CAROTID ARTERY PROXIMAL to the sinus lowers the pressure sensed at the sinus, so the reflex reads 'hypotension' and raises systemic blood pressure and heart rate even though systemic pressure was normal.",
+        "VALSALVA PHASE I (onset of strain): raised intrathoracic pressure is transmitted to the aorta and squeezes blood out of pulmonary vessels, so arterial pressure transiently RISES and heart rate transiently falls.",
+        "VALSALVA PHASE II (during sustained strain): sustained positive intrathoracic pressure blocks venous return, so preload, stroke volume, and arterial pressure FALL; baroreceptor unloading drives reflex TACHYCARDIA and increased systemic vascular resistance, which partially recovers pressure in late phase II.",
+        "VALSALVA PHASE III (release of strain): intrathoracic pressure drops abruptly, the pulmonary vascular bed re-expands, and arterial pressure transiently FALLS further with a brief further rise in heart rate.",
+        "VALSALVA PHASE IV (recovery): venous return surges into a heart still under high sympathetic tone in a vasoconstricted circulation, so arterial pressure OVERSHOOTS above baseline, producing reflex vagal BRADYCARDIA. An absent phase IV overshoot indicates autonomic dysfunction (e.g., diabetic autonomic neuropathy).",
+        "Murmur maneuvers driven by Valsalva phase II preload reduction: most murmurs get SOFTER, but hypertrophic cardiomyopathy and mitral valve prolapse get LOUDER (a smaller LV cavity worsens outflow obstruction and increases prolapse).",
+        "Baroreceptors reset to a higher operating point within 1-2 days of sustained hypertension, so they buffer short-term fluctuations but do not set long-term blood pressure - long-term control is renal (pressure natriuresis)."
+      ],
+      "arrows": [
+        {
+          "scenario": "Standing up from supine (orthostasis) in a healthy person",
+          "changes": {
+            "preload": "decrease",
+            "sv": "decrease",
+            "map": "decrease",
+            "sympatheticTone": "increase",
+            "hr": "increase",
+            "svr": "increase",
+            "venousTone": "increase"
+          },
+          "explanation": "About 500-700 mL pools in the dependent veins, reducing venous return and stroke volume. Baroreceptor unloading triggers tachycardia and vasoconstriction, so mean arterial pressure is restored within seconds; failure of this reflex is orthostatic hypotension."
+        },
+        {
+          "scenario": "Carotid sinus massage in AV-nodal reentrant tachycardia",
+          "changes": {
+            "sympatheticTone": "decrease",
+            "hr": "decrease",
+            "conductionAV": "decrease",
+            "prInterval": "increase",
+            "co": "decrease"
+          },
+          "explanation": "Mechanical stretch of the sinus increases CN IX afferent firing, raising vagal outflow to the AV node; slowed AV nodal conduction can terminate a reentrant circuit that uses the AV node."
+        },
+        {
+          "scenario": "Bilateral carotid artery stenosis proximal to the sinus",
+          "changes": {
+            "sympatheticTone": "increase",
+            "map": "increase",
+            "hr": "increase",
+            "svr": "increase"
+          },
+          "explanation": "The sinus senses a falsely low pressure, so afferent firing falls and the reflex mounts a pressor response. The systemic hypertension is inappropriate because central arterial pressure was already adequate."
+        },
+        {
+          "scenario": "Valsalva strain, phase II, in a patient with hypertrophic obstructive cardiomyopathy",
+          "changes": {
+            "preload": "decrease",
+            "sv": "decrease",
+            "map": "decrease",
+            "hr": "increase",
+            "sympatheticTone": "increase"
+          },
+          "explanation": "Reduced venous return shrinks the LV cavity, worsening dynamic left ventricular outflow tract obstruction, so the systolic murmur gets LOUDER even though stroke volume falls. Squatting and handgrip do the opposite."
+        }
+      ],
+      "pitfalls": [
+        "Carotid sinus = CN IX; aortic arch = CN X. Both synapse in the nucleus tractus solitarius. Mixing up the cranial nerves is the most commonly tested error on this topic.",
+        "Do not confuse the aortic ARCH BARORECEPTORS (CN X, pressure) with the AORTIC BODIES (CN X, chemoreceptors). Both use the vagus but sense different stimuli.",
+        "Baroreceptors sense STRETCH, not pressure per se; in a stiff, non-compliant aorta the same pressure produces less stretch, blunting the reflex in the elderly.",
+        "Baroreceptors reset and therefore do NOT cause or correct chronic hypertension; long-term pressure control is renal.",
+        "The pressure OVERSHOOT with bradycardia is Valsalva phase IV, not phase I. Phase I is a brief mechanical rise at the onset of strain.",
+        "Almost all murmurs soften with Valsalva; the two classic exceptions that get louder are hypertrophic cardiomyopathy and mitral valve prolapse."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Baroreceptors and chemoreceptors",
+        "Costanzo Physiology 7e, ch. 4",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 23",
+        "StatPearls: Valsalva Maneuver (NBK537248)",
+        "https://cvphysiology.com/blood-pressure/bp012"
+      ]
+    },
+    {
+      "id": "chemoreceptor-reflex",
+      "title": "The Chemoreceptor Reflex (Peripheral and Central)",
+      "category": "Autonomic control",
+      "summary": "Peripheral chemoreceptors in the carotid and aortic bodies sense arterial hypoxemia, hypercapnia, and acidemia and drive ventilation plus sympathetic vasoconstriction. Central chemoreceptors in the medulla sense the pH of brain interstitial fluid, which tracks arterial PCO2, and are the dominant minute-to-minute drive to breathe; they do not sense oxygen at all.",
+      "keyEquations": [
+        {
+          "name": "Peripheral chemoreceptor O2 threshold",
+          "formula": "Firing increases steeply only when PaO2 falls below about 60 mm Hg",
+          "units": "mm Hg",
+          "notes": "This threshold matches the shoulder of the oxyhemoglobin dissociation curve, where content begins to fall sharply."
+        }
+      ],
+      "facts": [
+        "PERIPHERAL chemoreceptors: CAROTID BODIES at the carotid bifurcation, afferents via the GLOSSOPHARYNGEAL NERVE (CN IX); AORTIC BODIES along the aortic arch, afferents via the VAGUS NERVE (CN X). They respond to decreased PaO2 (below ~60 mm Hg), increased PaCO2, and decreased arterial pH.",
+        "Carotid bodies respond to arterial PO2 (dissolved oxygen tension), NOT oxygen content; they are therefore not stimulated by anemia or carbon monoxide poisoning, in which PaO2 is normal.",
+        "Only the CAROTID bodies respond appreciably to a fall in arterial pH; the aortic bodies do not.",
+        "CENTRAL chemoreceptors sit in the medulla and respond to the pH of the brain interstitial fluid/CSF. CO2 crosses the blood-brain barrier freely and is hydrated to carbonic acid, lowering CSF pH; H+ and HCO3- cross poorly. Central chemoreceptors DO NOT respond to hypoxemia.",
+        "Because CSF has little protein buffer, a given rise in PaCO2 produces a larger pH change in CSF than in blood, making the central drive very sensitive to CO2.",
+        "In chronic CO2 retention (severe COPD), choroid plexus bicarbonate transport normalizes CSF pH and blunts the central CO2 drive, so ventilation becomes more dependent on the peripheral hypoxic drive.",
+        "Cardiovascular effect of peripheral chemoreceptor activation, with ventilation held constant, is BRADYCARDIA with intense peripheral vasoconstriction (the primary reflex). In the intact, freely breathing subject the accompanying hyperventilation triggers pulmonary stretch receptors and sympathetic activation, so the observed net response is usually TACHYCARDIA and hypertension.",
+        "Chemoreceptor activation contributes to the sympathetic surge and hypertension of obstructive sleep apnea and to the vasoconstriction that supports blood pressure in severe hemorrhagic shock (when MAP falls below about 60 mm Hg and carotid body flow becomes inadequate).",
+        "Carotid body tumors (paragangliomas) present as painless, slowly enlarging, pulsatile lateral neck masses at the carotid bifurcation with a 'lyre sign' splaying of the internal and external carotid arteries."
+      ],
+      "arrows": [
+        {
+          "scenario": "Acute hypoxemia at high altitude (PaO2 50 mm Hg)",
+          "changes": {
+            "sympatheticTone": "increase",
+            "hr": "increase",
+            "co": "increase",
+            "svr": "increase"
+          },
+          "explanation": "Carotid body firing increases, driving hyperventilation and sympathetic activation. Systemic vessels constrict via the reflex while the pulmonary vasculature constricts via a separate local mechanism (hypoxic pulmonary vasoconstriction), raising pulmonary artery pressure."
+        },
+        {
+          "scenario": "Carbon monoxide poisoning",
+          "changes": {
+            "hr": "increase",
+            "co": "increase"
+          },
+          "explanation": "PaO2 (dissolved oxygen tension) is normal, so the carotid bodies are NOT stimulated and there is no compensatory hyperventilation despite severe tissue hypoxia - a key reason CO poisoning is insidious. Pulse oximetry is also falsely normal."
+        },
+        {
+          "scenario": "Severe hemorrhagic shock with MAP below 60 mm Hg",
+          "changes": {
+            "map": "decrease",
+            "sympatheticTone": "increase",
+            "svr": "increase",
+            "hr": "increase",
+            "adh": "increase",
+            "reninActivity": "increase"
+          },
+          "explanation": "Once perfusion of the carotid bodies becomes inadequate, local hypoxia and acidosis add a powerful chemoreceptor-driven sympathetic surge on top of the baroreflex, producing maximal vasoconstriction and profound tachycardia."
+        }
+      ],
+      "pitfalls": [
+        "Central chemoreceptors do NOT sense oxygen. Any answer describing a medullary response to hypoxemia is wrong.",
+        "Peripheral chemoreceptors sense arterial PO2, not oxygen CONTENT - so anemia and carbon monoxide poisoning do not stimulate them.",
+        "Aortic BODIES (chemoreceptors) and aortic ARCH BARORECEPTORS both travel in the vagus but are different receptors. Carotid BODY (chemoreceptor) and carotid SINUS (baroreceptor) both travel in CN IX.",
+        "The isolated cardiovascular chemoreflex is bradycardia plus vasoconstriction; the intact-organism response is usually tachycardia because ventilation increases. Read the stem for whether ventilation is controlled.",
+        "Hypoxic drive is a peripheral phenomenon; hypercapnic drive is predominantly central under normal conditions."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Chemoreceptors / Respiratory control",
+        "Costanzo Physiology 7e, ch. 5 (Control of Breathing)",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 32",
+        "https://cvphysiology.com/blood-pressure/bp015"
+      ]
+    },
+    {
+      "id": "cushing-reflex",
+      "title": "The Cushing Reflex (CNS Ischemic Response)",
+      "category": "Autonomic control",
+      "summary": "When intracranial pressure rises toward or above mean arterial pressure, cerebral perfusion falls and brainstem ischemia triggers a massive sympathetic discharge that raises systemic pressure to restore cerebral perfusion. The resulting hypertension then activates baroreceptors, producing reflex bradycardia. The triad of hypertension, bradycardia, and irregular respirations is a late, ominous sign of impending herniation.",
+      "keyEquations": [
+        {
+          "name": "Cerebral perfusion pressure",
+          "formula": "CPP = MAP - ICP",
+          "units": "mm Hg",
+          "notes": "Normal CPP is about 60-80 mm Hg; cerebral autoregulation maintains cerebral blood flow across roughly 60-140 mm Hg of CPP. Rising ICP directly erodes CPP."
+        }
+      ],
+      "facts": [
+        "The classic CUSHING TRIAD is (1) HYPERTENSION, characteristically with a WIDENED PULSE PRESSURE, (2) BRADYCARDIA, and (3) IRREGULAR/DEPRESSED RESPIRATIONS (Cheyne-Stokes, apneustic, ataxic).",
+        "Sequence of causation: increased ICP -> decreased cerebral perfusion pressure -> brainstem (medullary vasomotor center) ischemia and local hypercapnia/acidosis -> massive sympathetic outflow -> intense systemic vasoconstriction and hypertension -> restored cerebral perfusion.",
+        "The bradycardia is SECONDARY and BAROREFLEX-MEDIATED: the sympathetically driven hypertension stretches carotid sinus and aortic arch baroreceptors, increasing vagal outflow to the SA node. It is not a direct effect of intracranial pressure on the heart.",
+        "Respiratory irregularity reflects direct mechanical compression and distortion of the brainstem respiratory centers.",
+        "Common causes: traumatic epidural or subdural hematoma, intracerebral or subarachnoid hemorrhage, large ischemic stroke with malignant edema, brain tumor, hydrocephalus, meningitis with cerebral edema.",
+        "Cerebral blood flow is regulated chiefly by PaCO2 (vasodilation with hypercapnia); therapeutic hyperventilation lowers PaCO2, causing cerebral vasoconstriction and a rapid but transient fall in ICP.",
+        "Papilledema, headache worse in the morning or with Valsalva, vomiting, and CN VI (abducens) palsy are other signs of raised ICP; CN VI palsy is a false localizing sign due to the nerve's long intracranial course.",
+        "The Cushing reflex is a LATE sign; by the time the full triad appears, herniation may be imminent and emergent decompression is required."
+      ],
+      "arrows": [
+        {
+          "scenario": "Expanding epidural hematoma with rising intracranial pressure",
+          "changes": {
+            "sympatheticTone": "increase",
+            "svr": "increase",
+            "map": "increase",
+            "hr": "decrease",
+            "contractility": "increase"
+          },
+          "explanation": "Brainstem ischemia drives a sympathetic surge that raises SVR and mean arterial pressure to restore cerebral perfusion; the resulting hypertension unloads the problem onto the baroreflex, which produces vagal bradycardia. Pulse pressure widens."
+        },
+        {
+          "scenario": "Therapeutic hyperventilation for acute intracranial hypertension",
+          "changes": {
+            "map": "decrease",
+            "hr": "increase"
+          },
+          "explanation": "Lowering PaCO2 constricts cerebral arterioles and reduces cerebral blood volume and ICP within minutes, relieving the ischemic stimulus so the Cushing response abates. The effect is transient (hours) because CSF bicarbonate re-equilibrates, and excessive hyperventilation risks ischemia."
+        }
+      ],
+      "pitfalls": [
+        "The bradycardia is baroreflex-mediated in response to the hypertension - it is not a primary vagal response to intracranial pressure. This mechanistic order is what questions test.",
+        "Cushing REFLEX (raised ICP) is unrelated to Cushing SYNDROME (cortisol excess) and Cushing ULCER (raised-ICP-associated gastric ulceration from vagal stimulation of gastric acid secretion). Keep the three straight.",
+        "Cushing reflex causes hypertension with bradycardia; hypovolemic and most other shock states cause hypotension with tachycardia. Bradycardia with hypertension in a head-injured patient should never be attributed to shock.",
+        "Neurogenic shock (spinal cord injury above T6) is a different entity: hypotension with bradycardia from loss of sympathetic outflow, with warm dry skin."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Cushing reflex / Intracranial pressure",
+        "Costanzo Physiology 7e, ch. 4 (Special Circulations)",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 24",
+        "https://cvphysiology.com/blood-pressure/bp017"
+      ]
+    },
+    {
+      "id": "circulatory-pressure-profile",
+      "title": "The Systemic and Pulmonary Pressure Profile",
+      "category": "Hemodynamics",
+      "summary": "Tracing pressure from the left ventricle around to the right atrium and through the lungs shows where resistance lives, where blood volume is stored, and where flow is slowest. Arterioles produce the largest pressure drop and are the main resistance vessels; capillaries have the greatest total cross-sectional area and the slowest velocity; veins hold most of the blood volume. The pulmonary circuit carries the same flow at roughly one-sixth the pressure.",
+      "keyEquations": [
+        {
+          "name": "Velocity and cross-sectional area",
+          "formula": "v = Q / A",
+          "units": "cm/s",
+          "notes": "Capillaries have the largest TOTAL cross-sectional area, so velocity is slowest there - which maximizes time for exchange. Any individual capillary is tiny; it is the aggregate that matters."
+        },
+        {
+          "name": "Starling forces at the capillary",
+          "formula": "Jv = Kf x [(Pc - Pi) - sigma x (pi_c - pi_i)]",
+          "units": "mL/min",
+          "notes": "Edema results from increased Pc (heart failure, venous obstruction), decreased pi_c (nephrotic syndrome, cirrhosis, kwashiorkor), increased Kf/permeability (sepsis, burns, histamine), or impaired lymphatic drainage (filariasis, post-radiation)."
+        }
+      ],
+      "facts": [
+        "Pressure sequence (systolic/diastolic in mm Hg): left ventricle 120/0-10 -> aorta 120/80 -> large arteries -> arterioles (largest pressure drop) -> capillaries ~35 at the arteriolar end down to ~15 at the venular end -> venules -> vena cava/right atrium ~2-6 mean.",
+        "Right side: right atrium mean 2-6 -> right ventricle 25/4 -> pulmonary artery 25/10 (mean 10-18) -> pulmonary capillaries ~10 -> pulmonary veins/left atrium mean 4-12 (PCWP 6-12) -> left ventricle.",
+        "ARTERIOLES are the site of the greatest resistance and the largest pressure drop; they are the main regulators of systemic vascular resistance and of capillary hydrostatic pressure. Constriction of arterioles lowers downstream capillary pressure; constriction of VENULES raises it.",
+        "VEINS are the capacitance vessels, holding about 65-70% of total blood volume; they have the highest compliance (roughly 10-20 times that of arteries). Venoconstriction shifts unstressed volume into the effective circulation.",
+        "CAPILLARIES have the largest total cross-sectional area and therefore the LOWEST blood velocity, favoring exchange; the AORTA has the smallest cross-sectional area and the highest velocity.",
+        "The pulmonary circulation is a low-pressure, low-resistance, high-compliance bed carrying the entire cardiac output; PVR is about one-tenth of SVR. Unlike systemic vessels, pulmonary arterioles CONSTRICT in response to hypoxia (hypoxic pulmonary vasoconstriction), which matches perfusion to ventilation.",
+        "Pulmonary vascular resistance is lowest near functional residual capacity: at low lung volumes extra-alveolar vessels are compressed, and at high lung volumes alveolar vessels are compressed.",
+        "Pulmonary hypertension is currently defined as a mean pulmonary artery pressure greater than 20 mm Hg at rest (earlier criteria used 25 mm Hg). Precapillary (PAH) has PCWP <= 15 mm Hg; postcapillary (left heart disease) has PCWP > 15 mm Hg.",
+        "Normal capillary Starling values: capillary hydrostatic pressure falls from about 35 mm Hg at the arteriolar end to about 15 mm Hg at the venular end; plasma oncotic pressure is about 25-28 mm Hg throughout. Net filtration at the arteriolar end, net absorption at the venular end, with a small net filtration returned by lymphatics.",
+        "Mean systemic filling pressure - the pressure everywhere if the heart were stopped - is about 7 mm Hg, reflecting the dominance of the compliant venous side."
+      ],
+      "arrows": [
+        {
+          "scenario": "Selective arteriolar dilation (dihydropyridine calcium channel blocker)",
+          "changes": {
+            "svr": "decrease",
+            "afterload": "decrease",
+            "map": "decrease",
+            "hr": "increase",
+            "sympatheticTone": "increase"
+          },
+          "explanation": "Arteriolar dilation lowers systemic vascular resistance and mean arterial pressure while increasing capillary hydrostatic pressure downstream - which is why dihydropyridines cause peripheral (ankle) edema without volume overload. Reflex tachycardia follows baroreceptor unloading."
+        },
+        {
+          "scenario": "Left heart failure raising left atrial pressure",
+          "changes": {
+            "preload": "increase",
+            "co": "decrease",
+            "adh": "increase",
+            "reninActivity": "increase",
+            "bloodVolume": "increase"
+          },
+          "explanation": "Elevated LA pressure raises PCWP and pulmonary capillary hydrostatic pressure, driving transudation into the interstitium and alveoli (pulmonary edema). Chronically this produces postcapillary pulmonary hypertension and eventually right heart failure (cor pulmonale of cardiac origin)."
+        },
+        {
+          "scenario": "Nephrotic syndrome with serum albumin 1.5 g/dL",
+          "changes": {
+            "bloodVolume": "decrease",
+            "reninActivity": "increase",
+            "aldosterone": "increase",
+            "adh": "increase",
+            "natriuresis": "decrease"
+          },
+          "explanation": "Loss of plasma oncotic pressure shifts Starling forces toward filtration, producing generalized edema with a contracted effective arterial volume; RAAS and ADH activation drive sodium and water retention that worsens the edema."
+        },
+        {
+          "scenario": "Alveolar hypoxia in a poorly ventilated lung region",
+          "changes": {
+            "svr": "noChange"
+          },
+          "explanation": "Local pulmonary arteriolar constriction (hypoxic pulmonary vasoconstriction) diverts blood to better-ventilated regions, improving V/Q matching. When hypoxia is global (high altitude, chronic lung disease) the response becomes generalized and produces pulmonary hypertension and cor pulmonale."
+        }
+      ],
+      "pitfalls": [
+        "Arterioles have the largest pressure DROP and the highest resistance; capillaries have the largest total CROSS-SECTIONAL AREA and the slowest velocity. These are different superlatives for different vessels.",
+        "Veins hold most of the blood volume but generate almost none of the resistance; do not equate capacitance with resistance.",
+        "Systemic arterioles dilate in hypoxia; pulmonary arterioles CONSTRICT in hypoxia. This inversion is heavily tested.",
+        "PCWP estimates LEFT ATRIAL pressure, not pulmonary artery pressure. A high PA pressure with a normal wedge indicates precapillary (pulmonary arterial) disease; a high wedge indicates left heart disease.",
+        "Right ventricular systolic pressure equals pulmonary artery systolic pressure in the absence of pulmonic stenosis - which is how echocardiography estimates PA pressure from the tricuspid regurgitant jet."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025, Circulation through organs / Capillary fluid exchange",
+        "Costanzo Physiology 7e, ch. 4",
+        "Boron & Boulpaep Medical Physiology 4e, ch. 19-20, 31",
+        "https://cvphysiology.com/blood-pressure/bp003"
+      ]
+    }
+  ],
+  "normalValues": [
+    {
+      "parameter": "Systolic / diastolic blood pressure",
+      "value": "120 / 80",
+      "units": "mm Hg",
+      "notes": "Normal per current guidelines is <120/<80; 120-129/<80 is elevated; stage 1 hypertension is 130-139 or 80-89 mm Hg."
+    },
+    {
+      "parameter": "Mean arterial pressure (MAP)",
+      "value": "70-100 (about 93 at 120/80)",
+      "units": "mm Hg",
+      "notes": "MAP = DBP + 1/3 pulse pressure at resting heart rate. MAP >= 60-65 mm Hg is generally needed to perfuse vital organs."
+    },
+    {
+      "parameter": "Pulse pressure",
+      "value": "40 (about 30-50)",
+      "units": "mm Hg",
+      "notes": "Proportional to stroke volume divided by arterial compliance."
+    },
+    {
+      "parameter": "Heart rate",
+      "value": "60-100",
+      "units": "beats/min",
+      "notes": "Below 60 is bradycardia (normal in trained athletes); above 100 is tachycardia."
+    },
+    {
+      "parameter": "Stroke volume",
+      "value": "60-100 (about 70)",
+      "units": "mL/beat",
+      "notes": "SV = EDV - ESV, roughly 120 mL - 50 mL."
+    },
+    {
+      "parameter": "Cardiac output",
+      "value": "4-8 (about 5)",
+      "units": "L/min",
+      "notes": "CO = SV x HR. Can increase 4-6 fold with maximal exercise."
+    },
+    {
+      "parameter": "Cardiac index",
+      "value": "2.5-4.0",
+      "units": "L/min/m^2",
+      "notes": "Cardiac output normalized to body surface area. Cardiogenic shock is generally defined at CI < 2.2 L/min/m^2."
+    },
+    {
+      "parameter": "Left ventricular ejection fraction",
+      "value": "55-70 (normal >= 55)",
+      "units": "%",
+      "notes": "HFrEF is EF <= 40%; HF with mildly reduced EF is 41-49%; HFpEF is EF >= 50%."
+    },
+    {
+      "parameter": "LV end-diastolic volume (EDV)",
+      "value": "about 120 (100-160)",
+      "units": "mL",
+      "notes": "The rightmost point of the pressure-volume loop."
+    },
+    {
+      "parameter": "LV end-systolic volume (ESV)",
+      "value": "about 50 (30-60)",
+      "units": "mL",
+      "notes": "The leftmost point of the pressure-volume loop; determined mainly by contractility and afterload."
+    },
+    {
+      "parameter": "Central venous pressure / right atrial pressure (CVP, RAP)",
+      "value": "2-6 (mean)",
+      "units": "mm Hg",
+      "notes": "Equivalent to a JVP of about 6-9 cm H2O measured from the sternal angle plus 5 cm."
+    },
+    {
+      "parameter": "Right ventricular pressure",
+      "value": "25 / 4 (systolic/end-diastolic)",
+      "units": "mm Hg",
+      "notes": "RV systolic pressure equals PA systolic pressure when the pulmonic valve is normal."
+    },
+    {
+      "parameter": "Pulmonary artery pressure",
+      "value": "25 / 10; mean 10-18",
+      "units": "mm Hg",
+      "notes": "Pulmonary hypertension is defined by a resting mean PAP > 20 mm Hg (older criterion >= 25 mm Hg)."
+    },
+    {
+      "parameter": "Pulmonary capillary wedge pressure (PCWP)",
+      "value": "6-12 (often quoted 4-12)",
+      "units": "mm Hg",
+      "notes": "Estimates left atrial and therefore LV end-diastolic pressure. Elevated in left heart failure and mitral stenosis; normal or low in ARDS and in precapillary pulmonary arterial hypertension."
+    },
+    {
+      "parameter": "Left ventricular end-diastolic pressure (LVEDP)",
+      "value": "4-12",
+      "units": "mm Hg",
+      "notes": "Rises in HFpEF, HFrEF, aortic stenosis, and ischemia; PCWP exceeds LVEDP in mitral stenosis."
+    },
+    {
+      "parameter": "Left atrial pressure (mean)",
+      "value": "4-12",
+      "units": "mm Hg",
+      "notes": "Approximated clinically by PCWP."
+    },
+    {
+      "parameter": "Systemic vascular resistance (SVR)",
+      "value": "800-1200",
+      "units": "dyn.s.cm^-5",
+      "notes": "SVR = 80 x (MAP - CVP)/CO; equals about 10-15 Wood units. Low in distributive (septic, anaphylactic, neurogenic) shock; high in cardiogenic and hypovolemic shock."
+    },
+    {
+      "parameter": "Pulmonary vascular resistance (PVR)",
+      "value": "< 250 (typically 20-130)",
+      "units": "dyn.s.cm^-5",
+      "notes": "Divide by 80 for Wood units: < 250 dyn.s.cm^-5 is about < 3 Wood units, and the typical normal 20-130 dyn.s.cm^-5 is about 0.25-1.6 Wood units. PVR is roughly one-tenth of SVR. PVR > 2 Wood units is the current cut-off in the hemodynamic definition of precapillary pulmonary hypertension (the older cut-off was 3 Wood units)."
+    },
+    {
+      "parameter": "Mean systemic filling pressure",
+      "value": "about 7",
+      "units": "mm Hg",
+      "notes": "The x-intercept of the vascular function (venous return) curve; set by blood volume and venous compliance."
+    },
+    {
+      "parameter": "Coronary blood flow (resting)",
+      "value": "about 250 (about 5% of cardiac output)",
+      "units": "mL/min",
+      "notes": "Myocardial oxygen extraction at rest is about 70-80%, the highest in the body; coronary flow reserve is roughly 4-5 fold."
+    },
+    {
+      "parameter": "Total blood volume",
+      "value": "about 5 L (about 70 mL/kg)",
+      "units": "L",
+      "notes": "About 65-70% resides in the systemic veins (capacitance vessels)."
+    },
+    {
+      "parameter": "Plasma volume",
+      "value": "about 3 L (about 40 mL/kg)",
+      "units": "L",
+      "notes": "60-40-20 rule: total body water 60% of body weight, ICF 40%, ECF 20%; plasma is about 1/4 of ECF and interstitium about 3/4."
+    },
+    {
+      "parameter": "Hematocrit",
+      "value": "41-53% (male), 36-46% (female)",
+      "units": "%",
+      "notes": "Used to convert renal plasma flow to renal blood flow."
+    },
+    {
+      "parameter": "Glomerular filtration rate (GFR)",
+      "value": "about 100-125 (about 180 L/day)",
+      "units": "mL/min",
+      "notes": "Measured by inulin clearance (freely filtered, neither secreted nor reabsorbed); estimated clinically by creatinine clearance, which slightly OVERestimates GFR because of tubular creatinine secretion."
+    },
+    {
+      "parameter": "Renal plasma flow (RPF)",
+      "value": "about 600 (500-700)",
+      "units": "mL/min",
+      "notes": "Effective RPF is estimated by para-aminohippuric acid (PAH) clearance, which slightly UNDERestimates true RPF (extraction is about 90%, not 100%)."
+    },
+    {
+      "parameter": "Renal blood flow (RBF)",
+      "value": "about 1000-1200 (20-25% of cardiac output)",
+      "units": "mL/min",
+      "notes": "RBF = RPF / (1 - hematocrit)."
+    },
+    {
+      "parameter": "Filtration fraction (FF)",
+      "value": "about 0.20 (20%)",
+      "units": "fraction",
+      "notes": "FF = GFR / RPF. INCREASED by efferent arteriolar constriction (angiotensin II) and by dehydration (rising oncotic pressure); DECREASED by ACE inhibitors/ARBs (efferent dilation), by increased plasma protein concentration, and by ureteral obstruction. AFFERENT arteriolar constriction (NSAIDs) lowers RPF and GFR roughly proportionally, so FF shows NO CHANGE - do not record it as a fall."
+    },
+    {
+      "parameter": "Serum sodium",
+      "value": "136-146",
+      "units": "mEq/L",
+      "notes": "NBME/USMLE reference range."
+    },
+    {
+      "parameter": "Serum potassium",
+      "value": "3.5-5.0",
+      "units": "mEq/L",
+      "notes": "NBME/USMLE reference range. Loop and thiazide diuretics lower it; ACE inhibitors, ARBs, potassium-sparing diuretics, and spironolactone raise it."
+    },
+    {
+      "parameter": "Serum chloride",
+      "value": "95-105",
+      "units": "mEq/L",
+      "notes": "NBME/USMLE reference range."
+    },
+    {
+      "parameter": "Serum bicarbonate",
+      "value": "22-28",
+      "units": "mEq/L",
+      "notes": "NBME/USMLE reference range. Increased in metabolic alkalosis and compensated respiratory acidosis."
+    },
+    {
+      "parameter": "Serum calcium (total)",
+      "value": "8.4-10.2",
+      "units": "mg/dL",
+      "notes": "NBME/USMLE reference range. Roughly 45% ionized, 40% albumin-bound, 15% complexed; correct by adding about 0.8 mg/dL per 1 g/dL that albumin falls below 4 g/dL."
+    },
+    {
+      "parameter": "Serum magnesium",
+      "value": "1.5-2.0",
+      "units": "mg/dL (as printed on the NBME sheet)",
+      "notes": "The official NBME Laboratory Values sheet prints 'Magnesium (Mg2+) 1.5-2.0 mg/dL' with an SI interval of 0.75-1.0 mmol/L. Note those two are NOT interconvertible - 0.75-1.0 mmol/L is about 1.8-2.4 mg/dL, which is also what most clinical labs report - so the sheet's conventional column reads like an mEq/L range. Use the printed 1.5-2.0 on exam day and do not lose time reconciling it. Hypomagnesemia causes refractory hypokalemia and hypocalcemia (impaired PTH release and end-organ resistance) and prolongs the QT interval."
+    },
+    {
+      "parameter": "Serum phosphorus (inorganic)",
+      "value": "3.0-4.5",
+      "units": "mg/dL",
+      "notes": "NBME/USMLE reference range."
+    },
+    {
+      "parameter": "Serum creatinine",
+      "value": "0.6-1.2",
+      "units": "mg/dL",
+      "notes": "NBME/USMLE reference range (SI 53-106 micromol/L). Insensitive early: GFR must fall roughly 50% before creatinine rises appreciably."
+    },
+    {
+      "parameter": "Blood urea nitrogen (BUN)",
+      "value": "7-18",
+      "units": "mg/dL",
+      "notes": "NBME/USMLE reference range. A BUN:creatinine ratio > 20:1 suggests prerenal azotemia (or GI bleeding); < 15:1 suggests intrinsic renal disease."
+    },
+    {
+      "parameter": "Creatinine clearance",
+      "value": "97-137 (male), 88-128 (female)",
+      "units": "mL/min",
+      "notes": "NBME/USMLE reference range. CrCl = (U_Cr x V) / P_Cr. Slightly OVERestimates true GFR because creatinine is also secreted by the proximal tubule (organic cation transporter); trimethoprim and cimetidine block that secretion and raise serum creatinine without changing GFR."
+    },
+    {
+      "parameter": "Serum uric acid",
+      "value": "3.0-8.2",
+      "units": "mg/dL",
+      "notes": "NBME/USMLE reference range (SI 0.18-0.48 mmol/L). RAISED by loop and thiazide diuretics (volume contraction plus competition for the proximal URAT1/organic anion transporter), pyrazinamide, niacin, cyclosporine, low-dose aspirin, and cell turnover (tumor lysis); LOWERED by probenecid, losartan (uricosuric among ARBs), fenofibrate, allopurinol/febuxostat, and high-dose aspirin."
+    },
+    {
+      "parameter": "Serum osmolality",
+      "value": "275-295",
+      "units": "mOsmol/kg H2O",
+      "notes": "Calculated osmolality = 2 x [Na] + glucose/18 + BUN/2.8; an osmolal gap > 10 suggests an unmeasured osmole (methanol, ethylene glycol, ethanol, mannitol)."
+    }
+  ]
+}

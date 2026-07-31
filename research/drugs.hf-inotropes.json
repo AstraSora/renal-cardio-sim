@@ -1,0 +1,1142 @@
+{
+  "domain": "hf-inotropes",
+  "drugs": [
+    {
+      "id": "digoxin",
+      "name": "Digoxin",
+      "aka": ["Digitalis", "cardiac glycoside", "Lanoxin"],
+      "class": "Cardiac glycoside (positive inotrope, negative chronotrope/dromotrope)",
+      "classId": "cardiac-glycoside",
+      "target": "Alpha subunit of the sarcolemmal Na+/K+-ATPase (binds the extracellular K+-binding site); downstream effect on the Na+/Ca2+ exchanger (NCX1)",
+      "site": "Cardiac myocyte sarcolemma; plus vagally mediated action at the SA and AV nodes",
+      "moa": "Digoxin reversibly inhibits the Na+/K+-ATPase, raising intracellular Na+ and thereby reducing the Na+ gradient that drives the Na+/Ca2+ exchanger in forward (Ca2+-extruding) mode. Intracellular Ca2+ accumulates and is loaded into the sarcoplasmic reticulum, so each systole releases more Ca2+ and contractility rises. Separately, digoxin stimulates vagal (parasympathetic) tone, which slows SA nodal firing and markedly slows AV nodal conduction.",
+      "effects": {
+        "contractility": 2,
+        "co": 1,
+        "sv": 1,
+        "hr": -1,
+        "conductionAV": -2,
+        "prInterval": 1,
+        "apd": -1,
+        "qtInterval": -1,
+        "automaticity": 1,
+        "sympatheticTone": -1,
+        "serumK": 1
+      },
+      "effectNotes": "Net effect is increased contractility and cardiac output with a SLOWED ventricular rate (inotropy up, chronotropy/dromotropy down) — the only oral inotrope in common use; the serumK increase applies only to acute overdose (Na+/K+-ATPase blockade strands K+ extracellularly), whereas chronic therapeutic dosing does not raise K+ and hypokalemia is instead a precipitant of toxicity.",
+      "uses": [
+        "Rate control in atrial fibrillation/flutter, particularly when hypotension precludes beta blockers or CCBs, or as add-on in HFrEF with AF",
+        "HFrEF — symptomatic improvement and reduced hospitalization; NO mortality benefit (DIG trial)"
+      ],
+      "adverse": [
+        "GI prodrome: anorexia, nausea, vomiting, abdominal pain (often the earliest sign)",
+        "Blurry YELLOW-GREEN vision / xanthopsia, halos ('van Gogh sign'), scotomata",
+        "Confusion, delirium, weakness — especially in the elderly",
+        "Arrhythmias: atrial tachycardia WITH AV block (classic), bidirectional ventricular tachycardia (highly specific), any bradyarrhythmia or ectopy",
+        "Hyperkalemia in ACUTE toxicity — magnitude of hyperkalemia is a strong prognostic marker",
+        "Gynecomastia (steroid-like structure)"
+      ],
+      "contra": [
+        "Renal failure — digoxin is renally cleared; dose must be reduced (t1/2 ~40 h normally, much longer in CKD)",
+        "Hypokalemia, hypomagnesemia, hypercalcemia — all potentiate toxicity",
+        "Drugs that raise digoxin levels: quinidine, amiodarone, verapamil, propafenone, azole antifungals, macrolides, cyclosporine (P-glycoprotein inhibition, displacement from tissue binding, reduced renal clearance)",
+        "Loop and thiazide diuretics indirectly precipitate toxicity by causing hypokalemia",
+        "Avoid in HOCM and in WPW with atrial fibrillation (AV nodal blockade favors conduction down the accessory pathway)",
+        "Advanced AV block without a pacemaker"
+      ],
+      "pearls": [
+        "Digoxin ECG at THERAPEUTIC levels (not toxicity): downsloping 'scooped' ST depression (Salvador Dali mustache / reverse tick), flattened or inverted T waves, SHORTENED QT, prolonged PR.",
+        "Hypokalemia worsens toxicity because K+ and digoxin compete for the same site on the Na+/K+-ATPase — less K+ means more digoxin bound.",
+        "Acute toxicity = hyperkalemia + GI symptoms; chronic toxicity = visual changes, confusion, arrhythmias, often normal or low K+.",
+        "Antidote/management: normalize K+ and Mg2+ SLOWLY, give anti-digoxin Fab fragments, atropine or temporary pacing for bradycardia, lidocaine or phenytoin for ventricular arrhythmias. AVOID IV calcium (theoretical 'stone heart') and AVOID class IA antiarrhythmics.",
+        "Narrow therapeutic index — target trough ~0.5–0.9 ng/mL in HF; toxicity is common above ~2 ng/mL but can occur at 'therapeutic' levels if K+ is low.",
+        "Large volume of distribution (binds skeletal muscle) — NOT removed by dialysis.",
+        "Bidirectional VT: think digoxin toxicity, catecholaminergic polymorphic VT (CPVT), or aconite poisoning."
+      ],
+      "electrolytes": "Acute overdose causes HYPERKALEMIA (pump inhibition); hypokalemia and hypomagnesemia are precipitants rather than consequences; hypercalcemia potentiates toxicity.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (cardiac glycosides)",
+        "Katzung Basic & Clinical Pharmacology — Drugs Used in Heart Failure",
+        "Costanzo Physiology — Cardiac muscle excitation-contraction coupling",
+        "https://www.ncbi.nlm.nih.gov/books/NBK556101/"
+      ]
+    },
+    {
+      "id": "digoxin-immune-fab",
+      "name": "Digoxin immune Fab",
+      "aka": ["DigiFab", "anti-digoxin antibody fragments", "digoxin-specific Fab"],
+      "class": "Antidote — ovine antibody Fab fragments",
+      "classId": "antidote",
+      "target": "Digoxin molecule itself (immune complex formation), not a physiologic receptor",
+      "site": "Intravascular and interstitial compartments; the Fab–digoxin complex is renally excreted",
+      "moa": "Ovine IgG Fab fragments bind free digoxin with very high affinity, creating a concentration gradient that pulls digoxin off tissue Na+/K+-ATPase binding sites. The inert complex is then cleared by the kidney, reversing pump inhibition within minutes to hours.",
+      "effects": {
+        "contractility": -1,
+        "conductionAV": 1,
+        "automaticity": -1,
+        "serumK": -1,
+        "hr": 1
+      },
+      "effectNotes": "Reverses all digoxin effects — AV conduction recovers, ectopy resolves, and the hyperkalemia of acute toxicity corrects as the Na+/K+-ATPase is freed; contractility returns to the patient's untreated baseline, which can unmask decompensated heart failure or rapid ventricular response in AF.",
+      "uses": [
+        "Life-threatening digoxin-induced arrhythmia (ventricular arrhythmia, high-grade AV block, hemodynamically unstable bradycardia)",
+        "Acute digoxin toxicity with hyperkalemia — classically taught as serum K+ > 5.0–5.5 mEq/L; the 2024 expert consensus most strongly endorses K+ ≥ 6.0 mEq/L when no arrhythmia is present, and treats 5.0–5.5 as a judgment call",
+        "Large known ingestion or markedly elevated serum digoxin level with end-organ dysfunction",
+        "Also effective for other cardiac glycosides (oleander, foxglove)"
+      ],
+      "adverse": [
+        "Rebound heart failure or rapid ventricular rate in AF once inotropy/AV blockade is withdrawn",
+        "Hypokalemia as K+ is driven back intracellularly — monitor closely",
+        "Hypersensitivity reactions (ovine protein)"
+      ],
+      "contra": ["No absolute contraindication in life-threatening toxicity; use caution in known sheep-protein allergy"],
+      "pearls": [
+        "After Fab administration, standard TOTAL serum digoxin assays become falsely elevated because they measure antibody-bound (inactive) drug — do not use levels to guide further dosing.",
+        "Give Fab BEFORE treating hyperkalemia aggressively; calcium is avoided in digoxin-induced hyperkalemia."
+      ],
+      "electrolytes": "Corrects the hyperkalemia of acute toxicity; watch for overshoot hypokalemia.",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK556101/",
+        "First Aid for the USMLE Step 1 2025 — Toxicities and antidotes"
+      ]
+    },
+    {
+      "id": "dobutamine",
+      "name": "Dobutamine",
+      "aka": ["Dobutrex"],
+      "class": "Synthetic catecholamine — selective beta-1 agonist (inodilator)",
+      "classId": "beta1-agonist-inotrope",
+      "target": "Beta-1 adrenergic receptor (Gs) >> beta-2 > alpha-1",
+      "site": "Cardiac myocytes (SA node, atrial and ventricular myocardium); modest vascular beta-2 effect",
+      "moa": "Beta-1 stimulation activates Gs → adenylyl cyclase → cAMP → PKA, which phosphorylates L-type Ca2+ channels and phospholamban, increasing Ca2+ influx and SR Ca2+ uptake. The result is a strong positive inotropic effect with comparatively modest chronotropy. Dobutamine is a racemate whose enantiomers have opposing alpha-1 activity, so net alpha effect is minimal and residual beta-2 activity produces mild vasodilation.",
+      "effects": {
+        "contractility": 3,
+        "co": 2,
+        "sv": 2,
+        "hr": 1,
+        "svr": -1,
+        "afterload": -1,
+        "myocardialO2Demand": 2,
+        "automaticity": 2
+      },
+      "effectNotes": "MAP is typically unchanged or only slightly increased because the rise in cardiac output is offset by mild beta-2 mediated fall in SVR — dobutamine is an inotrope, NOT a reliable pressor, and can drop blood pressure in a hypovolemic or vasodilated patient.",
+      "uses": [
+        "Acute decompensated HF with low output ('cold and wet') — bridge to definitive therapy",
+        "Cardiogenic shock (as inotropic support after MAP is secured with a vasopressor)",
+        "Pharmacologic stress testing when the patient cannot exercise (dobutamine stress echocardiography)"
+      ],
+      "adverse": [
+        "Tachycardia and tachyarrhythmias (atrial and ventricular)",
+        "Increased myocardial O2 demand — may precipitate ischemia in CAD",
+        "Hypotension if the patient is volume-depleted or vasodilated",
+        "Tachyphylaxis/tolerance with infusions beyond ~72 h (beta receptor downregulation)",
+        "Increased mortality with chronic/outpatient use"
+      ],
+      "contra": [
+        "Hypertrophic obstructive cardiomyopathy and other dynamic LVOT obstruction (inotropy worsens the gradient)",
+        "Severe aortic stenosis with fixed obstruction — use cautiously",
+        "Untreated tachyarrhythmias",
+        "Hypovolemia — correct volume first"
+      ],
+      "pearls": [
+        "Classic vignette: hypotensive patient with pulmonary edema, cold extremities, and low cardiac index — 'cold and wet' HF profile.",
+        "Contrast with milrinone: dobutamine works THROUGH the beta receptor, so its effect is blunted in patients on chronic beta blockers; milrinone bypasses the receptor.",
+        "Beta-2 mediated vasodilation lowers diastolic pressure slightly, so pulse pressure tends to widen."
+      ],
+      "electrolytes": "Beta-2 activity can cause mild hypokalemia (intracellular K+ shift) with high-dose infusions.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Sympathomimetics",
+        "Katzung — Adrenoceptor Agonists; Drugs Used in Heart Failure"
+      ]
+    },
+    {
+      "id": "dopamine",
+      "name": "Dopamine",
+      "aka": ["Intropin"],
+      "class": "Endogenous catecholamine — dose-dependent D1/beta-1/alpha-1 agonist",
+      "classId": "mixed-catecholamine",
+      "target": "D1 dopaminergic receptors (Gs) at low dose; beta-1 (Gs) at intermediate dose; alpha-1 (Gq) at high dose. Also promotes norepinephrine release from sympathetic nerve terminals.",
+      "site": "Renal, mesenteric, coronary and cerebral vascular beds (D1); myocardium (beta-1); systemic arterioles and veins (alpha-1)",
+      "moa": "Dopamine is the immediate precursor of norepinephrine and stimulates receptors in a dose-dependent hierarchy. At low infusion rates D1 receptors on renal and splanchnic vessels raise cAMP and vasodilate. At intermediate rates beta-1 stimulation increases contractility and heart rate. At high rates alpha-1 stimulation dominates, producing systemic vasoconstriction that can override the earlier renal vasodilation.",
+      "effects": {
+        "contractility": 2,
+        "co": 2,
+        "hr": 2,
+        "map": 1,
+        "svr": 1,
+        "rbf": 1,
+        "automaticity": 2,
+        "myocardialO2Demand": 2
+      },
+      "effectNotes": "Effects shown are for the intermediate (beta-1 predominant) range; the profile shifts continuously with dose — roughly <5 mcg/kg/min is D1-dominant (renal/mesenteric vasodilation, little pressor effect), 5–10 mcg/kg/min is beta-1 dominant (↑CO, ↑HR, SVR little changed), and >10 mcg/kg/min is alpha-1 dominant (↑SVR, ↑MAP, and renal vasodilation is lost).",
+      "uses": [
+        "Shock with bradycardia or symptomatic bradycardia unresponsive to atropine",
+        "Second-line vasopressor when norepinephrine is unavailable or in highly selected patients with low HR and low arrhythmia risk"
+      ],
+      "adverse": [
+        "Tachyarrhythmias — significantly more frequent than with norepinephrine (SOAP II)",
+        "Excess vasoconstriction with digital/limb ischemia at high doses",
+        "Extravasation causes tissue necrosis — treat with local phentolamine (alpha blockade)",
+        "Suppresses anterior pituitary prolactin and TSH release (dopamine is the tonic inhibitor of prolactin)",
+        "Nausea and vomiting (chemoreceptor trigger zone D2)"
+      ],
+      "contra": [
+        "Pheochromocytoma",
+        "Uncorrected tachyarrhythmias",
+        "Should not be used routinely for renal protection"
+      ],
+      "pearls": [
+        "IMPORTANT — 'renal dose dopamine' is a discredited teaching point. Low-dose dopamine does increase renal blood flow and urine output transiently, but randomized trials show NO reduction in acute kidney injury, need for dialysis, or mortality. It is not recommended for renal protection.",
+        "SOAP II trial: dopamine vs norepinephrine as first-line vasopressor in shock showed more arrhythmias with dopamine and higher mortality in the cardiogenic shock subgroup — norepinephrine is preferred.",
+        "Dopamine does not cross the blood-brain barrier, which is why L-DOPA (not dopamine) is used in Parkinson disease.",
+        "Mnemonic for the ladder: Dopamine Dilates (D1), then Drives the heart (beta-1), then Constricts (alpha-1)."
+      ],
+      "electrolytes": "No characteristic direct electrolyte effect; low-dose natriuresis reflects renal vasodilation and inhibition of proximal tubular Na+/H+ exchange and Na+/K+-ATPase.",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK535451/",
+        "First Aid for the USMLE Step 1 2025 — Sympathomimetics",
+        "Katzung — Adrenoceptor Agonists"
+      ]
+    },
+    {
+      "id": "milrinone",
+      "name": "Milrinone",
+      "aka": ["Primacor", "inodilator"],
+      "class": "Phosphodiesterase-3 (PDE3) inhibitor",
+      "classId": "pde3-inhibitor",
+      "target": "Phosphodiesterase isoenzyme 3 (cAMP-specific PDE3) in cardiac myocytes and vascular smooth muscle",
+      "site": "Myocardium and systemic/pulmonary arterial smooth muscle",
+      "moa": "Inhibiting PDE3 prevents cAMP breakdown. In cardiac myocytes the resulting rise in cAMP/PKA activity increases Ca2+ influx through L-type channels and SERCA-mediated SR Ca2+ uptake, boosting both contractility and the rate of relaxation (lusitropy). In vascular smooth muscle, elevated cAMP inhibits myosin light chain kinase, producing arterial and venous dilation. Because it acts downstream of the beta receptor, its effect is preserved during beta blockade.",
+      "effects": {
+        "contractility": 2,
+        "co": 2,
+        "sv": 2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -1,
+        "map": -1,
+        "hr": 1,
+        "automaticity": 1,
+        "myocardialO2Demand": 1
+      },
+      "effectNotes": "Classic 'inodilator' — cardiac output rises from combined inotropy and afterload reduction while MAP typically falls, so hypotension is the dose-limiting toxicity; it also lowers pulmonary vascular resistance, which is why it is favored in right ventricular failure and pulmonary hypertension.",
+      "uses": [
+        "Acute decompensated HF / cardiogenic shock, especially in patients already on beta blockers",
+        "Right ventricular failure or HF with pulmonary hypertension (lowers PVR)",
+        "Bridge to transplant or LVAD"
+      ],
+      "adverse": [
+        "Hypotension (most common, dose-limiting)",
+        "Ventricular and atrial arrhythmias",
+        "Accumulation in renal insufficiency (renally cleared) — dose reduce",
+        "Increased mortality when used chronically/orally",
+        "Thrombocytopenia is characteristic of the older congener INAMRINONE (amrinone), not milrinone"
+      ],
+      "contra": [
+        "Severe hypotension / uncorrected hypovolemia",
+        "Severe aortic or pulmonic stenosis (afterload reduction is poorly tolerated)",
+        "Hypertrophic obstructive cardiomyopathy",
+        "Chronic outpatient oral use"
+      ],
+      "pearls": [
+        "PDE3 is the cardiac/vascular isoform (milrinone); PDE5 is the pulmonary/corpus cavernosum isoform (sildenafil); PDE4 is the airway/inflammatory isoform (roflumilast). Methylxanthines (theophylline) are nonselective.",
+        "Choose milrinone over dobutamine when the patient is on a beta blocker, or when pulmonary hypertension/RV failure dominates.",
+        "Choose dobutamine over milrinone in renal failure (milrinone accumulates) and when hypotension is a concern.",
+        "Milrinone has a longer half-life than dobutamine, so hypotension from milrinone takes longer to resolve after stopping the drip."
+      ],
+      "electrolytes": "No characteristic direct electrolyte effect.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Heart failure pharmacology",
+        "Katzung — Drugs Used in Heart Failure",
+        "https://www.ncbi.nlm.nih.gov/books/NBK532943/",
+        "https://cvpharmacology.com/vasodilator/pdei"
+      ]
+    },
+    {
+      "id": "norepinephrine",
+      "name": "Norepinephrine",
+      "aka": ["Noradrenaline", "Levophed"],
+      "class": "Endogenous catecholamine — potent alpha-1 agonist with modest beta-1 activity",
+      "classId": "alpha-agonist-vasopressor",
+      "target": "Alpha-1 (Gq) >> alpha-2 (Gi) ≈ beta-1 (Gs) >>> beta-2 (essentially none)",
+      "site": "Systemic arterioles and veins (alpha-1), myocardium (beta-1)",
+      "moa": "Alpha-1 stimulation activates Gq → phospholipase C → IP3/DAG → rise in intracellular Ca2+ in vascular smooth muscle, causing arterial and venous constriction. Modest beta-1 stimulation adds inotropy. The near-absence of beta-2 activity means there is no offsetting skeletal-muscle vasodilation, so both systolic and diastolic pressure rise.",
+      "effects": {
+        "map": 3,
+        "svr": 3,
+        "afterload": 3,
+        "venousTone": 2,
+        "preload": 1,
+        "contractility": 1,
+        "hr": -1,
+        "rbf": -1,
+        "myocardialO2Demand": 1
+      },
+      "effectNotes": "Both systolic and diastolic pressure rise (pulse pressure changes little), and heart rate typically falls slightly because baroreceptor-mediated reflex vagal tone overrides the drug's direct beta-1 chronotropy — cardiac output is roughly unchanged in a normal heart but often rises in vasoplegic shock because venoconstriction augments venous return.",
+      "uses": [
+        "FIRST-LINE vasopressor in septic/distributive shock (after adequate fluid resuscitation)",
+        "First-line vasopressor in cardiogenic shock (preferred over dopamine)",
+        "Neurogenic shock (covers both the vasodilation and the bradycardia)",
+        "Most undifferentiated shock states requiring a pressor"
+      ],
+      "adverse": [
+        "Peripheral, digital, and mesenteric ischemia; skin necrosis",
+        "Extravasation → tissue necrosis; antidote is local infiltration of PHENTOLAMINE (alpha blocker)",
+        "Reflex bradycardia",
+        "Renal vasoconstriction at high doses (though MAP restoration usually improves net renal perfusion)",
+        "Increased myocardial O2 demand from higher afterload"
+      ],
+      "contra": [
+        "Uncorrected hypovolemia (fill the tank first)",
+        "Use with caution with MAO inhibitors and tricyclic antidepressants (exaggerated pressor response)",
+        "Peripheral infusion should be limited in duration — central access preferred"
+      ],
+      "pearls": [
+        "Norepinephrine 'squeezes but doesn't race' — the reflex bradycardia is the discriminator versus epinephrine on exam questions.",
+        "Alpha-1 → Gq; alpha-2 → Gi; beta-1/beta-2 → Gs. Mnemonic: 'Qiss and Qiq until you're Sick' (alpha-1 Q, alpha-2 i, beta-1/2 s, M1 Q, M2 i, M3 Q).",
+        "Alpha-2 stimulation presynaptically inhibits further norepinephrine release (negative feedback)."
+      ],
+      "electrolytes": "No characteristic direct electrolyte effect (negligible beta-2 means little K+ shift).",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Sympathomimetics",
+        "Katzung — Adrenoceptor Agonists",
+        "Costanzo Physiology — Autonomic nervous system"
+      ]
+    },
+    {
+      "id": "epinephrine",
+      "name": "Epinephrine",
+      "aka": ["Adrenaline", "EpiPen"],
+      "class": "Endogenous catecholamine — nonselective alpha and beta agonist",
+      "classId": "mixed-catecholamine",
+      "target": "Alpha-1, alpha-2, beta-1, beta-2 adrenergic receptors (beta effects predominate at low dose, alpha at high dose)",
+      "site": "Myocardium, systemic and skeletal-muscle vasculature, bronchial smooth muscle, mast cells, liver, skeletal muscle",
+      "moa": "Epinephrine stimulates all adrenoceptors. Beta-1 stimulation raises heart rate, contractility, and conduction velocity; beta-2 stimulation dilates skeletal muscle arterioles and bronchi and stabilizes mast cells; alpha-1 stimulation constricts skin, mucosal, and splanchnic vessels. Beta-2 receptors have higher affinity, so at low concentrations vasodilation predominates and SVR may fall, whereas at high concentrations alpha-1 vasoconstriction dominates and SVR rises.",
+      "effects": {
+        "hr": 3,
+        "contractility": 3,
+        "co": 3,
+        "map": 2,
+        "svr": 1,
+        "automaticity": 3,
+        "myocardialO2Demand": 3,
+        "serumK": -2,
+        "rbf": -1
+      },
+      "effectNotes": "At low dose beta-2 vasodilation lowers diastolic pressure while beta-1 raises systolic pressure, so pulse pressure WIDENS and SVR may fall; at high dose alpha-1 dominates and both systolic and diastolic pressure rise with a clear increase in SVR — MAP rises at essentially all doses because cardiac output climbs steeply.",
+      "uses": [
+        "ANAPHYLAXIS — first-line, intramuscular into the anterolateral thigh; no absolute contraindication",
+        "Cardiac arrest (ACLS) and profound symptomatic bradycardia",
+        "Refractory septic shock as an add-on vasopressor",
+        "Adjunct to local anesthetics to prolong action and limit bleeding (alpha-1 vasoconstriction)",
+        "Severe asthma exacerbation refractory to inhaled therapy",
+        "Croup (nebulized racemic epinephrine)"
+      ],
+      "adverse": [
+        "Tachyarrhythmias, palpitations, myocardial ischemia",
+        "HYPOKALEMIA — beta-2 drives K+ intracellularly via Na+/K+-ATPase (high-yield)",
+        "Hyperglycemia (beta-2 glycogenolysis/gluconeogenesis; alpha-2 inhibits insulin release)",
+        "Lactic acidosis (beta-2 driven aerobic glycolysis)",
+        "Anxiety, tremor, headache, sweating",
+        "Digital ischemia/necrosis if injected into a finger or with extravasation"
+      ],
+      "contra": [
+        "No absolute contraindication in anaphylaxis or arrest",
+        "Relative caution in severe CAD, uncontrolled hypertension, and tachyarrhythmias",
+        "Do not use epinephrine-containing local anesthetic in end-arterial territories in patients with compromised perfusion"
+      ],
+      "pearls": [
+        "Nonselective beta blockade (e.g., propranolol) plus epinephrine → UNOPPOSED alpha-1 → severe hypertension with reflex bradycardia. Patients on beta blockers may also have anaphylaxis refractory to epinephrine — give GLUCAGON (bypasses the beta receptor via Gs).",
+        "Classic experimental sequence: epinephrine alone raises BP; after an alpha blocker (phentolamine) the same dose LOWERS BP — 'epinephrine reversal', which demonstrates the unmasked beta-2 vasodilation.",
+        "Beta-2 mediated intracellular K+ shift makes epinephrine (and albuterol) an acute treatment for hyperkalemia.",
+        "Epinephrine is synthesized from norepinephrine by PNMT, an enzyme induced by cortisol — which is why the adrenal medulla depends on the portal blood supply from the cortex."
+      ],
+      "electrolytes": "HYPOKALEMIA via beta-2 mediated intracellular K+ shift; hyperglycemia; lactic acidosis (elevated anion gap).",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Sympathomimetics; Anaphylaxis",
+        "Katzung — Adrenoceptor Agonists",
+        "Costanzo Physiology — Autonomic pharmacology"
+      ]
+    },
+    {
+      "id": "phenylephrine",
+      "name": "Phenylephrine",
+      "aka": ["Neo-Synephrine"],
+      "class": "Selective alpha-1 adrenergic agonist (pure vasoconstrictor)",
+      "classId": "alpha1-agonist",
+      "target": "Alpha-1 adrenergic receptor (Gq); negligible beta activity",
+      "site": "Systemic arterioles and veins; nasal mucosal vessels; iris dilator (radial) muscle",
+      "moa": "Selective alpha-1 agonism activates Gq → PLC → IP3/DAG → increased intracellular Ca2+ in vascular smooth muscle, producing arteriolar and venous constriction. Because there is no beta-1 activity, the rise in blood pressure triggers a baroreceptor-mediated increase in vagal tone and a reflex fall in heart rate.",
+      "effects": {
+        "svr": 3,
+        "map": 3,
+        "afterload": 3,
+        "venousTone": 2,
+        "preload": 1,
+        "hr": -2,
+        "co": -1,
+        "rbf": -2
+      },
+      "effectNotes": "A pure pressor: SVR and MAP rise while cardiac output falls modestly from the combination of increased afterload and REFLEX BRADYCARDIA — the reflex bradycardia is the single most testable feature and is abolished by atropine or by prior vagotomy.",
+      "uses": [
+        "Hypotension, particularly when tachyarrhythmia makes beta agonism undesirable (e.g., during anesthesia, in AF with RVR)",
+        "Neurogenic shock (though norepinephrine is often preferred because it also supports heart rate)",
+        "Nasal decongestant — TOPICAL (intranasal) phenylephrine is effective; ORAL phenylephrine is essentially ineffective because near-complete first-pass gut/hepatic metabolism leaves negligible bioavailability (FDA proposed removing it from the OTC nasal-decongestant monograph in 2024), so pseudoephedrine is the effective oral agent",
+        "Ophthalmic mydriatic — dilates the pupil WITHOUT cycloplegia (does not paralyze accommodation)",
+        "Can terminate paroxysmal SVT via reflex vagal discharge (historical/board-style)"
+      ],
+      "adverse": [
+        "Reflex bradycardia",
+        "Hypertension, decreased organ perfusion (renal, splanchnic, digital)",
+        "Rebound nasal congestion with prolonged topical use (rhinitis medicamentosa)",
+        "Can precipitate acute angle-closure glaucoma in a narrow-angle eye"
+      ],
+      "contra": [
+        "Severe bradycardia or heart block",
+        "Narrow anterior chamber angle (ophthalmic use)",
+        "Severe hypertension; use caution with MAO inhibitors"
+      ],
+      "pearls": [
+        "Phenylephrine dilates the pupil without cycloplegia; anticholinergics (tropicamide, atropine) cause BOTH mydriasis and cycloplegia — a classic distinguishing question.",
+        "Because it has no beta activity, phenylephrine RAISES diastolic pressure a lot and NARROWS pulse pressure relative to catecholamines with inotropy.",
+        "In an experiment, giving atropine first abolishes phenylephrine's bradycardia — proving the bradycardia is reflex (vagal), not direct.",
+        "Alpha-1 receptors also contract the bladder internal urethral sphincter and prostatic smooth muscle — the rationale for alpha-1 blockers in BPH."
+      ],
+      "electrolytes": "No characteristic direct electrolyte effect.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Sympathomimetics",
+        "Katzung — Adrenoceptor Agonists",
+        "Costanzo Physiology — Baroreceptor reflex"
+      ]
+    },
+    {
+      "id": "vasopressin",
+      "name": "Vasopressin",
+      "aka": ["ADH", "antidiuretic hormone", "arginine vasopressin (AVP)", "Vasostrict"],
+      "class": "Vasopressin receptor agonist (non-catecholamine vasopressor)",
+      "classId": "vasopressin-agonist",
+      "target": "V1a receptor (Gq) on vascular smooth muscle; V2 receptor (Gs) on renal collecting duct principal cells; V1b/V3 on corticotrophs",
+      "site": "Systemic arterioles (V1a); late distal tubule and collecting duct (V2); anterior pituitary (V1b)",
+      "moa": "V1a activation couples to Gq → PLC → IP3/DAG → Ca2+ release, causing vascular smooth muscle constriction independent of adrenergic receptors. V2 activation couples to Gs → cAMP → PKA → insertion of aquaporin-2 water channels into the apical membrane of collecting duct principal cells, increasing free water reabsorption; V2 also increases urea permeability (UT-A1) in the inner medullary collecting duct, sharpening the medullary gradient.",
+      "effects": {
+        "svr": 3,
+        "map": 3,
+        "afterload": 2,
+        "adh": 3,
+        "urineOutput": -2,
+        "serumNa": -1,
+        "bloodVolume": 1,
+        "co": -1,
+        "rbf": -1
+      },
+      "effectNotes": "Raises MAP purely by increasing SVR with no inotropy — cardiac output tends to fall slightly as afterload rises; the V2 antidiuretic effect retains free water and can produce dilutional hyponatremia, and unlike catecholamines, vasopressin retains efficacy in severe acidosis.",
+      "uses": [
+        "Septic/vasodilatory shock — added to norepinephrine as a catecholamine-sparing second agent",
+        "Central diabetes insipidus (desmopressin/DDAVP, a V2-selective analog, is the agent actually used)",
+        "Bleeding esophageal varices (splanchnic vasoconstriction; octreotide is now preferred)",
+        "Desmopressin also for von Willebrand disease and mild hemophilia A (releases vWF and factor VIII from endothelium) and for nocturnal enuresis"
+      ],
+      "adverse": [
+        "HYPONATREMIA (V2-mediated free water retention)",
+        "Mesenteric, digital, and coronary ischemia; skin necrosis",
+        "Decreased cardiac output",
+        "Extravasation necrosis"
+      ],
+      "contra": [
+        "Established mesenteric or coronary ischemia",
+        "Caution in hyponatremia",
+        "Not an inotrope — inadequate as sole support in low-output cardiogenic shock"
+      ],
+      "pearls": [
+        "V1 = Vasoconstriction (Gq); V2 = 2 kidneys / water reabsorption (Gs, aquaporin-2). Simple mnemonic that answers most Step 1 questions on this drug.",
+        "Nephrogenic DI = failure of the V2 receptor or aquaporin-2 → no response to desmopressin; central DI responds to desmopressin. Lithium and demeclocycline cause nephrogenic DI; demeclocycline is used to TREAT SIADH for that reason.",
+        "SIADH is treated with fluid restriction, salt tablets/loops, and V2 antagonists ('-vaptans': tolvaptan, conivaptan).",
+        "Vasopressin works via a non-adrenergic pathway, so it maintains vasoconstriction when catecholamine receptors are downregulated by acidosis or prolonged shock."
+      ],
+      "electrolytes": "V2-mediated water retention → dilutional HYPONATREMIA with inappropriately concentrated urine; no direct effect on K+ or acid-base.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal/Endocrine (ADH); Shock",
+        "Costanzo Physiology — Renal regulation of water balance",
+        "Boron & Boulpaep — Integration of salt and water balance"
+      ]
+    },
+    {
+      "id": "isoproterenol",
+      "name": "Isoproterenol",
+      "aka": ["Isoprenaline", "Isuprel"],
+      "class": "Nonselective beta-1 = beta-2 adrenergic agonist",
+      "classId": "beta-agonist",
+      "target": "Beta-1 and beta-2 adrenergic receptors (Gs) with equal affinity; NO alpha activity",
+      "site": "SA/AV node and myocardium (beta-1); skeletal muscle arterioles and bronchial smooth muscle (beta-2)",
+      "moa": "Equal beta-1 and beta-2 stimulation raises cAMP in cardiac myocytes (increased rate, conduction velocity, and contractility) and in vascular smooth muscle (arteriolar dilation, mainly skeletal muscle). The absence of alpha activity means there is no compensating vasoconstriction.",
+      "effects": {
+        "hr": 3,
+        "contractility": 3,
+        "co": 3,
+        "conductionAV": 2,
+        "automaticity": 3,
+        "svr": -2,
+        "map": -1,
+        "myocardialO2Demand": 3,
+        "serumK": -1
+      },
+      "effectNotes": "The signature pattern is a marked rise in systolic pressure with a FALL in diastolic pressure (beta-2 vasodilation), so pulse pressure widens dramatically while MAP stays flat or drops — cardiac output rises but coronary perfusion pressure falls, which is why isoproterenol is dangerous in ischemic heart disease.",
+      "uses": [
+        "Refractory symptomatic bradycardia or high-grade AV block as a temporizing bridge to pacing",
+        "Bradycardia-dependent torsades de pointes (raises heart rate, shortens QT) while magnesium and pacing are arranged",
+        "Provocation of arrhythmias during electrophysiology study",
+        "Largely of historical/teaching interest otherwise"
+      ],
+      "adverse": [
+        "Tachyarrhythmias, ventricular ectopy",
+        "Marked increase in myocardial O2 demand with simultaneously reduced diastolic coronary perfusion — can precipitate infarction",
+        "Hypotension, flushing, headache, tremor",
+        "Hypokalemia and hyperglycemia (beta-2)"
+      ],
+      "contra": [
+        "Active myocardial ischemia or recent MI",
+        "Tachyarrhythmias, digoxin toxicity-related arrhythmias",
+        "Severe aortic stenosis"
+      ],
+      "pearls": [
+        "Isoproterenol is the exam's canonical 'pure beta agonist': ↑HR, ↑contractility, ↑CO, ↓SVR, ↓diastolic BP, ↑↑pulse pressure, MAP unchanged or slightly down.",
+        "Comparison table logic: epinephrine (alpha+beta) → MAP up; norepinephrine (alpha>beta) → MAP up with reflex bradycardia; isoproterenol (beta only) → MAP flat/down with tachycardia.",
+        "Because it dilates skeletal-muscle beds, isoproterenol increases blood flow to muscle while decreasing renal and splanchnic flow proportionally."
+      ],
+      "electrolytes": "Mild hypokalemia via beta-2 intracellular K+ shift.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Sympathomimetics",
+        "Katzung — Adrenoceptor Agonists",
+        "Costanzo Physiology — Cardiovascular pharmacology"
+      ]
+    },
+    {
+      "id": "ace-inhibitors",
+      "name": "ACE inhibitors (lisinopril, enalapril, captopril, ramipril)",
+      "aka": ["'-pril' drugs", "angiotensin-converting enzyme inhibitors"],
+      "class": "Renin-angiotensin system inhibitor — GDMT pillar 1 (option A)",
+      "classId": "raas-inhibitor",
+      "target": "Angiotensin-converting enzyme (ACE, also called kininase II), a dipeptidyl carboxypeptidase",
+      "site": "Predominantly pulmonary capillary endothelium; also renal and systemic vascular endothelium",
+      "moa": "Blockade of ACE prevents conversion of angiotensin I to angiotensin II, lowering vasoconstriction and aldosterone secretion. Because ACE is also kininase II, inhibition allows bradykinin to accumulate, adding vasodilation but also causing cough and angioedema. Loss of angiotensin II preferentially dilates the EFFERENT arteriole, dropping intraglomerular pressure, GFR, and filtration fraction — the basis of both renoprotection and the expected creatinine bump.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -1,
+        "angiotensinII": -3,
+        "aldosterone": -2,
+        "reninActivity": 2,
+        "adh": -1,
+        "sympatheticTone": -1,
+        "gfr": -1,
+        "filtrationFraction": -2,
+        "serumCr": 1,
+        "serumK": 2,
+        "natriuresis": 1,
+        "bloodVolume": -1
+      },
+      "effectNotes": "Reduces both preload and afterload and, more importantly for HFrEF, blocks angiotensin II- and aldosterone-driven adverse ventricular remodeling — a rise in creatinine up to about 30% is expected from efferent arteriolar dilation and is not a reason to stop the drug.",
+      "uses": [
+        "HFrEF — mortality benefit; a core pillar of guideline-directed medical therapy",
+        "Hypertension, particularly with diabetes or CKD",
+        "Diabetic and non-diabetic proteinuric nephropathy (slows progression)",
+        "Post-MI, especially with LV dysfunction"
+      ],
+      "adverse": [
+        "Dry COUGH (reported 5-20%, commonly quoted ~10%; bradykinin/substance P mediated)",
+        "ANGIOEDEMA — higher risk in Black patients; can occur years after starting",
+        "Hyperkalemia",
+        "Acute kidney injury (especially with volume depletion, NSAIDs, or renal artery stenosis)",
+        "First-dose hypotension",
+        "Rash and taste disturbance (dysgeusia) — classically captopril, which contains a sulfhydryl group"
+      ],
+      "contra": [
+        "PREGNANCY — fetal renal malformations, oligohydramnios, hypocalvaria, fetal death (absolute contraindication)",
+        "BILATERAL renal artery stenosis (or stenosis in a solitary kidney) — precipitates acute renal failure",
+        "History of angioedema with any ACE inhibitor",
+        "Hyperkalemia; combine cautiously with MRAs, K+ supplements, or NSAIDs",
+        "Do not combine with an ARNI (angioedema risk) — 36-hour washout required"
+      ],
+      "pearls": [
+        "'CAPTOPRIL' mnemonic for adverse effects: Cough, Angioedema, Proteinuria, Taste changes, hypOtension, Pregnancy problems, Rash, Increased renin, Lower angiotensin II.",
+        "In bilateral renal artery stenosis, GFR depends on angiotensin II-mediated efferent constriction; removing it collapses filtration pressure.",
+        "ACE inhibitors lower filtration fraction (efferent dilation) — contrast with sympathetic/angiotensin activation, which raises it.",
+        "Plasma renin rises because the negative feedback of angiotensin II on juxtaglomerular cells is removed."
+      ],
+      "electrolytes": "HYPERKALEMIA (reduced aldosterone), mild natriuresis, and a modest rise in creatinine; can produce a type 4 RTA-like hyperkalemic non-anion-gap acidosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal and Cardiovascular Pharmacology (ACE inhibitors)",
+        "Costanzo Physiology — Renin-angiotensin-aldosterone system",
+        "Katzung — Antihypertensive Agents"
+      ]
+    },
+    {
+      "id": "arbs",
+      "name": "Angiotensin II receptor blockers (losartan, valsartan, candesartan)",
+      "aka": ["'-sartan' drugs", "ARBs", "AT1 receptor antagonists"],
+      "class": "Renin-angiotensin system inhibitor — GDMT pillar 1 (option B)",
+      "classId": "raas-inhibitor",
+      "target": "Angiotensin II type 1 (AT1) receptor, a Gq-coupled GPCR",
+      "site": "Vascular smooth muscle, adrenal zona glomerulosa, renal efferent arteriole, proximal tubule, heart",
+      "moa": "ARBs competitively block angiotensin II at the AT1 receptor, preventing vasoconstriction, aldosterone release, proximal tubular Na+ reabsorption, and pro-fibrotic remodeling. Because ACE (kininase II) is untouched, bradykinin does not accumulate, so cough is uncommon and angioedema is rare.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -1,
+        "aldosterone": -2,
+        "reninActivity": 2,
+        "gfr": -1,
+        "filtrationFraction": -2,
+        "serumCr": 1,
+        "serumK": 2,
+        "natriuresis": 1,
+        "bloodVolume": -1
+      },
+      "effectNotes": "Hemodynamically and renally near-identical to ACE inhibitors but without bradykinin accumulation; note that circulating renin AND angiotensin II levels actually RISE (loss of negative feedback) even though AT1 signaling is blocked, so a rising angiotensin II level does not mean treatment failure.",
+      "uses": [
+        "HFrEF when an ACE inhibitor or ARNI is not tolerated",
+        "Hypertension, diabetic nephropathy, CKD with proteinuria",
+        "Post-MI with LV dysfunction"
+      ],
+      "adverse": [
+        "Hyperkalemia",
+        "Acute kidney injury / rising creatinine",
+        "Hypotension, dizziness",
+        "Angioedema (much rarer than with ACE inhibitors, but reported)",
+        "Fetal toxicity"
+      ],
+      "contra": [
+        "PREGNANCY (same fetal renal toxicity as ACE inhibitors)",
+        "Bilateral renal artery stenosis",
+        "Do not combine an ARB with an ACE inhibitor or with an ARNI"
+      ],
+      "pearls": [
+        "Use an ARB when an ACE inhibitor causes cough — the cough is bradykinin-mediated and ARBs do not raise bradykinin.",
+        "LOSARTAN is uricosuric (inhibits URAT1) and modestly LOWERS serum uric acid — useful in a hypertensive patient with gout.",
+        "ARBs raise plasma renin and angiotensin II; ACE inhibitors raise renin but LOWER angiotensin II. This is a favorite lab-value distinction.",
+        "Aliskiren is a direct renin inhibitor (lowers plasma renin ACTIVITY while renin concentration rises) — do not combine with ACEi/ARB."
+      ],
+      "electrolytes": "Hyperkalemia; losartan additionally lowers uric acid.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Angiotensin II receptor blockers",
+        "Katzung — Antihypertensive Agents",
+        "Costanzo Physiology — RAAS"
+      ]
+    },
+    {
+      "id": "sacubitril-valsartan",
+      "name": "Sacubitril/valsartan",
+      "aka": ["ARNI", "angiotensin receptor-neprilysin inhibitor", "Entresto", "LCZ696"],
+      "class": "Angiotensin receptor-neprilysin inhibitor — GDMT pillar 1 (preferred)",
+      "classId": "arni",
+      "target": "Neprilysin (neutral endopeptidase, a zinc metalloendopeptidase) by sacubitrilat, plus the AT1 receptor by valsartan",
+      "site": "Renal tubular and vascular endothelial surfaces (neprilysin); systemic AT1 receptors",
+      "moa": "Sacubitril is a prodrug converted to sacubitrilat (LBQ657), which inhibits neprilysin. Neprilysin normally degrades ANP, BNP, CNP, bradykinin, adrenomedullin, and substance P, so its inhibition raises natriuretic peptide levels, increasing cGMP-mediated vasodilation, natriuresis, and RAAS suppression. Neprilysin also degrades angiotensin II, so an AT1 blocker (valsartan) must be given with it to prevent unopposed angiotensin II signaling.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -2,
+        "natriuresis": 2,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "aldosterone": -2,
+        "adh": -1,
+        "sympatheticTone": -1,
+        "gfr": -1,
+        "filtrationFraction": -2,
+        "serumCr": 1,
+        "serumK": 2
+      },
+      "effectNotes": "Superior to enalapril for cardiovascular death and HF hospitalization in HFrEF (PARADIGM-HF) and is now the preferred pillar-1 agent; it combines RAAS blockade with augmented natriuretic peptide signaling, so hypotension is the most common adverse effect.",
+      "uses": [
+        "HFrEF (NYHA II–IV) — preferred over ACE inhibitor or ARB when tolerated",
+        "Some benefit in HFpEF, particularly at the lower end of the preserved EF range"
+      ],
+      "adverse": [
+        "HYPOTENSION (most common)",
+        "Hyperkalemia",
+        "Renal impairment / rising creatinine",
+        "Angioedema — in PARADIGM-HF it was numerically MORE frequent than with enalapril (0.5% vs 0.2%; not statistically significant, and the trial's enalapril run-in had already excluded susceptible patients), and markedly more common in Black patients (2.4% vs 0.5%). Do NOT teach ARNI as lower-angioedema-risk than an ACE inhibitor; the shared bradykinin pathway is why concomitant ACEi use is forbidden",
+        "Cough (less than ACE inhibitors)"
+      ],
+      "contra": [
+        "Concomitant ACE inhibitor — requires a 36-HOUR WASHOUT in either direction",
+        "History of angioedema with an ACE inhibitor or ARB",
+        "PREGNANCY (contains an ARB)",
+        "Concomitant aliskiren in diabetes",
+        "Severe hepatic impairment"
+      ],
+      "pearls": [
+        "HIGH-YIELD LAB PEARL: sacubitril raises plasma BNP (BNP is a neprilysin substrate) but LOWERS NT-proBNP (not a substrate). Use NT-proBNP, not BNP, to monitor HF in a patient on Entresto.",
+        "Neprilysin has higher affinity for ANP than BNP, so ANP and urinary cGMP rise most robustly.",
+        "The failure of omapatrilat (a combined ACE + neprilysin inhibitor) from unacceptable angioedema is the historical reason ARNIs pair neprilysin inhibition with an ARB rather than an ACE inhibitor — two bradykinin-degrading enzymes blocked at once is too many.",
+        "The '36-hour rule' between ACE inhibitor and ARNI is a classic exam detail."
+      ],
+      "electrolytes": "Hyperkalemia and natriuresis; mild rise in creatinine.",
+      "sources": [
+        "https://www.jacc.org/doi/10.1016/j.jchf.2020.06.020",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4565085/",
+        "First Aid for the USMLE Step 1 2025 — Heart failure pharmacology"
+      ]
+    },
+    {
+      "id": "beta-blockers-hfref",
+      "name": "Beta blockers for HFrEF (carvedilol, metoprolol succinate, bisoprolol)",
+      "aka": ["evidence-based beta blockers in heart failure"],
+      "class": "Beta-adrenergic antagonist — GDMT pillar 2",
+      "classId": "beta-blocker",
+      "target": "Beta-1 adrenergic receptor (all three); carvedilol additionally blocks beta-2 and alpha-1",
+      "site": "Cardiac myocytes and SA/AV nodes; juxtaglomerular cells; vascular smooth muscle (carvedilol alpha-1)",
+      "moa": "Blocking beta-1 receptors lowers cAMP/PKA signaling, reducing heart rate, contractility, and AV nodal conduction, and reducing renin release from juxtaglomerular cells. In chronic heart failure the durable benefit comes from interrupting chronic catecholamine toxicity — beta receptors are upregulated, arrhythmic risk falls, and adverse ventricular remodeling reverses with a rise in ejection fraction over weeks to months.",
+      "effects": {
+        "hr": -3,
+        "contractility": -2,
+        "co": -1,
+        "map": -1,
+        "conductionAV": -2,
+        "prInterval": 2,
+        "automaticity": -2,
+        "reninActivity": -2,
+        "angiotensinII": -1,
+        "sympatheticTone": -2,
+        "myocardialO2Demand": -3
+      },
+      "effectNotes": "Strongly BIPHASIC — acutely negative inotropy can lower cardiac output and worsen congestion, but over weeks to months reverse remodeling raises ejection fraction and cardiac output above baseline; this is why beta blockers are started at low dose in a euvolemic patient and never initiated during acute decompensation.",
+      "uses": [
+        "HFrEF — mortality benefit proven ONLY for carvedilol, metoprolol SUCCINATE (extended-release), and bisoprolol",
+        "Post-MI secondary prevention",
+        "Rate control in atrial fibrillation",
+        "Stable angina, hypertension"
+      ],
+      "adverse": [
+        "Bradycardia, AV block",
+        "Acute worsening of heart failure if started during decompensation or titrated too fast",
+        "Fatigue, exercise intolerance, depression, sleep disturbance",
+        "Masks the adrenergic warning symptoms of hypoglycemia (tremor, palpitations) but NOT diaphoresis — high yield in diabetics",
+        "Bronchospasm with nonselective agents (carvedilol) in asthma/COPD",
+        "Erectile dysfunction",
+        "Dyslipidemia (↑triglycerides, ↓HDL) with older agents",
+        "Rebound tachycardia/hypertension/ischemia on abrupt withdrawal"
+      ],
+      "contra": [
+        "Acutely DECOMPENSATED heart failure or cardiogenic shock",
+        "Severe bradycardia, sick sinus syndrome, second- or third-degree AV block without a pacemaker",
+        "Severe reactive airway disease (nonselective agents)",
+        "Cocaine-associated chest pain — theoretical unopposed alpha-1 vasoconstriction",
+        "Pheochromocytoma before alpha blockade (must alpha-block first)"
+      ],
+      "pearls": [
+        "Only THREE beta blockers have mortality benefit in HFrEF — carvedilol, bisoprolol, metoprolol succinate. Metoprolol TARTRATE (immediate release) is NOT one of them.",
+        "Carvedilol also blocks alpha-1, adding vasodilation — helpful when blood pressure is high, but more orthostatic hypotension.",
+        "Beta-1 selective agents (A through M: Acebutolol, Atenolol, Betaxolol, Bisoprolol, Esmolol, Metoprolol) are safer in asthma; nonselective agents run N through Z (Nadolol, Pindolol, Propranolol, Timolol). The two classic EXCEPTIONS that break the alphabet rule are CARVEDILOL and LABETALOL — both are nonselective beta blockers that additionally block alpha-1, so carvedilol is NOT airway-safe despite starting with 'C'.",
+        "Start low, go slow, and only in a euvolemic patient — 'the sicker they are, the slower you go'.",
+        "Beta blockers reduce renin release (beta-1 on JG cells), a mechanism they share with RAAS blockade."
+      ],
+      "electrolytes": "Can raise serum K+ modestly (beta-2 blockade impairs cellular K+ uptake and reduces aldosterone via lower renin) — relevant with concurrent MRA or ACE inhibitor.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Beta blockers; Heart failure therapy",
+        "Katzung — Adrenoceptor Antagonists; Drugs Used in Heart Failure"
+      ]
+    },
+    {
+      "id": "mineralocorticoid-receptor-antagonists",
+      "name": "Mineralocorticoid receptor antagonists (spironolactone, eplerenone)",
+      "aka": ["MRA", "aldosterone antagonists", "K+-sparing diuretics"],
+      "class": "Mineralocorticoid receptor antagonist — GDMT pillar 3",
+      "classId": "mra",
+      "target": "Cytosolic mineralocorticoid (aldosterone) receptor, a nuclear hormone receptor",
+      "site": "Principal cells of the late distal convoluted tubule and cortical collecting duct; also myocardium and vasculature",
+      "moa": "Competitive antagonism at the mineralocorticoid receptor prevents aldosterone-driven transcription of ENaC subunits, the basolateral Na+/K+-ATPase, and serum/glucocorticoid-regulated kinase (SGK1). Less apical Na+ entry means less lumen-negative transepithelial voltage, so K+ secretion through ROMK and H+ secretion by alpha-intercalated cells both fall. Independent of diuresis, MRAs block aldosterone-mediated myocardial fibrosis, which underlies the mortality benefit in HFrEF.",
+      "effects": {
+        "natriuresis": 1,
+        "kaliuresis": -2,
+        "serumK": 2,
+        "serumMg": 1,
+        "serumHCO3": -1,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "preload": -1,
+        "map": -1
+      },
+      "effectNotes": "A weak diuretic (only about 2% of filtered Na+ is handled at this site) whose HF benefit comes mainly from anti-fibrotic/anti-remodeling effects rather than natriuresis; the negative serumHCO3 value reflects a hyperkalemic non-anion-gap metabolic ACIDOSIS from reduced H+ secretion.",
+      "uses": [
+        "HFrEF — mortality benefit (RALES with spironolactone; EMPHASIS-HF with eplerenone in mild HF)",
+        "Post-MI LV dysfunction (EPHESUS, eplerenone)",
+        "Primary hyperaldosteronism (Conn syndrome) — bilateral disease",
+        "Ascites/edema of cirrhosis (with furosemide) — hyperaldosteronism is the driver",
+        "Resistant hypertension",
+        "Spironolactone also for acne, hirsutism, and PCOS (antiandrogen effect)"
+      ],
+      "adverse": [
+        "HYPERKALEMIA — the dose-limiting and most dangerous adverse effect",
+        "Gynecomastia, breast tenderness, decreased libido, impotence, menstrual irregularity — SPIRONOLACTONE only (it also antagonizes androgen and binds progesterone receptors); eplerenone is receptor-selective and does NOT cause gynecomastia",
+        "Hyperkalemic non-anion-gap metabolic acidosis (type 4 RTA-like)",
+        "Acute kidney injury with over-diuresis"
+      ],
+      "contra": [
+        "Serum K+ > 5.0 mEq/L or significant CKD (typically eGFR < 30)",
+        "Concurrent K+ supplements or other K+-sparing agents",
+        "Caution with ACE inhibitors/ARBs/ARNI, NSAIDs, and trimethoprim (which blocks ENaC and adds to hyperkalemia)",
+        "Addison disease"
+      ],
+      "pearls": [
+        "Spironolactone causes gynecomastia; eplerenone does not — the single most testable distinction between them.",
+        "Triamterene and amiloride are the OTHER K+-sparing diuretics; they block ENaC directly rather than the receptor, so they work even when aldosterone is absent.",
+        "The 'K+ STAys' mnemonic: spironolactone, Triamterene, Amiloride, eplerenone.",
+        "'Aldosterone escape' explains why hyperaldosteronism does not cause edema: increased distal Na+ delivery plus ANP release restores Na+ balance — but K+ wasting and metabolic alkalosis persist."
+      ],
+      "electrolytes": "HYPERKALEMIA, mild natriuresis, Mg2+ sparing, and a hyperkalemic non-anion-gap (type 4 RTA-like) metabolic ACIDOSIS.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Diuretics; Heart failure therapy",
+        "Costanzo Physiology — Distal tubule and collecting duct",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders — Hyperkalemic acidosis"
+      ]
+    },
+    {
+      "id": "sglt2-inhibitors",
+      "name": "SGLT2 inhibitors (dapagliflozin, empagliflozin)",
+      "aka": ["'-flozin' drugs", "gliflozins", "sodium-glucose cotransporter 2 inhibitors"],
+      "class": "SGLT2 inhibitor — GDMT pillar 4",
+      "classId": "sglt2-inhibitor",
+      "target": "Sodium-glucose cotransporter 2 (SGLT2/SLC5A2) on the apical membrane of the early proximal tubule",
+      "site": "S1/S2 segments of the proximal convoluted tubule",
+      "moa": "SGLT2 reabsorbs roughly 90% of filtered glucose along with Na+. Its inhibition produces glucosuria and increased delivery of Na+ and Cl- to the macula densa, which restores tubuloglomerular feedback and constricts the AFFERENT arteriole, lowering intraglomerular pressure. The combination of osmotic diuresis, natriuresis, reduced intraglomerular hypertension, and improved myocardial substrate utilization yields cardiovascular and renal benefit independent of glucose lowering.",
+      "effects": {
+        "natriuresis": 1,
+        "urineOutput": 2,
+        "bloodVolume": -1,
+        "preload": -1,
+        "map": -1,
+        "gfr": -1,
+        "serumCr": 1,
+        "uricAcid": -1
+      },
+      "effectNotes": "Causes an initial, expected 'GFR dip' from afferent arteriolar constriction that reverses long-term renal decline — the acute creatinine rise is a marker of the protective mechanism, not of injury, and benefit in HFrEF and HFpEF is seen whether or not the patient has diabetes.",
+      "uses": [
+        "HFrEF and HFpEF — reduces HF hospitalization and cardiovascular death regardless of diabetes status",
+        "Chronic kidney disease with albuminuria — slows progression",
+        "Type 2 diabetes mellitus",
+        "Atherosclerotic cardiovascular disease risk reduction in T2DM"
+      ],
+      "adverse": [
+        "GENITAL MYCOTIC INFECTIONS (candidal vulvovaginitis, balanitis) and urinary tract infections — driven by glucosuria",
+        "EUGLYCEMIC DIABETIC KETOACIDOSIS — anion-gap acidosis with ketones despite glucose < 250 mg/dL; precipitated by surgery, fasting, or acute illness (hold the drug perioperatively)",
+        "Volume depletion, orthostatic hypotension, and AKI in the elderly or on diuretics",
+        "Fournier gangrene (necrotizing fasciitis of the perineum) — rare but classic",
+        "Increased amputation and fracture signals reported with canagliflozin"
+      ],
+      "contra": [
+        "Type 1 diabetes (high euglycemic DKA risk) and prior DKA",
+        "Active or recurrent genital/urinary infection",
+        "Hold before major surgery or during acute illness/fasting",
+        "Volume depletion or symptomatic hypotension — correct first"
+      ],
+      "pearls": [
+        "Blocking SGLT2 lowers the renal threshold for glucose — the mechanism is the same as the glucosuria seen in familial renal glycosuria (SLC5A2 mutation) and in the physiology of the transport maximum (Tm) curve.",
+        "Euglycemic DKA is the buzzword: anion-gap metabolic acidosis with ketones and a nearly normal glucose in a patient on a '-flozin'.",
+        "SGLT2 inhibitors LOWER serum uric acid (glucosuria drives uricosuria via URAT1/GLUT9), in contrast to thiazides and loops, which raise it.",
+        "Afferent arteriolar constriction is the mechanistic contrast to ACE inhibitors/ARBs, which dilate the EFFERENT arteriole — both lower intraglomerular pressure and both cause an initial creatinine bump.",
+        "SGLT1 (small intestine and the S3 segment) is a different transporter; congenital glucose-galactose malabsorption is an SGLT1 defect."
+      ],
+      "electrolytes": "Mild natriuresis and osmotic diuresis (can cause hypernatremia with inadequate water intake); lowers uric acid; predisposes to euglycemic ketoacidosis (elevated anion gap metabolic acidosis).",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK576405/",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8223636/",
+        "First Aid for the USMLE Step 1 2025 — Diabetes pharmacology; Heart failure therapy",
+        "Costanzo Physiology — Proximal tubule glucose transport"
+      ]
+    },
+    {
+      "id": "ivabradine",
+      "name": "Ivabradine",
+      "aka": ["Corlanor", "Procoralan", "funny current inhibitor"],
+      "class": "Selective sinoatrial node I_f ('funny current') inhibitor",
+      "classId": "if-channel-inhibitor",
+      "target": "HCN channels (hyperpolarization-activated cyclic nucleotide-gated channels, mainly HCN4) carrying the funny current I_f",
+      "site": "SINOATRIAL NODE pacemaker cells (the therapeutic target). HCN4 is also expressed in the AV node, so a modest rate-dependent PR prolongation can occur; there is no effect on ventricular myocardium, contractility, or ventricular repolarization (QT unchanged).",
+      "moa": "I_f is a mixed Na+/K+ inward current activated by hyperpolarization that drives phase 4 spontaneous diastolic depolarization in SA nodal cells. Ivabradine enters and blocks the channel pore from the intracellular side in a use-dependent fashion, flattening the slope of phase 4 so the pacemaker reaches threshold later. Heart rate falls with NO effect on contractility, blood pressure, or ventricular repolarization.",
+      "effects": {
+        "hr": -3,
+        "automaticity": -2,
+        "sv": 1,
+        "preload": 1,
+        "myocardialO2Demand": -2,
+        "prInterval": 1
+      },
+      "effectNotes": "Pure rate reduction — cardiac output is largely preserved because the longer diastole increases ventricular filling and stroke volume, and because contractility and afterload are untouched (unlike a beta blocker); the benefit is reduced HF hospitalization, driven entirely by heart rate lowering.",
+      "uses": [
+        "Chronic stable HFrEF with EF ≤ 35%, in SINUS RHYTHM, with resting HR ≥ 70 bpm despite a maximally tolerated beta blocker (or beta blocker intolerance) — reduces HF hospitalization (SHIFT)",
+        "Chronic stable angina when beta blockers are insufficient or not tolerated (used more in Europe)",
+        "Inappropriate sinus tachycardia"
+      ],
+      "adverse": [
+        "BRADYCARDIA and sinus arrest",
+        "LUMINOUS PHENOMENA / PHOSPHENES — transient enhanced brightness, halos, kaleidoscopic visual effects triggered by sudden light changes; caused by block of retinal I_h, which is carried by the same HCN channel family (classic buzzword)",
+        "New-onset ATRIAL FIBRILLATION",
+        "Hypertension",
+        "Fetal toxicity"
+      ],
+      "contra": [
+        "PREGNANCY (embryo-fetal cardiac toxicity)",
+        "Atrial fibrillation or any non-sinus rhythm — the drug only works on SA nodal automaticity",
+        "Sick sinus syndrome, SA block, or third-degree AV block without a functioning pacemaker",
+        "Resting heart rate < 60 bpm before treatment; acute decompensated HF",
+        "Severe hepatic impairment",
+        "Concomitant strong CYP3A4 INHIBITORS (clarithromycin, itraconazole, HIV protease inhibitors, nefazodone) — raise ivabradine levels"
+      ],
+      "pearls": [
+        "The funny current is 'funny' because it is an INWARD current activated by HYPERPOLARIZATION and carried by both Na+ and K+ — the opposite of what was expected. It is the principal target of sympathetic (cAMP-mediated) and vagal modulation of heart rate.",
+        "Phosphenes are the giveaway on a vignette: an HFrEF patient develops halos and flashes of brightness when lights change.",
+        "Ivabradine requires SINUS rhythm — it does nothing useful in atrial fibrillation, which distinguishes it from beta blockers, digoxin, and non-dihydropyridine CCBs for rate control.",
+        "Unlike beta blockers, ivabradine does not reduce contractility or blood pressure, so it can be added when hypotension or negative inotropy limits beta blocker uptitration."
+      ],
+      "electrolytes": "No characteristic electrolyte or acid-base effect.",
+      "sources": [
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2019/209964lbl.pdf",
+        "https://www.ncbi.nlm.nih.gov/books/NBK507783/",
+        "First Aid for the USMLE Step 1 2025 — Heart failure pharmacology; Pacemaker action potential",
+        "Costanzo Physiology — SA node action potential"
+      ]
+    },
+    {
+      "id": "hydralazine-isosorbide-dinitrate",
+      "name": "Hydralazine + isosorbide dinitrate",
+      "aka": ["BiDil", "H-ISDN", "the 'balanced vasodilator' combination"],
+      "class": "Direct arteriolar vasodilator plus organic nitrate venodilator",
+      "classId": "vasodilator-combination",
+      "target": "Hydralazine: arteriolar smooth muscle (mechanism incompletely defined; involves increased cGMP/NO signaling and inhibition of IP3-mediated Ca2+ release from the sarcoplasmic reticulum). Isosorbide dinitrate: released nitric oxide activates soluble guanylate cyclase.",
+      "site": "Hydralazine — systemic ARTERIOLES. Isosorbide dinitrate — systemic VEINS (>> arteries) and epicardial coronary arteries.",
+      "moa": "Hydralazine relaxes arteriolar smooth muscle, cutting systemic vascular resistance and afterload so the failing ventricle can eject more effectively. Isosorbide dinitrate is metabolized to nitric oxide, which activates soluble guanylate cyclase to raise cGMP; protein kinase G then activates myosin light chain PHOSPHATASE (and lowers intracellular Ca2+), so myosin light chains are dephosphorylated and the muscle relaxes — predominantly in capacitance veins, lowering preload and pulmonary congestion. The two are paired because each covers the limb of the loading conditions the other misses; the nitrate supplies exogenous NO, while hydralazine is NOT an NO donor but an ANTIOXIDANT that scavenges superoxide/peroxynitrite and inhibits NADPH oxidase, preserving NO bioavailability and blunting the development of nitrate tolerance.",
+      "effects": {
+        "svr": -2,
+        "afterload": -3,
+        "map": -2,
+        "preload": -2,
+        "venousTone": -2,
+        "co": 1,
+        "sv": 1,
+        "hr": 2,
+        "reninActivity": 1,
+        "sympatheticTone": 1,
+        "bloodVolume": 1
+      },
+      "effectNotes": "In a failing ventricle, afterload reduction raises forward stroke volume and cardiac output while venodilation relieves congestion; hydralazine's baroreflex-mediated reflex tachycardia, renin release, and sodium/fluid retention are why it is given with a beta blocker and a diuretic and never as monotherapy. Net myocardial O2 demand is deliberately NOT assigned a sign: the nitrate lowers wall stress and demand (its anti-anginal mechanism) while hydralazine's reflex tachycardia raises it — which is why unopposed hydralazine can precipitate angina in CAD.",
+      "uses": [
+        "HFrEF in self-identified Black patients with NYHA class III–IV symptoms already on standard therapy — mortality benefit (A-HeFT)",
+        "HFrEF in ANY patient who cannot take an ACE inhibitor/ARB/ARNI (hyperkalemia, renal failure, angioedema, pregnancy)",
+        "Hydralazine alone: severe hypertension in PREGNANCY/preeclampsia (with labetalol and nifedipine), and hypertensive emergency",
+        "Nitrates alone: angina, acute coronary syndrome, acute pulmonary edema"
+      ],
+      "adverse": [
+        "HEADACHE (both agents; 'monday disease' pattern with nitrates), flushing, dizziness",
+        "REFLEX TACHYCARDIA (hydralazine) — can precipitate angina in CAD; give with a beta blocker",
+        "DRUG-INDUCED LUPUS from hydralazine — anti-histone antibodies, more common in SLOW ACETYLATORS (buzzword)",
+        "Fluid retention and edema from compensatory RAAS activation",
+        "NITRATE TOLERANCE — requires a daily 8–12 hour nitrate-free interval",
+        "Orthostatic hypotension, syncope",
+        "Reflex tachycardia from nitrates as well"
+      ],
+      "contra": [
+        "Nitrates with PDE5 INHIBITORS (sildenafil, tadalafil) — life-threatening hypotension (both raise cGMP)",
+        "Nitrates in right ventricular infarction, severe aortic stenosis, or hypertrophic obstructive cardiomyopathy — these states are preload-dependent",
+        "Hydralazine as monotherapy in coronary artery disease — reflex tachycardia raises myocardial O2 demand while the fall in diastolic pressure lowers coronary perfusion pressure, so angina or infarction can be precipitated (give with a beta blocker)",
+        "Systemic lupus erythematosus (hydralazine)",
+        "Severe hypotension"
+      ],
+      "pearls": [
+        "Drug-induced lupus mnemonic — 'it's not HIPP to have lupus': Hydralazine, Isoniazid, Procainamide, Phenytoin (also minocycline, etanercept, TNF inhibitors). Anti-HISTONE antibodies; renal and CNS involvement are usually spared.",
+        "Hydralazine dilates ARTERIOLES (afterload); nitrates dilate VEINS (preload). The combination is 'balanced'.",
+        "Nitroprusside is the balanced arterial + venous dilator in a single molecule but risks CYANIDE toxicity; nitroglycerin at high dose gains arterial effect.",
+        "A-HeFT is the trial that established the combination in Black patients with advanced HFrEF; the effect is real but the mechanism (NO deficiency/lower renin physiology) remains an area of active discussion.",
+        "Nitrate tolerance is thought to reflect depletion of sulfhydryl groups and impaired mitochondrial aldehyde dehydrogenase-2 bioactivation."
+      ],
+      "electrolytes": "No direct electrolyte effect; secondary RAAS activation causes Na+ and water retention.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Antihypertensives; Nitrates; Heart failure therapy",
+        "Katzung — Vasodilators and the Treatment of Angina Pectoris",
+        "Costanzo Physiology — Vascular smooth muscle and NO signaling"
+      ]
+    },
+    {
+      "id": "nesiritide",
+      "name": "Nesiritide",
+      "aka": ["recombinant human B-type natriuretic peptide", "Natrecor", "rhBNP"],
+      "class": "Recombinant natriuretic peptide (NPR-A agonist)",
+      "classId": "natriuretic-peptide",
+      "target": "Natriuretic peptide receptor A (NPR-A / guanylyl cyclase-A), a single-transmembrane receptor with intrinsic particulate guanylyl cyclase activity",
+      "site": "Vascular smooth muscle, glomerular arterioles, and the inner medullary collecting duct",
+      "moa": "Nesiritide is recombinant human BNP identical in sequence to the endogenous 32-amino-acid peptide. Binding to NPR-A activates the receptor's intracellular guanylyl cyclase domain, generating cGMP and activating protein kinase G. The result is balanced arterial and venous dilation (lower afterload and preload), dilation of the afferent arteriole with constriction of the efferent arteriole (raising GFR), inhibition of Na+ reabsorption in the inner medullary collecting duct, and suppression of renin, aldosterone, and ADH.",
+      "effects": {
+        "preload": -2,
+        "afterload": -2,
+        "svr": -2,
+        "venousTone": -2,
+        "map": -2,
+        "co": 1,
+        "natriuresis": 1,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "reninActivity": -1,
+        "aldosterone": -1,
+        "adh": -1
+      },
+      "effectNotes": "Rapidly lowers pulmonary capillary wedge pressure and relieves dyspnea in acute decompensated HF, but hypotension is the dose-limiting toxicity and ASCEND-HF showed no reduction in mortality or 30-day rehospitalization — so its clinical role is now minimal and it is mainly tested as a physiology teaching tool for natriuretic peptide signaling.",
+      "uses": [
+        "Acute decompensated heart failure with dyspnea at rest (limited, second-line role)"
+      ],
+      "adverse": [
+        "HYPOTENSION — most common and dose-limiting; prolonged because of the drug's duration of effect",
+        "Headache, dizziness",
+        "Worsening renal function (signal from earlier meta-analyses; not confirmed in ASCEND-HF)"
+      ],
+      "contra": [
+        "Cardiogenic shock or systolic BP < 90 mmHg",
+        "Preload-dependent states: significant valvular stenosis, restrictive or constrictive physiology, hypertrophic obstructive cardiomyopathy",
+        "Should not be used as a replacement for diuretics"
+      ],
+      "pearls": [
+        "Nesiritide signals through PARTICULATE (membrane-bound) guanylyl cyclase, whereas nitrates/nitroprusside/NO signal through SOLUBLE guanylate cyclase — different enzymes, same cGMP second messenger.",
+        "ASCEND-HF (n≈7,100): modest dyspnea benefit, no mortality or rehospitalization benefit, more hypotension. A useful example of a physiologically elegant drug that failed on outcomes.",
+        "Contrast with sacubitril, which raises endogenous natriuretic peptides by blocking their degradation rather than supplying exogenous peptide."
+      ],
+      "electrolytes": "Promotes natriuresis and modest diuresis; excessive use can contribute to hyponatremia and prerenal azotemia.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC2794439/",
+        "First Aid for the USMLE Step 1 2025 — Heart failure pharmacology",
+        "Costanzo Physiology — Natriuretic peptides"
+      ]
+    }
+  ],
+  "natriureticPeptides": {
+    "overview": "The natriuretic peptide system is the body's endogenous counter-regulatory brake on the renin-angiotensin-aldosterone system and on volume expansion. All members signal through membrane receptors with intrinsic (particulate) guanylyl cyclase activity, generating cGMP.",
+    "peptides": [
+      {
+        "peptide": "ANP (atrial natriuretic peptide)",
+        "source": "Atrial myocytes; stored in granules and released in response to ATRIAL STRETCH (increased blood volume / increased atrial pressure)",
+        "size": "28 amino acids",
+        "primaryReceptor": "NPR-A (guanylyl cyclase-A); neprilysin has HIGHER affinity for ANP than for BNP",
+        "notes": "Very short circulating half-life (~2-5 min, comparable to CNP and far shorter than BNP's ~20 min), which is why BNP — not ANP — became the clinical biomarker. Mediates 'aldosterone escape', which is why primary hyperaldosteronism causes hypertension and hypokalemia but NOT edema."
+      },
+      {
+        "peptide": "BNP (B-type / brain natriuretic peptide)",
+        "source": "Predominantly VENTRICULAR myocytes in response to ventricular wall stretch and pressure/volume overload",
+        "size": "32 amino acids (cleaved from proBNP together with the inactive 76-amino-acid NT-proBNP fragment)",
+        "primaryReceptor": "NPR-A (guanylyl cyclase-A)",
+        "notes": "Longer half-life than ANP, which is why it is the clinical biomarker. BNP is degraded by neprilysin; NT-proBNP is NOT."
+      },
+      {
+        "peptide": "CNP (C-type natriuretic peptide)",
+        "source": "Vascular endothelium, CNS, chondrocytes",
+        "size": "22 amino acids",
+        "primaryReceptor": "NPR-B (guanylyl cyclase-B)",
+        "notes": "Mainly a vasodilator and regulator of endochondral bone growth; contributes little natriuresis. Loss-of-function mutations in NPR-B (NPR2) cause acromesomelic dysplasia. Achondroplasia itself is a GAIN-of-function FGFR3 mutation, not a CNP disorder — vosoritide is a CNP analog that treats it by activating NPR-B/cGMP in chondrocytes to antagonize downstream FGFR3-MAPK signaling."
+      }
+    ],
+    "receptors": [
+      "NPR-A (GC-A): binds ANP > BNP; particulate guanylyl cyclase → cGMP → PKG. The main effector receptor.",
+      "NPR-B (GC-B): binds CNP; same cGMP mechanism.",
+      "NPR-C: the CLEARANCE receptor — no guanylyl cyclase activity; internalizes and degrades peptides. Together with neprilysin it terminates the signal."
+    ],
+    "actions": [
+      "Vasodilation of arteries and veins → decreased preload and afterload, decreased blood pressure",
+      "Dilation of the AFFERENT arteriole and constriction of the EFFERENT arteriole → INCREASED GFR and increased filtration fraction",
+      "Direct inhibition of Na+ reabsorption in the inner medullary collecting duct (cGMP closes the amiloride-sensitive Na+ channel) → natriuresis and diuresis",
+      "Inhibition of renin release from juxtaglomerular cells and of aldosterone secretion from the zona glomerulosa",
+      "Inhibition of ADH release and of ADH action on the collecting duct",
+      "Increased capillary permeability, shifting fluid from the intravascular to the interstitial space (contributes to lower plasma volume)"
+    ],
+    "degradation": "Neprilysin (neutral endopeptidase, NEP) and the NPR-C clearance receptor. Neprilysin also degrades bradykinin, adrenomedullin, substance P, and angiotensin II — the pharmacologic basis for combining a neprilysin inhibitor with an ARB in sacubitril/valsartan.",
+    "clinicalPearls": [
+      "BNP and NT-proBNP have very high NEGATIVE predictive value — a normal level in an undifferentiated dyspneic patient argues strongly against heart failure.",
+      "BNP is also elevated in pulmonary embolism, renal failure (reduced clearance), atrial fibrillation, sepsis, and advanced age.",
+      "BNP is FALSELY LOW in OBESITY — a high-yield exception that can mask heart failure.",
+      "On sacubitril/valsartan, BNP RISES (it is a neprilysin substrate) while NT-proBNP FALLS — monitor with NT-proBNP.",
+      "ANP release from atrial stretch explains the diuresis of immersion, of supine position/head-down tilt, and of supraventricular tachycardia (post-SVT polyuria)."
+    ],
+    "sources": [
+      "Costanzo Physiology — Natriuretic peptides; Regulation of ECF volume",
+      "Boron & Boulpaep — Integration of salt and water balance",
+      "First Aid for the USMLE Step 1 2025 — ANP/BNP",
+      "https://www.jacc.org/doi/10.1016/j.jchf.2020.06.020"
+    ]
+  },
+  "shockProfiles": [
+    {
+      "type": "Cardiogenic shock",
+      "co": "↓↓",
+      "svr": "↑ (compensatory vasoconstriction)",
+      "pcwp": "↑↑ (>15–18 mmHg)",
+      "cvp": "↑",
+      "svo2": "↓ (increased peripheral O2 extraction)",
+      "warmOrCold": "COLD and WET",
+      "firstLinePressor": "Norepinephrine (preferred over dopamine — SOAP II showed more arrhythmias and higher mortality with dopamine in the cardiogenic subgroup); add dobutamine or milrinone for inotropy once MAP is restored",
+      "notes": "Pump failure — most often acute MI with large LV infarct, but also acute valvular rupture, myocarditis, arrhythmia, or end-stage cardiomyopathy. Cardiac index < 2.2 L/min/m2 with PCWP > 15 mmHg. Cold, clammy, mottled extremities with pulmonary edema. Fluids can worsen congestion; definitive therapy is revascularization or mechanical support."
+    },
+    {
+      "type": "Hypovolemic shock",
+      "co": "↓↓",
+      "svr": "↑↑ (maximal compensatory vasoconstriction)",
+      "pcwp": "↓",
+      "cvp": "↓",
+      "svo2": "↓",
+      "warmOrCold": "COLD and DRY",
+      "firstLinePressor": "None first — VOLUME RESUSCITATION (crystalloid, or blood products for hemorrhage) is the treatment; norepinephrine only as a temporizing bridge while volume is being replaced",
+      "notes": "Hemorrhage, GI losses, burns, third-spacing, or diabetic ketoacidosis. Tachycardia, narrow pulse pressure, flat neck veins, cool extremities, oliguria. Narrowed pulse pressure precedes the fall in systolic pressure. Pressors given before volume replacement worsen tissue perfusion."
+    },
+    {
+      "type": "Distributive shock — septic",
+      "co": "↑ (hyperdynamic early; may fall late with septic cardiomyopathy)",
+      "svr": "↓↓",
+      "pcwp": "↓ or normal",
+      "cvp": "↓ or normal",
+      "svo2": "↑ (impaired peripheral O2 extraction/utilization)",
+      "warmOrCold": "WARM and DRY early ('warm shock'); may become cold and vasoconstricted late",
+      "firstLinePressor": "NOREPINEPHRINE, after adequate fluid resuscitation; add VASOPRESSIN as the second agent (catecholamine-sparing), then epinephrine; consider hydrocortisone in refractory shock",
+      "notes": "The only common shock state with HIGH cardiac output and HIGH SvO2 — the arrows are the classic discriminator. Bounding pulses, warm extremities, wide pulse pressure, lactate elevation despite adequate oxygen delivery. Cytokine-driven inducible NO synthase causes profound vasoplegia."
+    },
+    {
+      "type": "Distributive shock — neurogenic",
+      "co": "↓ or normal (bradycardia limits the compensatory rise)",
+      "svr": "↓↓",
+      "pcwp": "↓ or normal",
+      "cvp": "↓",
+      "svo2": "Normal or ↑",
+      "warmOrCold": "WARM and DRY — warm, dry, flushed skin below the level of injury",
+      "firstLinePressor": "Norepinephrine (its beta-1 activity supports heart rate as well as SVR); phenylephrine is an option but worsens the bradycardia; ATROPINE for symptomatic bradycardia; fluids first",
+      "notes": "Loss of sympathetic outflow after spinal cord injury (typically above T6) or high spinal/epidural anesthesia. HALLMARK = HYPOTENSION WITH BRADYCARDIA — every other shock state is tachycardic. Do not confuse with SPINAL SHOCK, which is the transient loss of reflexes and flaccid paralysis below the lesion (a neurologic, not hemodynamic, phenomenon)."
+    },
+    {
+      "type": "Distributive shock — anaphylactic",
+      "co": "↑ or normal (may fall with severe capillary leak and hypovolemia)",
+      "svr": "↓↓",
+      "pcwp": "↓",
+      "cvp": "↓",
+      "svo2": "↑ or normal",
+      "warmOrCold": "WARM — flushed, urticarial, often with angioedema",
+      "firstLinePressor": "INTRAMUSCULAR EPINEPHRINE (0.3–0.5 mg of 1 mg/mL into the anterolateral thigh), repeated every 5–15 min as needed — no absolute contraindication; add IV fluids, then an epinephrine infusion if refractory",
+      "notes": "Type I (IgE-mediated) hypersensitivity with mast cell and basophil degranulation → histamine-driven vasodilation, capillary leak, bronchospasm, and angioedema. Antihistamines and glucocorticoids are ADJUNCTS and never substitute for epinephrine. In a patient on a beta blocker with refractory anaphylaxis, give GLUCAGON (activates Gs downstream of the beta receptor). Tryptase is the confirmatory marker."
+    },
+    {
+      "type": "Obstructive shock",
+      "co": "↓↓",
+      "svr": "↑",
+      "pcwp": "Variable — ↑ with equalization of diastolic pressures in cardiac TAMPONADE; low or normal in massive PE and tension pneumothorax",
+      "cvp": "↑↑ (distended neck veins are the physical-exam clue)",
+      "svo2": "↓",
+      "warmOrCold": "COLD",
+      "firstLinePressor": "Relieve the obstruction — pericardiocentesis for tamponade, needle/finger decompression for tension pneumothorax, thrombolysis or embolectomy for massive PE; norepinephrine and cautious fluids only as a bridge",
+      "notes": "Mechanical impedance to ventricular filling or ejection. Cardiac tamponade: Beck triad (hypotension, distended neck veins, muffled heart sounds), PULSUS PARADOXUS (inspiratory fall in systolic BP > 10 mmHg), electrical alternans, equalization of diastolic pressures, blunted y descent. Tension pneumothorax: tracheal deviation AWAY from the affected side, absent breath sounds, hyperresonance — a clinical diagnosis, do not wait for imaging. Massive PE causes acute RV failure with an elevated CVP and a low PCWP."
+    }
+  ],
+  "crossCuttingPearls": [
+    "The four pillars of HFrEF therapy, all with mortality benefit: (1) ARNI (preferred) or ACE inhibitor/ARB, (2) evidence-based beta blocker (carvedilol, metoprolol succinate, bisoprolol), (3) mineralocorticoid receptor antagonist, (4) SGLT2 inhibitor. Diuretics, digoxin, and ivabradine improve symptoms or reduce hospitalization but do NOT reduce mortality.",
+    "Loop diuretics relieve congestion and symptoms in HF but have no proven mortality benefit — a common exam distractor.",
+    "Inotrope selection: dobutamine works through the beta-1 receptor (blunted by beta blockade, safe in renal failure); milrinone works downstream via PDE3 (effective during beta blockade, accumulates in renal failure, lowers pulmonary vascular resistance).",
+    "Pressor selection heuristic: norepinephrine for most shock; epinephrine for anaphylaxis and arrest; vasopressin as a catecholamine-sparing add-on; phenylephrine when tachyarrhythmia forbids beta agonism; dobutamine/milrinone when the problem is the pump, not the pipes.",
+    "Extravasation of a peripherally infused vasoconstrictor causes tissue necrosis. For the ALPHA-1 agonists (norepinephrine, epinephrine, dopamine, phenylephrine) the antidote is local infiltration of PHENTOLAMINE, an alpha blocker. VASOPRESSIN is NOT an adrenergic agonist — it constricts through V1a receptors, so phentolamine is not mechanistically targeted at it; topical nitroglycerin or subcutaneous terbutaline are the alternatives used for non-adrenergic extravasation or when phentolamine is unavailable.",
+    "Receptor-to-G-protein map: alpha-1 → Gq; alpha-2 → Gi; beta-1, beta-2, beta-3, D1 → Gs; D2 → Gi; V1 → Gq; V2 → Gs."
+  ]
+}

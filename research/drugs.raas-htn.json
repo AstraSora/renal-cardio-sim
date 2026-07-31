@@ -1,0 +1,1906 @@
+{
+  "domain": "raas-htn",
+  "version": "1.0",
+  "drugs": [
+    {
+      "id": "captopril",
+      "name": "Captopril",
+      "aka": ["Capoten"],
+      "class": "ACE inhibitor (sulfhydryl-containing)",
+      "classId": "ace-inhibitor",
+      "target": "Angiotensin-converting enzyme (ACE, also called kininase II, dipeptidyl carboxypeptidase); a zinc metallopeptidase",
+      "site": "Predominantly pulmonary capillary endothelium (also renal and systemic vascular endothelium); acts on the circulating and local renin-angiotensin systems",
+      "moa": "Competitively inhibits ACE, blocking conversion of angiotensin I to angiotensin II and thereby reducing AT1-receptor signaling, aldosterone release, and ADH/thirst drive. Because ACE is identical to kininase II, inhibition also prevents degradation of bradykinin and substance P, which accumulate and contribute to both vasodilation and the class's characteristic cough and angioedema.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -1,
+        "venousTone": -1,
+        "angiotensinII": -3,
+        "aldosterone": -2,
+        "reninActivity": 2,
+        "adh": -1,
+        "sympatheticTone": -1,
+        "bloodVolume": -1,
+        "natriuresis": 1,
+        "gfr": -1,
+        "rbf": 1,
+        "filtrationFraction": -2,
+        "serumCr": 1,
+        "serumK": 1,
+        "serumHCO3": -1,
+        "myocardialO2Demand": -1
+      },
+      "effectNotes": "Efferent arteriolar dilation lowers glomerular capillary hydrostatic pressure, so GFR and filtration fraction fall (creatinine rises) even as renal blood flow rises — an acute, expected, and usually reversible change that is nonetheless renoprotective over the long term by reducing intraglomerular hypertension and proteinuria.",
+      "uses": [
+        "Hypertension",
+        "HFrEF (mortality benefit)",
+        "Post-MI / LV dysfunction (limits adverse remodeling)",
+        "Diabetic nephropathy and other proteinuric CKD",
+        "Scleroderma renal crisis (ACE inhibitors are the treatment of choice)"
+      ],
+      "adverse": [
+        "Dry hacking cough (~5-20%) — bradykinin/substance P mediated",
+        "Angioedema — bradykinin mediated; higher risk in Black patients; can occur months to years after starting",
+        "Hyperkalemia (hypoaldosteronism)",
+        "Acute rise in creatinine / acute kidney injury in preload- or ATII-dependent states",
+        "First-dose hypotension (volume-depleted, high-renin patients)",
+        "Fetal renal malformation, oligohydramnios, hypocalvaria — teratogen",
+        "Dysgeusia (metallic taste), maculopapular rash, and rare neutropenia/agranulocytosis — attributed to captopril's sulfhydryl group"
+      ],
+      "contra": [
+        "Pregnancy (absolute)",
+        "Bilateral renal artery stenosis or stenosis in a solitary kidney",
+        "Prior angioedema from any cause / hereditary angioedema",
+        "Hyperkalemia",
+        "Do not combine with an ARB or aliskiren (dual RAAS blockade increases hyperkalemia, hypotension, and AKI without benefit)",
+        "Concurrent sacubitril/valsartan — requires a 36-hour washout in either direction"
+      ],
+      "pearls": [
+        "ACE = kininase II. One enzyme, two jobs: make angiotensin II and destroy bradykinin. That single fact explains cough, angioedema, and the extra vasodilation ACE inhibitors have over ARBs.",
+        "A creatinine rise up to roughly 30% above baseline that plateaus is acceptable and does not require stopping the drug; a larger or progressive rise suggests bilateral renal artery stenosis or volume depletion.",
+        "Classic vignette: elderly smoker with an abdominal or flank bruit whose creatinine doubles days after starting an ACE inhibitor → bilateral renal artery stenosis.",
+        "Captopril is the short-acting, thrice-daily, sulfhydryl ACE inhibitor — the one linked to taste disturbance, rash, and neutropenia.",
+        "ACE inhibitors blunt the ATII-driven efferent tone that a stenotic or hypoperfused kidney depends on to maintain GFR."
+      ],
+      "electrolytes": "Hyperkalemia from reduced aldosterone; mild hyperkalemic non-anion-gap (type 4 RTA-like) metabolic acidosis; mild natriuresis; potentiates hyponatremia in decompensated heart failure less than diuretics do.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Cardiovascular Pharmacology (ACE inhibitors)",
+        "Katzung Basic & Clinical Pharmacology — Antihypertensive Agents",
+        "Costanzo Physiology — Renal & Cardiovascular chapters (renin-angiotensin-aldosterone)"
+      ]
+    },
+    {
+      "id": "enalapril",
+      "name": "Enalapril",
+      "aka": ["Vasotec", "enalaprilat (active metabolite / IV form)"],
+      "class": "ACE inhibitor (ester prodrug)",
+      "classId": "ace-inhibitor",
+      "target": "Angiotensin-converting enzyme (kininase II)",
+      "site": "Pulmonary and systemic vascular endothelium; renal RAAS",
+      "moa": "An ester prodrug hydrolyzed by hepatic esterases to enalaprilat, which competitively inhibits ACE. Net result is reduced angiotensin II and aldosterone with accumulation of bradykinin, producing arteriolar and venous dilation and efferent arteriolar dilation in the kidney.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -1,
+        "angiotensinII": -3,
+        "aldosterone": -2,
+        "reninActivity": 2,
+        "adh": -1,
+        "sympatheticTone": -1,
+        "bloodVolume": -1,
+        "natriuresis": 1,
+        "gfr": -1,
+        "rbf": 1,
+        "filtrationFraction": -2,
+        "serumCr": 1,
+        "serumK": 1,
+        "serumHCO3": -1,
+        "myocardialO2Demand": -1
+      },
+      "effectNotes": "Identical class hemodynamics to captopril with a longer duration; enalaprilat is the only IV ACE inhibitor, useful when oral dosing is impossible, though it is not a first-line hypertensive-emergency drug because its onset and offset are slow and unpredictable.",
+      "uses": [
+        "Hypertension",
+        "HFrEF (the comparator arm in most landmark HF trials)",
+        "Post-MI LV dysfunction",
+        "Diabetic and proteinuric nephropathy"
+      ],
+      "adverse": [
+        "Dry cough",
+        "Angioedema",
+        "Hyperkalemia",
+        "Acute kidney injury / creatinine rise",
+        "Hypotension",
+        "Fetal toxicity (oligohydramnios, renal failure, Potter sequence)"
+      ],
+      "contra": [
+        "Pregnancy",
+        "Bilateral renal artery stenosis",
+        "History of angioedema",
+        "Combination with aliskiren in diabetes or CKD",
+        "Concurrent or within 36 hours of sacubitril/valsartan"
+      ],
+      "pearls": [
+        "Prodrug (enalapril) versus active drug (enalaprilat) — a common pharmacokinetics question stem.",
+        "Most ACE inhibitors end in -pril; the prodrugs (enalapril, ramipril, fosinopril, quinapril) require hepatic activation, whereas lisinopril and captopril do not."
+      ],
+      "electrolytes": "Hyperkalemia, mild metabolic acidosis, natriuresis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Cardiovascular Pharmacology",
+        "Katzung — Antihypertensive Agents / Drugs Used in Heart Failure"
+      ]
+    },
+    {
+      "id": "lisinopril",
+      "name": "Lisinopril",
+      "aka": ["Prinivil", "Zestril"],
+      "class": "ACE inhibitor (lysine analog, not a prodrug)",
+      "classId": "ace-inhibitor",
+      "target": "Angiotensin-converting enzyme (kininase II)",
+      "site": "Pulmonary and systemic vascular endothelium; kidney (efferent arteriole)",
+      "moa": "Directly active lysine analog of enalaprilat that competitively inhibits ACE, lowering angiotensin II and aldosterone while raising bradykinin. Preferential efferent arteriolar dilation reduces intraglomerular pressure and proteinuria.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -1,
+        "angiotensinII": -3,
+        "aldosterone": -2,
+        "reninActivity": 2,
+        "adh": -1,
+        "sympatheticTone": -1,
+        "bloodVolume": -1,
+        "natriuresis": 1,
+        "gfr": -1,
+        "rbf": 1,
+        "filtrationFraction": -2,
+        "serumCr": 1,
+        "serumK": 1,
+        "serumHCO3": -1,
+        "myocardialO2Demand": -1
+      },
+      "effectNotes": "Once-daily, not hepatically metabolized, and renally cleared, so dose must be reduced in CKD; the acute GFR dip and creatinine bump reflect efferent dilation and predict long-term renal protection rather than injury.",
+      "uses": [
+        "Hypertension (first-line, especially with diabetes, CKD, proteinuria, or HFrEF)",
+        "HFrEF",
+        "Post-MI",
+        "Diabetic nephropathy (slows progression independent of blood pressure lowering)"
+      ],
+      "adverse": [
+        "Cough",
+        "Angioedema",
+        "Hyperkalemia",
+        "Creatinine rise / AKI",
+        "Hypotension, dizziness",
+        "Teratogenicity (fetal renal failure, oligohydramnios, limb contractures, hypocalvaria)"
+      ],
+      "contra": [
+        "Pregnancy",
+        "Bilateral renal artery stenosis",
+        "History of angioedema",
+        "Serum potassium already elevated",
+        "Dual RAAS blockade with ARB or aliskiren"
+      ],
+      "pearls": [
+        "Mnemonic for ACE inhibitor toxicity — CAPTOPRIL: Cough, Angioedema, Proteinuria/Taste changes, hypOtension, Pregnancy problems, Rash, Increased renin, Lower angiotensin II.",
+        "Lisinopril is neither a prodrug nor hepatically metabolized — the ACE inhibitor of choice conceptually in liver disease.",
+        "In HFrEF the benefit is afterload reduction plus interruption of angiotensin II- and aldosterone-driven fibrotic remodeling, not simply blood pressure lowering."
+      ],
+      "electrolytes": "Hyperkalemia; mild type 4 RTA-like non-anion-gap metabolic acidosis; increased urinary Na.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Cardiovascular Pharmacology",
+        "Costanzo Physiology — Regulation of renal blood flow and GFR"
+      ]
+    },
+    {
+      "id": "losartan",
+      "name": "Losartan",
+      "aka": ["Cozaar"],
+      "class": "Angiotensin II receptor blocker (ARB, 'sartan')",
+      "classId": "arb",
+      "target": "Angiotensin II type 1 (AT1) receptor — a Gq-coupled GPCR; competitive antagonist",
+      "site": "Vascular smooth muscle, adrenal zona glomerulosa, proximal convoluted tubule, efferent arteriole, hypothalamus, heart",
+      "moa": "Selectively blocks the AT1 receptor, preventing angiotensin II from causing vasoconstriction, aldosterone release, proximal tubular Na/H exchange, ADH release, and thirst. Because ACE is untouched, bradykinin is still degraded normally — hence far less cough and angioedema than with ACE inhibitors.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -1,
+        "angiotensinII": 1,
+        "aldosterone": -2,
+        "reninActivity": 2,
+        "adh": -1,
+        "sympatheticTone": -1,
+        "bloodVolume": -1,
+        "natriuresis": 1,
+        "gfr": -1,
+        "rbf": 1,
+        "filtrationFraction": -2,
+        "serumCr": 1,
+        "serumK": 1,
+        "serumHCO3": -1,
+        "uricAcid": -1,
+        "myocardialO2Demand": -1
+      },
+      "effectNotes": "Downstream hemodynamics mirror an ACE inhibitor (efferent dilation, lower filtration fraction, transient creatinine rise), but plasma angiotensin II actually RISES because renin escapes negative feedback and ACE is unblocked — the peptide is present yet cannot signal through AT1, and the unopposed ATII spillover onto AT2 receptors may add mild vasodilation.",
+      "uses": [
+        "Hypertension",
+        "HFrEF and diabetic nephropathy in patients intolerant of ACE inhibitors",
+        "ACE-inhibitor-induced cough",
+        "Hypertension with concomitant gout or hyperuricemia (uricosuric)"
+      ],
+      "adverse": [
+        "Hyperkalemia",
+        "Creatinine rise / AKI in renal artery stenosis or hypovolemia",
+        "Hypotension, dizziness",
+        "Fetal renal toxicity and oligohydramnios — same teratogenicity as ACE inhibitors",
+        "Angioedema — much rarer than with ACE inhibitors but reported"
+      ],
+      "contra": [
+        "Pregnancy",
+        "Bilateral renal artery stenosis",
+        "Hyperkalemia",
+        "Combination with an ACE inhibitor or aliskiren"
+      ],
+      "pearls": [
+        "The discriminating fact: ARBs do not raise bradykinin, so cough is not a class effect. If a stem swaps an ACE inhibitor for an ARB and the cough resolves, the mechanism being tested is kininase II.",
+        "Losartan alone among the ARBs is uricosuric — it inhibits URAT1 in the proximal tubule and lowers serum urate.",
+        "Losartan is itself active but is converted by CYP2C9/3A4 to EXP3174, a considerably more potent metabolite.",
+        "ARBs are used off-label in Marfan syndrome for aortic root dilation because AT1 blockade reduces TGF-beta signaling.",
+        "After ACE-inhibitor angioedema, ARB cross-reactivity is LOW (pooled estimates roughly 0-10%, and a nationwide registry cohort found no excess risk), so an ARB may be used cautiously once the episode has fully resolved — but sacubitril/valsartan remains contraindicated after angioedema on any ACE inhibitor or ARB."
+      ],
+      "electrolytes": "Hyperkalemia; mild non-anion-gap metabolic acidosis; lowers serum uric acid (losartan-specific).",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Cardiovascular Pharmacology (ARBs)",
+        "Katzung — Antihypertensive Agents",
+        "https://academic.oup.com/ajh/article-abstract/21/10/1157/209377 (losartan uricosuria via URAT1)"
+      ]
+    },
+    {
+      "id": "valsartan",
+      "name": "Valsartan",
+      "aka": ["Diovan"],
+      "class": "Angiotensin II receptor blocker (ARB)",
+      "classId": "arb",
+      "target": "AT1 receptor — competitive antagonist with a partially insurmountable (slowly dissociating) component; candesartan and irbesartan are the classically insurmountable ARBs",
+      "site": "Vascular smooth muscle, adrenal cortex, efferent arteriole, proximal tubule, CNS",
+      "moa": "Blocks AT1 receptors with no effect on ACE or bradykinin metabolism, abolishing angiotensin II-mediated vasoconstriction, aldosterone secretion, tubular Na reabsorption, and thirst.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -1,
+        "angiotensinII": 1,
+        "aldosterone": -2,
+        "reninActivity": 2,
+        "adh": -1,
+        "bloodVolume": -1,
+        "natriuresis": 1,
+        "gfr": -1,
+        "rbf": 1,
+        "filtrationFraction": -2,
+        "serumCr": 1,
+        "serumK": 1,
+        "serumHCO3": -1,
+        "myocardialO2Demand": -1
+      },
+      "effectNotes": "Hemodynamically interchangeable with losartan; it is the ARB component of sacubitril/valsartan and has the strongest HFrEF and post-MI evidence base among ARBs.",
+      "uses": [
+        "Hypertension",
+        "HFrEF",
+        "Post-MI LV dysfunction",
+        "Diabetic nephropathy"
+      ],
+      "adverse": [
+        "Hyperkalemia",
+        "AKI / creatinine rise",
+        "Hypotension",
+        "Fetal toxicity",
+        "Angioedema (rare)"
+      ],
+      "contra": [
+        "Pregnancy",
+        "Bilateral renal artery stenosis",
+        "Hyperkalemia",
+        "Dual RAAS blockade"
+      ],
+      "pearls": [
+        "Valsartan is not a prodrug and, unlike losartan, has no uricosuric effect.",
+        "All -sartans share the same fetal toxicity as -prils: second- and third-trimester exposure causes fetal renal hypoperfusion, oligohydramnios, and the resulting Potter sequence."
+      ],
+      "electrolytes": "Hyperkalemia; mild metabolic acidosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Cardiovascular Pharmacology",
+        "Katzung — Antihypertensive Agents"
+      ]
+    },
+    {
+      "id": "aliskiren",
+      "name": "Aliskiren",
+      "aka": ["Tekturna", "Rasilez"],
+      "class": "Direct renin inhibitor",
+      "classId": "direct-renin-inhibitor",
+      "target": "Renin (an aspartyl protease) — binds the active site and blocks cleavage of angiotensinogen",
+      "site": "Plasma and renal juxtaglomerular apparatus; blocks the rate-limiting step of the entire cascade",
+      "moa": "Directly inhibits renin's catalytic site, preventing conversion of angiotensinogen to angiotensin I and therefore shutting the cascade at its first and rate-limiting step. Plasma renin CONCENTRATION rises through loss of feedback, but plasma renin ACTIVITY falls.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "reninActivity": -3,
+        "angiotensinII": -3,
+        "aldosterone": -2,
+        "bloodVolume": -1,
+        "natriuresis": 1,
+        "gfr": -1,
+        "rbf": 1,
+        "filtrationFraction": -2,
+        "serumCr": 1,
+        "serumK": 1,
+        "serumHCO3": -1
+      },
+      "effectNotes": "Renal and hemodynamic consequences match those of ACE inhibitors and ARBs; the distinguishing pharmacologic point is that plasma renin activity falls (it rises with every other RAAS blocker), which is the classic exam discriminator.",
+      "uses": ["Hypertension (second-line; rarely used in practice)"],
+      "adverse": [
+        "Hyperkalemia",
+        "Hypotension",
+        "Diarrhea (dose-related, relatively distinctive)",
+        "Angioedema (labeled warning — head/neck/laryngeal swelling; rare but real)",
+        "AKI",
+        "Fetal toxicity"
+      ],
+      "contra": [
+        "Pregnancy",
+        "Combination with an ACE inhibitor or ARB in patients with diabetes mellitus or significant CKD (contraindicated — excess hyperkalemia, hypotension, and renal failure)",
+        "Bilateral renal artery stenosis"
+      ],
+      "pearls": [
+        "The one RAAS drug that DECREASES plasma renin activity. ACE inhibitors, ARBs, and diuretics all increase it.",
+        "Distinguish renin concentration (up, from lost feedback) from renin activity (down, because the enzyme is inhibited)."
+      ],
+      "electrolytes": "Hyperkalemia; natriuresis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Cardiovascular Pharmacology",
+        "Katzung — Antihypertensive Agents (direct renin inhibitors)"
+      ]
+    },
+    {
+      "id": "sacubitril-valsartan",
+      "name": "Sacubitril/valsartan",
+      "aka": ["Entresto", "ARNI", "angiotensin receptor-neprilysin inhibitor", "LCZ696"],
+      "class": "Angiotensin receptor-neprilysin inhibitor (ARNI)",
+      "classId": "arni",
+      "target": "Sacubitril (prodrug → sacubitrilat/LBQ657) inhibits neprilysin (neutral endopeptidase, NEP, membrane metalloendopeptidase); valsartan blocks the AT1 receptor",
+      "site": "Neprilysin on the proximal tubular brush border, vascular endothelium, lung, and other tissues; AT1 receptors systemically",
+      "moa": "Neprilysin degrades the natriuretic peptides (ANP, BNP, CNP) along with bradykinin, adrenomedullin, substance P, and angiotensin I and II. Inhibiting it raises natriuretic peptide levels, which act through particulate guanylyl cyclase receptors (NPR-A) to raise cGMP, producing natriuresis, diuresis, vasodilation, and suppression of renin, aldosterone, ADH, and sympathetic outflow. Neprilysin inhibition alone, however, also raises angiotensin II, so an AT1 blocker must be given with it to prevent that counter-regulatory rise from cancelling the benefit.",
+      "effects": {
+        "map": -2,
+        "svr": -2,
+        "afterload": -2,
+        "preload": -2,
+        "venousTone": -2,
+        "natriuresis": 2,
+        "urineOutput": 1,
+        "bloodVolume": -2,
+        "aldosterone": -2,
+        "adh": -1,
+        "sympatheticTone": -1,
+        "reninActivity": 2,
+        "angiotensinII": 1,
+        "gfr": -1,
+        "filtrationFraction": -1,
+        "serumCr": 1,
+        "serumK": 1
+      },
+      "effectNotes": "Combines AT1 blockade (afterload reduction, less aldosterone, efferent dilation) with augmented natriuretic peptide tone (natriuresis, venodilation, preload reduction, anti-fibrotic signaling); the natriuretic peptide arm partially offsets the ARB's GFR drop, so renal function declines more slowly than on an ACE inhibitor (PARADIGM-HF showed a slower eGFR decline with sacubitril/valsartan than with enalapril); head-to-head against an ARB alone the renal difference is small to absent.",
+      "uses": [
+        "HFrEF — superior to enalapril for cardiovascular death and HF hospitalization (PARADIGM-HF); a first-line replacement for an ACE inhibitor or ARB"
+      ],
+      "adverse": [
+        "Hypotension (more than with an ACE inhibitor — the reason for careful titration)",
+        "Hyperkalemia",
+        "Angioedema — higher risk in Black patients; the reason a neprilysin inhibitor is never paired with an ACE inhibitor",
+        "Renal impairment / creatinine rise",
+        "Cough (less than ACE inhibitor)"
+      ],
+      "contra": [
+        "Concomitant ACE inhibitor — requires a 36-hour washout in EITHER direction",
+        "History of angioedema with an ACE inhibitor or ARB",
+        "Pregnancy",
+        "Severe hepatic impairment",
+        "Combination with aliskiren in diabetes"
+      ],
+      "pearls": [
+        "Why an ARB and not an ACE inhibitor? Both ACE and neprilysin degrade bradykinin. Blocking both pathways at once causes bradykinin to accumulate to dangerous levels — exactly what sank omapatrilat (a combined ACE/neprilysin inhibitor) with unacceptable angioedema. An ARB leaves the ACE bradykinin-clearance pathway intact.",
+        "Why not sacubitril alone? Neprilysin also degrades angiotensin II; inhibiting it raises angiotensin II, so the ARB is required to block that compensatory rise.",
+        "Neprilysin substrates worth remembering: ANP, BNP, CNP, bradykinin, substance P, adrenomedullin, angiotensin I/II, and amyloid-beta.",
+        "BNP levels RISE on therapy (BNP is a neprilysin substrate) while NT-proBNP FALLS (it is not a substrate) — use NT-proBNP to follow these patients.",
+        "36-hour washout in both directions between ACE inhibitor and ARNI is the classic testable number."
+      ],
+      "electrolytes": "Hyperkalemia; brisk natriuresis and diuresis; mild reduction in serum bicarbonate is possible from reduced aldosterone.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Heart failure pharmacology",
+        "https://www.ncbi.nlm.nih.gov/books/NBK507904/ (Sacubitril-Valsartan, StatPearls)",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5669972/ (safety of neprilysin/RAS inhibition, omapatrilat angioedema rationale)"
+      ]
+    },
+    {
+      "id": "amlodipine",
+      "name": "Amlodipine",
+      "aka": ["Norvasc"],
+      "class": "Dihydropyridine calcium channel blocker",
+      "classId": "ccb-dihydropyridine",
+      "target": "L-type voltage-gated calcium channel (Cav1.2), alpha-1 subunit — dihydropyridine binding site; vascular-selective",
+      "site": "Arteriolar (resistance vessel) smooth muscle; minimal cardiac effect at therapeutic doses",
+      "moa": "Binds the dihydropyridine site on L-type calcium channels in vascular smooth muscle, reducing calcium entry, calcium-calmodulin activation of myosin light-chain kinase, and therefore cross-bridge cycling. Dihydropyridines bind preferentially in the depolarized, relatively less-negative vascular smooth muscle membrane, which explains their vascular over cardiac selectivity.",
+      "effects": {
+        "svr": -3,
+        "afterload": -3,
+        "map": -2,
+        "hr": 1,
+        "rbf": 1,
+        "gfr": 1,
+        "natriuresis": 1,
+        "myocardialO2Demand": -1
+      },
+      "effectNotes": "Pure arteriolar dilation with essentially no venodilation and, because of its very long half-life and gradual onset, minimal reflex tachycardia — the resulting precapillary dilation without matched postcapillary dilation raises capillary hydrostatic pressure and produces the classic dose-dependent ankle edema.",
+      "uses": [
+        "Hypertension (first-line, particularly effective in Black and older patients)",
+        "Chronic stable angina and vasospastic (Prinzmetal) angina",
+        "Raynaud phenomenon"
+      ],
+      "adverse": [
+        "Peripheral/ankle edema (dose-dependent, not from fluid retention)",
+        "Flushing, headache, dizziness",
+        "Reflex tachycardia (mild)",
+        "Gingival hyperplasia",
+        "Worsening of GERD (lower esophageal sphincter relaxation)"
+      ],
+      "contra": [
+        "Severe aortic stenosis",
+        "Caution in HFrEF (amlodipine and felodipine are the CCBs considered hemodynamically neutral and safest in HFrEF; other CCBs should be avoided)",
+        "Cardiogenic shock"
+      ],
+      "pearls": [
+        "Amlodipine edema does not respond well to diuretics because it results from raised capillary hydrostatic pressure, not volume overload; adding an ACE inhibitor or ARB relieves it by dilating postcapillary venules.",
+        "Dihydropyridines end in -dipine and act on VESSELS; non-dihydropyridines (verapamil, diltiazem) act on the HEART.",
+        "Gingival hyperplasia is shared by calcium channel blockers, phenytoin, and cyclosporine.",
+        "Half-life 30-50 hours — the reason amlodipine causes so little reflex tachycardia relative to short-acting nifedipine."
+      ],
+      "electrolytes": "No consistent electrolyte or acid-base effect; mild natriuresis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Calcium channel blockers",
+        "Katzung — Vasodilators & the Treatment of Angina Pectoris"
+      ]
+    },
+    {
+      "id": "nifedipine",
+      "name": "Nifedipine",
+      "aka": ["Procardia", "Adalat"],
+      "class": "Dihydropyridine calcium channel blocker (short-acting unless extended release)",
+      "classId": "ccb-dihydropyridine",
+      "target": "L-type calcium channel (Cav1.2), dihydropyridine site; vascular-selective",
+      "site": "Arteriolar smooth muscle; uterine smooth muscle (tocolysis)",
+      "moa": "Blocks L-type calcium entry in arteriolar smooth muscle, causing potent arteriolar dilation and afterload reduction. Immediate-release formulations drop blood pressure abruptly, triggering a strong baroreflex sympathetic discharge.",
+      "effects": {
+        "svr": -3,
+        "afterload": -3,
+        "map": -2,
+        "hr": 2,
+        "contractility": 1,
+        "sympatheticTone": 2,
+        "reninActivity": 1,
+        "myocardialO2Demand": 1,
+        "rbf": 1
+      },
+      "effectNotes": "Marked arteriolar dilation with brisk reflex tachycardia and increased sympathetic tone, so immediate-release nifedipine can paradoxically INCREASE myocardial oxygen demand and precipitate ischemia — the reason it is avoided in acute coronary syndromes and hypertensive emergency.",
+      "uses": [
+        "Hypertension (extended-release only)",
+        "Vasospastic (Prinzmetal) angina",
+        "Raynaud phenomenon",
+        "Tocolysis in preterm labor",
+        "Hypertension in pregnancy (extended-release nifedipine is one of the accepted agents)",
+        "High-altitude pulmonary edema (prophylaxis/treatment)"
+      ],
+      "adverse": [
+        "Reflex tachycardia and palpitations (hallmark of short-acting nifedipine)",
+        "Flushing, headache, dizziness",
+        "Peripheral edema",
+        "Gingival hyperplasia",
+        "Increased mortality risk with immediate-release formulations in CAD"
+      ],
+      "contra": [
+        "Acute coronary syndrome / unstable angina (immediate-release)",
+        "Hypertensive emergency (never use sublingual immediate-release nifedipine — uncontrolled precipitous drop causes stroke and MI)",
+        "Severe aortic stenosis",
+        "Cardiogenic shock"
+      ],
+      "pearls": [
+        "Nifedipine is the dihydropyridine with the most reflex tachycardia; verapamil is the CCB with the least (its direct nodal depression blunts the reflex).",
+        "Sublingual immediate-release nifedipine for a high blood pressure reading is a classic wrong answer."
+      ],
+      "electrolytes": "No significant electrolyte or acid-base effect.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Calcium channel blockers",
+        "Katzung — Antihypertensive Agents"
+      ]
+    },
+    {
+      "id": "nimodipine",
+      "name": "Nimodipine",
+      "aka": ["Nimotop"],
+      "class": "Dihydropyridine calcium channel blocker (cerebrally selective)",
+      "classId": "ccb-dihydropyridine",
+      "target": "L-type calcium channel, dihydropyridine site; highly lipophilic, crosses the blood-brain barrier",
+      "site": "Cerebral vasculature and neural tissue (arteriolar smooth muscle preferentially in the cerebral circulation)",
+      "moa": "A lipophilic dihydropyridine that concentrates in the CNS and blocks L-type calcium channels; it reduces delayed cerebral ischemia and improves neurologic outcome after aneurysmal subarachnoid hemorrhage, an effect attributed to a combination of cerebral microvascular and direct neuroprotective actions rather than to angiographic vasospasm relief alone.",
+      "effects": {
+        "svr": -1,
+        "map": -1,
+        "afterload": -1,
+        "hr": 1
+      },
+      "effectNotes": "Systemic hemodynamic effect is modest and the limiting toxicity is hypotension, which is counterproductive in subarachnoid hemorrhage because cerebral perfusion pressure must be maintained.",
+      "uses": [
+        "Aneurysmal subarachnoid hemorrhage — improves neurologic outcome from delayed cerebral ischemia (given orally/enterally for 21 days)"
+      ],
+      "adverse": [
+        "Hypotension",
+        "Headache, flushing",
+        "Bradycardia"
+      ],
+      "contra": [
+        "IV administration is contraindicated — fatal cardiovascular collapse has occurred; nimodipine must be given enterally",
+        "Hypotension / shock"
+      ],
+      "pearls": [
+        "Nimodipine = subarachnoid hemorrhage. The single-association question in Step 1 pharmacology.",
+        "It reduces poor neurologic outcome from delayed cerebral ischemia after aneurysmal SAH (the mortality signal is less consistent across meta-analyses, and there is NO benefit in traumatic SAH); do not say it reverses angiographic vasospasm.",
+        "The oral-only rule (black box against IV use) is a favorite safety-testing point."
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 — Calcium channel blockers; Neurology (SAH)",
+        "Katzung — Vasodilators"
+      ]
+    },
+    {
+      "id": "clevidipine",
+      "name": "Clevidipine",
+      "aka": ["Cleviprex"],
+      "class": "Ultra-short-acting IV dihydropyridine calcium channel blocker",
+      "classId": "ccb-dihydropyridine",
+      "target": "L-type calcium channel, dihydropyridine site; arterial-selective",
+      "site": "Arteriolar smooth muscle",
+      "moa": "An IV dihydropyridine with an ester linkage that is rapidly hydrolyzed by blood and tissue esterases, giving a measurable blood pressure fall within 2-4 minutes and an initial-phase half-life of about 1 minute (terminal half-life ~15 minutes). It produces selective arteriolar dilation without venodilation, so afterload falls with essentially no change in cardiac filling pressures.",
+      "effects": {
+        "svr": -3,
+        "afterload": -3,
+        "map": -3,
+        "hr": 1,
+        "co": 1
+      },
+      "effectNotes": "Titratable minute-to-minute arterial vasodilation that reduces afterload while preserving preload and often increasing cardiac output — attractive in acute decompensated heart failure and perioperative hypertension, with no cyanide risk and no dependence on renal or hepatic clearance.",
+      "uses": [
+        "Hypertensive emergency and perioperative/acute severe hypertension requiring rapid, titratable IV control"
+      ],
+      "adverse": [
+        "Hypotension",
+        "Reflex tachycardia",
+        "Hypertriglyceridemia (delivered in a 20% lipid emulsion — the same vehicle as propofol)",
+        "Atrial fibrillation, rebound hypertension after abrupt discontinuation"
+      ],
+      "contra": [
+        "Allergy to soybeans, soy products, eggs, or egg products (lipid emulsion vehicle)",
+        "Defective lipid metabolism (pathologic hyperlipidemia, lipoid nephrosis, acute pancreatitis with hyperlipidemia)",
+        "Severe aortic stenosis"
+      ],
+      "pearls": [
+        "The lipid-emulsion vehicle is the exam hook — soy/egg allergy is a true contraindication, exactly as with propofol.",
+        "Metabolism by blood esterases (like esmolol and remifentanil) means clearance is independent of kidney and liver function."
+      ],
+      "electrolytes": "No direct electrolyte effect; raises serum triglycerides via its lipid vehicle.",
+      "sources": [
+        "Katzung — Antihypertensive Agents (parenteral vasodilators)",
+        "FDA label, Cleviprex (clevidipine injectable emulsion)"
+      ]
+    },
+    {
+      "id": "verapamil",
+      "name": "Verapamil",
+      "aka": ["Calan", "Isoptin", "phenylalkylamine CCB"],
+      "class": "Non-dihydropyridine calcium channel blocker (phenylalkylamine)",
+      "classId": "ccb-nondihydropyridine",
+      "target": "L-type calcium channel (Cav1.2) in cardiac myocytes and SA/AV nodal tissue — phenylalkylamine binding site; use-dependent (frequency-dependent) block",
+      "site": "SA node, AV node, ventricular myocardium; secondarily vascular smooth muscle",
+      "moa": "Blocks L-type calcium channels with the greatest cardiac selectivity of any CCB. In the SA and AV nodes, where phase 0 depolarization is carried by calcium current, it slows conduction and prolongs the effective refractory period; in myocardium it reduces calcium-induced calcium release and contractility. Its block is use-dependent, so it acts most on rapidly firing tissue.",
+      "effects": {
+        "hr": -2,
+        "contractility": -2,
+        "co": -1,
+        "svr": -1,
+        "afterload": -1,
+        "map": -1,
+        "conductionAV": -2,
+        "prInterval": 2,
+        "automaticity": -2,
+        "myocardialO2Demand": -2
+      },
+      "effectNotes": "The most negatively inotropic and chronotropic CCB — slows the ventricular rate in atrial fibrillation and terminates AV-nodal reentrant tachycardia, but the same negative inotropy can precipitate decompensation in HFrEF and complete heart block when combined with a beta blocker.",
+      "uses": [
+        "Rate control in atrial fibrillation/flutter",
+        "Termination and prevention of paroxysmal supraventricular tachycardia (AV nodal reentry) — class IV antiarrhythmic",
+        "Chronic stable and vasospastic angina",
+        "Hypertension",
+        "Hypertrophic cardiomyopathy (reduces outflow gradient by improving diastolic filling)",
+        "Cluster headache prophylaxis"
+      ],
+      "adverse": [
+        "Constipation (most characteristic — smooth muscle relaxation in gut)",
+        "Bradycardia, AV block, asystole",
+        "Cardiac depression / worsening heart failure",
+        "Hypotension",
+        "Peripheral edema, flushing",
+        "Gingival hyperplasia",
+        "Hyperprolactinemia/galactorrhea (uncommon but distinctive)"
+      ],
+      "contra": [
+        "HFrEF / systolic dysfunction",
+        "Second- or third-degree AV block or sick sinus syndrome without a pacemaker",
+        "Concurrent IV beta blocker (risk of profound bradycardia, heart block, asystole)",
+        "Wolff-Parkinson-White with atrial fibrillation (AV nodal block can accelerate accessory-pathway conduction and precipitate VF)",
+        "Wide-complex tachycardia of uncertain origin"
+      ],
+      "pearls": [
+        "Verapamil raises digoxin levels by inhibiting P-glycoprotein — a classic drug-interaction stem presenting as digoxin toxicity.",
+        "Cardiac selectivity ranking: verapamil > diltiazem >> dihydropyridines. Vascular selectivity is the reverse.",
+        "Constipation is the buzzword adverse effect.",
+        "Calcium channel blocker overdose: bradycardia, hypotension, and HYPERglycemia (blocked calcium entry into pancreatic beta cells impairs insulin release) — distinguishes it from beta blocker overdose, which tends toward hypoglycemia. Treat with IV calcium, glucagon, and high-dose insulin/euglycemia therapy.",
+        "Verapamil is used in hypertrophic cardiomyopathy but is contraindicated when there is severe outflow obstruction with hypotension."
+      ],
+      "electrolytes": "No primary electrolyte effect; overdose produces hyperglycemia and lactic acidosis from shock.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Calcium channel blockers; Antiarrhythmics class IV",
+        "Katzung — Drugs Used in Cardiac Arrhythmias"
+      ]
+    },
+    {
+      "id": "diltiazem",
+      "name": "Diltiazem",
+      "aka": ["Cardizem", "benzothiazepine CCB"],
+      "class": "Non-dihydropyridine calcium channel blocker (benzothiazepine)",
+      "classId": "ccb-nondihydropyridine",
+      "target": "L-type calcium channel (Cav1.2) — benzothiazepine binding site; intermediate cardiac/vascular selectivity",
+      "site": "AV node, SA node, myocardium, and arteriolar smooth muscle",
+      "moa": "Blocks L-type calcium channels at a site distinct from the dihydropyridine and phenylalkylamine sites, producing intermediate effects: meaningful AV nodal slowing and negative inotropy plus more vasodilation than verapamil.",
+      "effects": {
+        "hr": -2,
+        "contractility": -1,
+        "svr": -2,
+        "afterload": -2,
+        "map": -2,
+        "conductionAV": -2,
+        "prInterval": 2,
+        "automaticity": -1,
+        "myocardialO2Demand": -2
+      },
+      "effectNotes": "Sits between verapamil and the dihydropyridines — enough AV nodal effect for rate control with better vasodilation and less constipation, but the same danger of bradyarrhythmia when stacked with a beta blocker and the same hazard in HFrEF.",
+      "uses": [
+        "Rate control in atrial fibrillation/flutter",
+        "Paroxysmal supraventricular tachycardia",
+        "Chronic stable and vasospastic angina",
+        "Hypertension"
+      ],
+      "adverse": [
+        "Bradycardia, AV block",
+        "Hypotension",
+        "Cardiac depression / worsening heart failure",
+        "Peripheral edema, flushing, headache",
+        "Gingival hyperplasia",
+        "Constipation (less than verapamil)"
+      ],
+      "contra": [
+        "HFrEF",
+        "High-grade AV block or sick sinus syndrome without a pacemaker",
+        "WPW with atrial fibrillation",
+        "Combination with IV beta blockade"
+      ],
+      "pearls": [
+        "Both non-dihydropyridines are CYP3A4 substrates and inhibitors and raise levels of statins, cyclosporine, and other 3A4 substrates.",
+        "For acute rate control in atrial fibrillation with preserved EF, IV diltiazem is a standard choice; with reduced EF, use amiodarone or digoxin instead."
+      ],
+      "electrolytes": "No primary electrolyte effect.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Calcium channel blockers",
+        "Katzung — Drugs Used in Cardiac Arrhythmias"
+      ]
+    },
+    {
+      "id": "propranolol",
+      "name": "Propranolol",
+      "aka": ["Inderal"],
+      "class": "Non-selective beta blocker (beta-1 = beta-2), no ISA, lipophilic",
+      "classId": "beta-blocker",
+      "target": "Beta-1 and beta-2 adrenergic receptors (Gs-coupled GPCRs) — competitive antagonist",
+      "site": "SA node, AV node, myocardium, juxtaglomerular cells of the afferent arteriole, bronchial and vascular smooth muscle, liver, CNS",
+      "moa": "Competitively blocks beta-1 and beta-2 receptors, lowering cAMP and PKA activity. Beta-1 blockade in the SA node reduces the funny current and slows heart rate, in the AV node slows conduction, in myocardium reduces contractility, and on juxtaglomerular cells suppresses renin release — the renin effect being the principal renal/RAAS mechanism of the class. Beta-2 blockade removes vasodilatory and bronchodilatory tone.",
+      "effects": {
+        "hr": -2,
+        "contractility": -2,
+        "co": -2,
+        "map": -2,
+        "svr": 1,
+        "reninActivity": -2,
+        "angiotensinII": -2,
+        "aldosterone": -1,
+        "conductionAV": -2,
+        "prInterval": 1,
+        "automaticity": -2,
+        "myocardialO2Demand": -3,
+        "serumK": 1
+      },
+      "effectNotes": "Acutely reduces cardiac output and blood pressure while raising systemic vascular resistance slightly (loss of beta-2 vasodilation with intact alpha tone); over weeks, the fall in resistance and sustained renin suppression become the dominant antihypertensive mechanisms.",
+      "uses": [
+        "Angina, post-MI secondary prevention",
+        "Hypertension (no longer first-line)",
+        "Supraventricular and ventricular arrhythmias (class II antiarrhythmic)",
+        "Thyroid storm and hyperthyroid symptoms (also inhibits peripheral 5'-deiodinase T4→T3 conversion at high doses)",
+        "Essential tremor, performance/situational anxiety, migraine prophylaxis",
+        "Portal hypertension — reduces variceal bleeding risk (non-selective agent required)",
+        "Infantile hemangioma"
+      ],
+      "adverse": [
+        "Bradycardia, AV block",
+        "Bronchospasm (beta-2 blockade)",
+        "Fatigue, sleep disturbance, vivid dreams, depression (lipophilic, crosses the blood-brain barrier)",
+        "Masks the adrenergic warning signs of hypoglycemia (tachycardia, tremor) while preserving sweating; also impairs glycogenolysis and delays recovery from hypoglycemia",
+        "Sexual dysfunction",
+        "Hyperkalemia (beta-2 blockade impairs cellular potassium uptake)",
+        "Worsens dyslipidemia (raises triglycerides, lowers HDL)",
+        "Abrupt withdrawal → rebound tachycardia, hypertension, angina (receptor upregulation)"
+      ],
+      "contra": [
+        "Asthma / severe reactive airway disease",
+        "Decompensated (acutely) heart failure",
+        "Sinus bradycardia, second- or third-degree AV block",
+        "Cocaine-induced chest pain or hypertension (classic teaching: unopposed alpha vasoconstriction)",
+        "Pheochromocytoma before adequate alpha blockade",
+        "Caution in vasospastic (Prinzmetal) angina and in Raynaud phenomenon"
+      ],
+      "pearls": [
+        "The renin mechanism: beta-1 receptors on juxtaglomerular cells drive renin release; blocking them lowers renin, angiotensin II, and aldosterone — the reason beta blockers work best in high-renin (younger, non-Black) hypertensive patients.",
+        "Beta blockers in HFrEF: chronic use of metoprolol succinate, carvedilol, or bisoprolol reduces mortality by blunting catecholamine-driven remodeling, apoptosis, and arrhythmia and by upregulating beta receptors. Started or up-titrated during ACUTE decompensation, the negative inotropy removes the sympathetic support the failing ventricle depends on and can precipitate cardiogenic shock. Start low, go slow, and only when euvolemic.",
+        "Beta blocker overdose: bradycardia, hypotension, HYPOglycemia, and seizures. Antidote is glucagon (bypasses the beta receptor to raise cAMP via its own Gs-coupled receptor).",
+        "Beta blockers with intrinsic sympathomimetic activity (ISA) — pindolol and acebutolol — are partial agonists that cause less resting bradycardia but are AVOIDED after MI and in heart failure because partial agonism forfeits the mortality benefit.",
+        "Nonselective agents (propranolol, nadolol, timolol) are the ones to fear in asthmatics."
+      ],
+      "electrolytes": "Hyperkalemia (impaired beta-2-mediated Na-K-ATPase potassium shift into cells); suppresses renin-aldosterone, so mild sodium retention is possible.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Beta blockers; Autonomic drugs",
+        "Katzung — Adrenoceptor Antagonist Drugs",
+        "Costanzo Physiology — Autonomic nervous system"
+      ]
+    },
+    {
+      "id": "metoprolol",
+      "name": "Metoprolol",
+      "aka": ["Lopressor (tartrate)", "Toprol-XL (succinate)"],
+      "class": "Cardioselective (beta-1 selective) beta blocker, no ISA, lipophilic",
+      "classId": "beta-blocker",
+      "target": "Beta-1 adrenergic receptor — selective competitive antagonist (selectivity is dose-dependent and lost at high doses)",
+      "site": "SA node, AV node, myocardium, juxtaglomerular cells",
+      "moa": "Preferentially blocks beta-1 receptors, reducing heart rate, contractility, AV conduction, and renin release with relatively little beta-2 blockade, so bronchoconstriction and impaired glycogenolysis are less prominent than with propranolol.",
+      "effects": {
+        "hr": -2,
+        "contractility": -2,
+        "co": -2,
+        "map": -2,
+        "reninActivity": -2,
+        "angiotensinII": -2,
+        "aldosterone": -1,
+        "conductionAV": -2,
+        "prInterval": 1,
+        "automaticity": -2,
+        "myocardialO2Demand": -3
+      },
+      "effectNotes": "Acute negative inotropy and chronotropy reduce cardiac output; with chronic use in HFrEF (metoprolol SUCCINATE) the same blockade produces reverse remodeling and a mortality benefit — the acute-versus-chronic paradox central to heart failure pharmacology.",
+      "uses": [
+        "HFrEF — metoprolol succinate (extended release) is one of only three beta blockers with proven mortality benefit, along with carvedilol and bisoprolol",
+        "Post-MI secondary prevention",
+        "Angina",
+        "Hypertension",
+        "Rate control in atrial fibrillation",
+        "Migraine prophylaxis"
+      ],
+      "adverse": [
+        "Bradycardia, AV block",
+        "Fatigue, depression, vivid dreams (lipophilic, crosses the BBB)",
+        "Masks hypoglycemia symptoms",
+        "Bronchospasm at high doses (selectivity is relative, not absolute)",
+        "Erectile dysfunction",
+        "Rebound tachycardia/hypertension with abrupt withdrawal"
+      ],
+      "contra": [
+        "Acutely decompensated heart failure / cardiogenic shock",
+        "Severe bradycardia or high-grade AV block",
+        "Severe asthma (relative — cardioselective agents are preferred if a beta blocker is required)"
+      ],
+      "pearls": [
+        "Succinate for Survival: metoprolol SUCCINATE (XL) is the HFrEF formulation; metoprolol tartrate is immediate-release and used for angina, rate control, and post-MI.",
+        "Cardioselective beta-1 agents: Acebutolol, Atenolol, Betaxolol, Bisoprolol, Esmolol, Metoprolol — 'A through M' are beta-1 selective; 'N through Z' (nadolol, pindolol, propranolol, timolol) are nonselective. Carvedilol, labetalol, and nebivolol break the pattern.",
+        "Metoprolol is a CYP2D6 substrate — poor metabolizers and patients on fluoxetine, paroxetine, or bupropion get exaggerated beta blockade."
+      ],
+      "electrolytes": "Minimal; slight hyperkalemia possible; suppresses renin and aldosterone.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Beta blockers; Heart failure",
+        "Katzung — Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "atenolol",
+      "name": "Atenolol",
+      "aka": ["Tenormin"],
+      "class": "Cardioselective (beta-1 selective) beta blocker, no ISA, hydrophilic",
+      "classId": "beta-blocker",
+      "target": "Beta-1 adrenergic receptor — selective competitive antagonist",
+      "site": "SA node, AV node, myocardium, juxtaglomerular cells",
+      "moa": "Beta-1 selective antagonist with low lipid solubility, so it penetrates the CNS poorly and is eliminated largely unchanged by the kidney.",
+      "effects": {
+        "hr": -2,
+        "contractility": -2,
+        "co": -2,
+        "map": -2,
+        "reninActivity": -2,
+        "angiotensinII": -2,
+        "aldosterone": -1,
+        "conductionAV": -2,
+        "prInterval": 1,
+        "automaticity": -2,
+        "myocardialO2Demand": -3
+      },
+      "effectNotes": "Standard cardioselective hemodynamics; because it is renally cleared, it accumulates in CKD and causes profound bradycardia, and its hydrophilicity means fewer CNS adverse effects than metoprolol or propranolol.",
+      "uses": [
+        "Hypertension",
+        "Angina",
+        "Post-MI",
+        "Rate control in atrial fibrillation"
+      ],
+      "adverse": [
+        "Bradycardia, AV block (accumulates in renal failure)",
+        "Fatigue, cold extremities",
+        "Masks hypoglycemia symptoms",
+        "Bronchospasm at high doses"
+      ],
+      "contra": [
+        "Severe renal impairment (dose reduction required)",
+        "Decompensated heart failure",
+        "High-grade AV block",
+        "Pregnancy (associated with fetal growth restriction — labetalol, nifedipine, or methyldopa are preferred)"
+      ],
+      "pearls": [
+        "Hydrophilic and renally cleared (atenolol, nadolol) versus lipophilic and hepatically metabolized (propranolol, metoprolol) — hydrophilic agents cause fewer nightmares and less depression but accumulate in renal failure.",
+        "Atenolol has no proven HFrEF mortality benefit; do not substitute it for metoprolol succinate, carvedilol, or bisoprolol."
+      ],
+      "electrolytes": "Minimal; renin and aldosterone suppression.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Beta blockers",
+        "Katzung — Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "esmolol",
+      "name": "Esmolol",
+      "aka": ["Brevibloc"],
+      "class": "Ultra-short-acting IV cardioselective beta blocker",
+      "classId": "beta-blocker",
+      "target": "Beta-1 adrenergic receptor — selective competitive antagonist",
+      "site": "SA node, AV node, myocardium",
+      "moa": "An IV beta-1 selective antagonist containing an ester linkage that is rapidly hydrolyzed by red blood cell esterases, giving an elimination half-life of roughly 9 minutes and full offset within about 10-30 minutes of stopping the infusion.",
+      "effects": {
+        "hr": -3,
+        "contractility": -2,
+        "co": -2,
+        "map": -2,
+        "conductionAV": -2,
+        "prInterval": 1,
+        "reninActivity": -1,
+        "myocardialO2Demand": -3
+      },
+      "effectNotes": "Minute-to-minute titratable beta blockade; because the effect disappears within minutes of stopping, it is the safest beta blocker to trial in a patient who may not tolerate beta blockade (borderline heart failure, marginal airway).",
+      "uses": [
+        "Acute rate control in supraventricular tachycardia and atrial fibrillation",
+        "Aortic dissection (given BEFORE a vasodilator to blunt reflex tachycardia and reduce aortic wall shear stress dP/dt)",
+        "Perioperative hypertension and tachycardia",
+        "Thyroid storm",
+        "Hypertensive emergency with tachycardia"
+      ],
+      "adverse": [
+        "Hypotension (most common)",
+        "Bradycardia, AV block",
+        "Bronchospasm at high doses",
+        "Infusion site reactions"
+      ],
+      "contra": [
+        "Decompensated heart failure / cardiogenic shock",
+        "Severe bradycardia, high-grade AV block, sick sinus syndrome",
+        "Untreated pheochromocytoma (alpha blockade must come first)",
+        "Cocaine-induced hypertension (classic teaching)"
+      ],
+      "pearls": [
+        "Esmolol = 'ester' = short. Metabolized by RBC esterases, independent of hepatic and renal function (same principle as clevidipine and remifentanil).",
+        "In aortic dissection the beta blocker is given FIRST; a pure vasodilator like nitroprusside alone would cause reflex tachycardia and increase dP/dt, propagating the dissection."
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 — Beta blockers",
+        "Katzung — Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "carvedilol",
+      "name": "Carvedilol",
+      "aka": ["Coreg"],
+      "class": "Non-selective beta blocker with alpha-1 blockade (third-generation, vasodilating)",
+      "classId": "beta-blocker",
+      "target": "Beta-1, beta-2, and alpha-1 adrenergic receptors — competitive antagonist at all three",
+      "site": "Heart (nodal and myocardial), vascular smooth muscle (alpha-1), juxtaglomerular cells",
+      "moa": "Combines nonselective beta blockade with alpha-1 antagonism, so cardiac work falls at the same time that arteriolar resistance is reduced. The added vasodilation offsets the negative inotropy, which is part of why it is tolerated in heart failure; it also has antioxidant properties.",
+      "effects": {
+        "hr": -2,
+        "contractility": -2,
+        "svr": -2,
+        "afterload": -2,
+        "map": -2,
+        "preload": -1,
+        "venousTone": -1,
+        "reninActivity": -2,
+        "angiotensinII": -2,
+        "aldosterone": -1,
+        "conductionAV": -1,
+        "automaticity": -2,
+        "myocardialO2Demand": -3,
+        "serumK": 1
+      },
+      "effectNotes": "Unlike pure beta blockers, carvedilol lowers systemic vascular resistance rather than raising it, so blood pressure falls without the reflex vasoconstriction; chronically in HFrEF it produces reverse remodeling and a mortality benefit, but initiating it in a congested patient can still precipitate decompensation.",
+      "uses": [
+        "HFrEF (mortality benefit — one of the three proven agents)",
+        "Post-MI LV dysfunction",
+        "Hypertension",
+        "Portal hypertension / variceal prophylaxis (nonselective beta blockade plus alpha-1 blockade lowers portal pressure)"
+      ],
+      "adverse": [
+        "Orthostatic hypotension and dizziness (alpha-1 blockade)",
+        "Bradycardia",
+        "Fatigue",
+        "Bronchospasm (nonselective)",
+        "Fluid retention and weight gain during initiation in HF",
+        "Hyperkalemia",
+        "Masks hypoglycemia symptoms"
+      ],
+      "contra": [
+        "Asthma / severe reactive airway disease",
+        "Acutely decompensated heart failure (initiate only when euvolemic)",
+        "Severe bradycardia, high-grade AV block",
+        "Severe hepatic impairment"
+      ],
+      "pearls": [
+        "Vasodilating beta blockers: carvedilol and labetalol vasodilate through ALPHA-1 BLOCKADE; nebivolol vasodilates through NITRIC OXIDE. That contrast is a favorite discriminator.",
+        "Carvedilol, metoprolol succinate, and bisoprolol are the three HFrEF beta blockers.",
+        "Alpha-1 blockade makes first-dose orthostasis a real concern — an important difference from metoprolol."
+      ],
+      "electrolytes": "Mild hyperkalemia (beta-2 blockade); renin/aldosterone suppression.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Beta blockers; Heart failure therapy",
+        "Katzung — Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "labetalol",
+      "name": "Labetalol",
+      "aka": ["Trandate", "Normodyne"],
+      "class": "Non-selective beta blocker with alpha-1 blockade",
+      "classId": "beta-blocker",
+      "target": "Beta-1, beta-2, and alpha-1 adrenergic receptors; alpha-1 to beta blocking potency ratio is roughly 1:3 orally and 1:7 intravenously (beta blockade predominates)",
+      "site": "Heart, vascular smooth muscle, juxtaglomerular cells",
+      "moa": "Blocks beta-1, beta-2, and alpha-1 receptors simultaneously, so afterload falls from alpha-1 blockade (with a contribution from partial beta-2 AGONIST activity, which labetalol possesses and carvedilol does not) while beta blockade prevents the reflex tachycardia that a pure vasodilator would provoke.",
+      "effects": {
+        "hr": -1,
+        "contractility": -1,
+        "svr": -2,
+        "afterload": -2,
+        "map": -2,
+        "reninActivity": -1,
+        "myocardialO2Demand": -2,
+        "serumK": 1
+      },
+      "effectNotes": "Blood pressure falls mainly through resistance reduction with heart rate held flat or slightly reduced — the ideal profile for hypertensive emergency, aortic dissection, and preeclampsia, where reflex tachycardia would be harmful.",
+      "uses": [
+        "Hypertensive emergency (IV; a first-line agent)",
+        "Hypertension in pregnancy, including preeclampsia and eclampsia (first-line)",
+        "Aortic dissection",
+        "Hypertension with concurrent tachycardia",
+        "Cocaine-associated hypertension (favored by some because it blocks alpha as well as beta, though benzodiazepines and phentolamine remain preferred)"
+      ],
+      "adverse": [
+        "Orthostatic hypotension, dizziness",
+        "Bradycardia",
+        "Bronchospasm (nonselective beta blockade)",
+        "Scalp tingling/paresthesia (distinctive)",
+        "Hepatotoxicity (rare but can be severe)",
+        "Fetal bradycardia and neonatal hypoglycemia with use near delivery"
+      ],
+      "contra": [
+        "Asthma / severe reactive airway disease",
+        "Decompensated heart failure",
+        "Severe bradycardia or high-grade AV block",
+        "Untreated pheochromocytoma (beta component is present even though alpha is blocked; phentolamine is the correct agent)"
+      ],
+      "pearls": [
+        "Labetalol and nifedipine XR and methyldopa (and IV hydralazine) are the pregnancy-safe antihypertensives; ACE inhibitors, ARBs, and aliskiren are absolutely contraindicated.",
+        "Because beta blockade outweighs alpha blockade, labetalol is not adequate monotherapy for pheochromocytoma.",
+        "Scalp tingling on infusion is an oddly specific vignette detail for labetalol."
+      ],
+      "electrolytes": "Mild hyperkalemia possible.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Beta blockers; Hypertension in pregnancy",
+        "Katzung — Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "nebivolol",
+      "name": "Nebivolol",
+      "aka": ["Bystolic"],
+      "class": "Cardioselective (beta-1 selective) beta blocker with nitric oxide-mediated vasodilation (third-generation)",
+      "classId": "beta-blocker",
+      "target": "Beta-1 adrenergic receptor (highly selective antagonism by the d-isomer) plus endothelial beta-3 adrenergic receptor agonism (attributed mainly to the l-isomer) that activates endothelial nitric oxide synthase",
+      "site": "SA node, AV node, myocardium; vascular endothelium",
+      "moa": "The d-isomer provides the most beta-1 selective antagonism of any available beta blocker, while the vasodilating enantiomer (chiefly l-nebivolol) stimulates endothelial beta-3 receptors, activating eNOS and releasing nitric oxide, which raises smooth muscle cGMP and dilates resistance vessels. This is a fundamentally different vasodilatory mechanism from the alpha-1 blockade of carvedilol and labetalol.",
+      "effects": {
+        "hr": -2,
+        "contractility": -1,
+        "svr": -2,
+        "afterload": -2,
+        "map": -2,
+        "reninActivity": -2,
+        "conductionAV": -1,
+        "automaticity": -2,
+        "myocardialO2Demand": -2
+      },
+      "effectNotes": "Lowers blood pressure by combining reduced cardiac output with genuine vasodilation, so peripheral resistance drops instead of rising — and because it is highly beta-1 selective and NO-mediated, it has the most favorable metabolic and lipid profile of the beta blockers.",
+      "uses": [
+        "Hypertension, particularly when metabolic side effects, erectile dysfunction, or cold extremities limit other beta blockers"
+      ],
+      "adverse": [
+        "Headache, dizziness, fatigue",
+        "Bradycardia",
+        "Bronchospasm at high doses (selectivity is dose-dependent)"
+      ],
+      "contra": [
+        "Decompensated heart failure",
+        "Severe bradycardia, high-grade AV block",
+        "Severe hepatic impairment",
+        "Caution in asthma at higher doses"
+      ],
+      "pearls": [
+        "Nebivolol is the beta blocker that releases nitric oxide — via beta-3 agonism on endothelium, not via alpha-1 blockade.",
+        "Least likely beta blocker to worsen insulin resistance, lipids, or sexual function.",
+        "It is NOT one of the three beta blockers with proven HFrEF mortality benefit."
+      ],
+      "electrolytes": "Minimal.",
+      "sources": [
+        "Katzung — Adrenoceptor Antagonist Drugs (nebivolol)",
+        "https://pubmed.ncbi.nlm.nih.gov/16116070/ (endothelial beta-3 receptors mediate NO-dependent vasorelaxation to nebivolol)",
+        "https://link.springer.com/article/10.1007/s40265-015-0435-5 (review of nebivolol pharmacology)"
+      ]
+    },
+    {
+      "id": "prazosin",
+      "name": "Prazosin",
+      "aka": ["Minipress"],
+      "class": "Selective alpha-1 adrenergic antagonist",
+      "classId": "alpha-1-blocker",
+      "target": "Alpha-1 adrenergic receptor (Gq-coupled) — competitive antagonist; blocks alpha-1A, alpha-1B, and alpha-1D",
+      "site": "Arteriolar and venous smooth muscle; prostatic and bladder neck smooth muscle; CNS",
+      "moa": "Competitively blocks alpha-1 receptors, preventing norepinephrine-driven Gq/IP3/DAG signaling and the resulting rise in intracellular calcium in vascular smooth muscle. Both arteriolar and venous tone fall, so afterload and preload decrease. Because presynaptic alpha-2 autoreceptors are left intact, reflex tachycardia is less than with nonselective alpha blockers.",
+      "effects": {
+        "svr": -2,
+        "afterload": -2,
+        "venousTone": -2,
+        "preload": -1,
+        "map": -2,
+        "hr": 1,
+        "reninActivity": 1,
+        "bloodVolume": 1
+      },
+      "effectNotes": "Dilates both resistance and capacitance vessels, so blood pressure and filling pressures fall together and orthostatic hypotension is prominent, especially with the first dose; chronic use provokes reflex renin release and sodium/water retention that blunts the antihypertensive effect (pseudotolerance).",
+      "uses": [
+        "PTSD-associated nightmares (a distinctive, high-yield use — alpha-1 blockade in the CNS)",
+        "Benign prostatic hyperplasia",
+        "Hypertension (rarely first-line)",
+        "Raynaud phenomenon"
+      ],
+      "adverse": [
+        "First-dose orthostatic hypotension and syncope — take at bedtime and start low",
+        "Dizziness, headache",
+        "Reflex tachycardia (mild)",
+        "Nasal congestion",
+        "Sodium and water retention"
+      ],
+      "contra": [
+        "Concurrent PDE5 inhibitor use (additive hypotension)",
+        "Symptomatic orthostatic hypotension",
+        "Caution in the elderly (falls)"
+      ],
+      "pearls": [
+        "Prazosin for PTSD nightmares is the association tested most often.",
+        "First-dose phenomenon: profound orthostatic hypotension with the initial dose is the alpha-1 blocker buzzword.",
+        "Nonselective alpha blockade (phentolamine, phenoxybenzamine) produces MUCH more reflex tachycardia because presynaptic alpha-2 autoreceptors are also blocked, removing the brake on norepinephrine release.",
+        "Alpha-1 blockers improve the lipid profile and insulin sensitivity — the metabolic opposite of thiazides and older beta blockers."
+      ],
+      "electrolytes": "No direct electrolyte effect; secondary sodium and water retention.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Alpha blockers",
+        "Katzung — Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "doxazosin",
+      "name": "Doxazosin",
+      "aka": ["Cardura"],
+      "class": "Selective alpha-1 adrenergic antagonist (long-acting)",
+      "classId": "alpha-1-blocker",
+      "target": "Alpha-1 adrenergic receptor — competitive antagonist (non-subtype-selective)",
+      "site": "Arteriolar and venous smooth muscle; prostatic and bladder neck smooth muscle",
+      "moa": "Long-acting competitive alpha-1 antagonist producing arteriolar and venous dilation plus relaxation of prostatic smooth muscle; the long half-life allows once-daily dosing and softens the first-dose effect relative to prazosin.",
+      "effects": {
+        "svr": -2,
+        "afterload": -2,
+        "venousTone": -2,
+        "preload": -1,
+        "map": -2,
+        "hr": 1,
+        "bloodVolume": 1
+      },
+      "effectNotes": "Same hemodynamics as prazosin with a smoother, longer profile; the associated sodium/water retention is clinically important because in ALLHAT the doxazosin arm was stopped early for a higher incidence of heart failure compared with chlorthalidone.",
+      "uses": [
+        "Benign prostatic hyperplasia with concurrent hypertension",
+        "Hypertension (add-on / resistant hypertension)"
+      ],
+      "adverse": [
+        "Orthostatic hypotension, dizziness",
+        "Headache, fatigue",
+        "Nasal congestion",
+        "Fluid retention, increased heart failure risk",
+        "Intraoperative floppy iris syndrome"
+      ],
+      "contra": [
+        "Heart failure (relative)",
+        "Concurrent PDE5 inhibitors",
+        "Planned cataract surgery without informing the surgeon"
+      ],
+      "pearls": [
+        "Alpha-1 blockers are the preferred antihypertensive class when BPH coexists — one drug, two problems.",
+        "ALLHAT: the doxazosin arm was terminated early for excess heart failure, which is why alpha blockers are not first-line for hypertension."
+      ],
+      "electrolytes": "Sodium and water retention; no direct electrolyte disturbance.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Alpha blockers",
+        "Katzung — Antihypertensive Agents"
+      ]
+    },
+    {
+      "id": "terazosin",
+      "name": "Terazosin",
+      "aka": ["Hytrin"],
+      "class": "Selective alpha-1 adrenergic antagonist",
+      "classId": "alpha-1-blocker",
+      "target": "Alpha-1 adrenergic receptor — competitive antagonist (non-subtype-selective)",
+      "site": "Arteriolar and venous smooth muscle; prostatic and bladder neck smooth muscle",
+      "moa": "Competitive alpha-1 antagonist with an intermediate half-life; relaxes prostatic and bladder neck smooth muscle to relieve dynamic outflow obstruction while producing systemic vasodilation.",
+      "effects": {
+        "svr": -2,
+        "afterload": -2,
+        "venousTone": -2,
+        "preload": -1,
+        "map": -2,
+        "hr": 1,
+        "bloodVolume": 1
+      },
+      "effectNotes": "Identical class hemodynamics to doxazosin; the systemic blood pressure fall is the price paid for BPH symptom relief, which is why alpha-1A-selective tamsulosin is preferred when the patient is normotensive.",
+      "uses": [
+        "Benign prostatic hyperplasia",
+        "Hypertension (add-on)"
+      ],
+      "adverse": [
+        "Orthostatic hypotension, first-dose syncope",
+        "Dizziness, asthenia",
+        "Nasal congestion",
+        "Intraoperative floppy iris syndrome"
+      ],
+      "contra": [
+        "Symptomatic orthostatic hypotension",
+        "Concurrent PDE5 inhibitors"
+      ],
+      "pearls": [
+        "-osin drugs are alpha-1 blockers; note that tamsulosin and silodosin are alpha-1A selective while prazosin, doxazosin, and terazosin are not."
+      ],
+      "electrolytes": "Sodium and water retention.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Alpha blockers",
+        "Katzung — Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "tamsulosin",
+      "name": "Tamsulosin",
+      "aka": ["Flomax"],
+      "class": "Alpha-1A/1D-selective adrenergic antagonist",
+      "classId": "alpha-1-blocker",
+      "target": "Alpha-1A (and alpha-1D) adrenergic receptor subtypes — the subtypes concentrated in prostatic, bladder neck, and urethral smooth muscle rather than in systemic vasculature (which is predominantly alpha-1B)",
+      "site": "Prostate, bladder neck, prostatic urethra, distal ureter; minimal vascular action",
+      "moa": "Selectively antagonizes alpha-1A receptors, relaxing prostatic and bladder neck smooth muscle to reduce the dynamic component of bladder outlet obstruction. Because vascular tone is mediated largely by alpha-1B receptors, systemic blood pressure is affected far less than with non-selective alpha-1 blockers.",
+      "effects": {
+        "svr": -1
+      },
+      "effectNotes": "Clinically negligible blood pressure lowering at usual doses, which is exactly why it is chosen for BPH in a normotensive man — although orthostatic hypotension and dizziness still occur in a minority and selectivity is not absolute.",
+      "uses": [
+        "Benign prostatic hyperplasia (symptom relief within days)",
+        "Medical expulsive therapy for distal ureteral stones"
+      ],
+      "adverse": [
+        "Dizziness, orthostatic hypotension (less than non-selective agents)",
+        "Retrograde/abnormal ejaculation (most characteristic)",
+        "Intraoperative floppy iris syndrome during cataract surgery — can occur even after the drug is stopped",
+        "Nasal congestion, rhinitis"
+      ],
+      "contra": [
+        "Concurrent PDE5 inhibitors (relative — additive hypotension)",
+        "Planned cataract surgery without disclosure to the ophthalmologist",
+        "Hypersensitivity to tamsulosin. (Note: tamsulosin contains a benzenesulfonamide group, but sulfa allergy is NOT a labeled contraindication and tamsulosin is not one of the classic cross-reacting 'sulfa' drugs — sulfonamide antibiotics, thiazides, loop diuretics, acetazolamide, sulfonylureas, celecoxib.)"
+      ],
+      "pearls": [
+        "Alpha-1A = prostate; alpha-1B = blood vessels. That subtype split is the entire reason tamsulosin does not drop blood pressure much.",
+        "Intraoperative floppy iris syndrome is the classic tamsulosin association.",
+        "Alpha blockers relieve BPH symptoms in days; 5-alpha-reductase inhibitors (finasteride) take months but actually shrink the gland."
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 — Alpha blockers; BPH pharmacology",
+        "Katzung — Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "clonidine",
+      "name": "Clonidine",
+      "aka": ["Catapres"],
+      "class": "Central alpha-2 adrenergic agonist (centrally acting sympatholytic)",
+      "classId": "central-alpha-2-agonist",
+      "target": "Alpha-2A adrenergic receptor (Gi-coupled) in the brainstem — rostral ventrolateral medulla and nucleus tractus solitarius; also imidazoline I1 receptors",
+      "site": "CNS vasomotor center (presynaptic and postsynaptic alpha-2 receptors); peripheral presynaptic alpha-2 autoreceptors",
+      "moa": "Stimulates central alpha-2 receptors, which via Gi reduce cAMP and decrease sympathetic outflow from the vasomotor center. The result is less norepinephrine release at peripheral nerve terminals, with falls in heart rate, contractility, and vascular resistance without direct vasodilation.",
+      "effects": {
+        "sympatheticTone": -3,
+        "svr": -2,
+        "afterload": -2,
+        "map": -2,
+        "hr": -2,
+        "co": -1,
+        "reninActivity": -1,
+        "venousTone": -1
+      },
+      "effectNotes": "Lowers blood pressure by withdrawing central sympathetic drive rather than by dilating vessels directly, and it does so without reducing renal blood flow — useful in CKD; abrupt discontinuation causes a catecholamine surge and severe rebound hypertension.",
+      "uses": [
+        "Hypertension, including hypertension with renal disease (preserves renal blood flow)",
+        "Hypertensive urgency (oral)",
+        "ADHD (and guanfacine similarly)",
+        "Tourette syndrome",
+        "Opioid, alcohol, and nicotine withdrawal (blunts autonomic hyperactivity)",
+        "Vasomotor symptoms/hot flashes",
+        "Diagnostic use in the clonidine suppression test for pheochromocytoma"
+      ],
+      "adverse": [
+        "Sedation, drowsiness, fatigue",
+        "Dry mouth (xerostomia) — characteristic",
+        "Rebound hypertension with abrupt withdrawal (severe, catecholamine-driven)",
+        "Bradycardia, AV block",
+        "Depression",
+        "Constipation, impotence"
+      ],
+      "contra": [
+        "Abrupt discontinuation, especially in a patient also on a beta blocker (unopposed alpha stimulation during rebound)",
+        "Severe bradycardia or sick sinus syndrome",
+        "Caution with other CNS depressants"
+      ],
+      "pearls": [
+        "Clonidine overdose mimics an opioid toxidrome: miosis, bradycardia, hypotension, sedation, and respiratory depression — and can transiently respond to naloxone, which confuses the picture.",
+        "Very high doses can produce paradoxical HYPERtension by stimulating peripheral postsynaptic alpha-1 and alpha-2B receptors on vascular smooth muscle before the central effect dominates.",
+        "Rebound hypertension on withdrawal: restart clonidine; if a beta blocker is on board, stop the beta blocker first or use phentolamine. Never treat clonidine rebound with a beta blocker alone.",
+        "Alpha-2 agonists lower blood pressure without reducing renal blood flow, so they remain usable in advanced CKD — but they are not first-line antihypertensives for anyone."
+      ],
+      "electrolytes": "No direct electrolyte effect; sodium and water retention can develop with chronic use.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Sympatholytics (alpha-2 agonists)",
+        "Katzung — Antihypertensive Agents (centrally acting sympathoplegic drugs)"
+      ]
+    },
+    {
+      "id": "methyldopa",
+      "name": "Alpha-methyldopa",
+      "aka": ["methyldopa", "Aldomet"],
+      "class": "Central alpha-2 adrenergic agonist (prodrug / false neurotransmitter)",
+      "classId": "central-alpha-2-agonist",
+      "target": "Central alpha-2 adrenergic receptors, activated by the metabolite alpha-methylnorepinephrine",
+      "site": "CNS vasomotor center (brainstem); adrenergic nerve terminals",
+      "moa": "A dopa analog taken up by central adrenergic neurons and converted by dopa decarboxylase and dopamine beta-hydroxylase to alpha-methylnorepinephrine, a 'false neurotransmitter' that is a potent alpha-2 agonist. It is stored in and released from vesicles in place of norepinephrine, stimulating central alpha-2 receptors and reducing sympathetic outflow.",
+      "effects": {
+        "sympatheticTone": -2,
+        "svr": -2,
+        "afterload": -2,
+        "map": -2,
+        "hr": -1,
+        "reninActivity": -1
+      },
+      "effectNotes": "Reduces vascular resistance with little change in cardiac output or renal blood flow, and because it does not reduce uteroplacental perfusion it is the antihypertensive with the longest safety record in pregnancy.",
+      "uses": [
+        "Chronic hypertension in pregnancy (long-standing safety data; labetalol and nifedipine are now often preferred)",
+        "Hypertension (otherwise largely obsolete)"
+      ],
+      "adverse": [
+        "Positive direct Coombs test in roughly 10-20% of patients, with overt autoimmune (warm IgG) hemolytic anemia in about 1%",
+        "Drug-induced lupus (positive ANA)",
+        "Hepatotoxicity — elevated transaminases, occasionally fulminant hepatitis",
+        "Sedation, depression",
+        "Hyperprolactinemia with galactorrhea (dopamine depletion / decarboxylase interference)",
+        "Parkinsonism-like symptoms",
+        "Rebound hypertension on withdrawal (less than clonidine)"
+      ],
+      "contra": [
+        "Active hepatic disease",
+        "History of methyldopa-associated hepatitis or hemolytic anemia",
+        "Concurrent MAO inhibitors",
+        "Pheochromocytoma"
+      ],
+      "pearls": [
+        "Methyldopa = pregnancy + positive Coombs test + drug-induced lupus. Those three associations are the exam.",
+        "Mechanism buzzword: 'false neurotransmitter' alpha-methylnorepinephrine.",
+        "Drug-induced lupus mnemonic — it's not HIPPE without methyldopa: Hydralazine, Isoniazid, Procainamide, Phenytoin, Etanercept, and methyldopa.",
+        "Hyperprolactinemia/galactorrhea with an antihypertensive points to methyldopa (or verapamil)."
+      ],
+      "electrolytes": "No direct electrolyte disturbance; mild sodium and water retention.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Sympatholytics; Hypertension in pregnancy",
+        "Katzung — Antihypertensive Agents"
+      ]
+    },
+    {
+      "id": "hydralazine",
+      "name": "Hydralazine",
+      "aka": ["Apresoline"],
+      "class": "Direct arteriolar vasodilator",
+      "classId": "direct-vasodilator",
+      "target": "Arteriolar smooth muscle; increases intracellular cGMP and interferes with IP3-mediated calcium release from the sarcoplasmic reticulum (precise molecular target remains incompletely defined)",
+      "site": "Arterioles (resistance vessels); essentially no effect on veins",
+      "moa": "Directly relaxes arteriolar smooth muscle, reducing systemic vascular resistance and afterload without dilating capacitance vessels. The selective arteriolar action explains why preload is preserved and why the compensatory baroreflex response is so brisk.",
+      "effects": {
+        "svr": -3,
+        "afterload": -3,
+        "map": -2,
+        "hr": 2,
+        "contractility": 1,
+        "co": 1,
+        "sympatheticTone": 2,
+        "reninActivity": 2,
+        "aldosterone": 1,
+        "bloodVolume": 1,
+        "myocardialO2Demand": 2
+      },
+      "effectNotes": "Pure arteriolar dilation triggers three compensatory responses — reflex tachycardia, increased contractility, and renin-driven salt and water retention — so it is nearly always combined with a beta blocker and a diuretic; the increase in heart rate and contractility raises myocardial oxygen demand and can precipitate angina in coronary disease.",
+      "uses": [
+        "HFrEF in combination with isosorbide dinitrate — mortality benefit, especially in self-identified Black patients and in those who cannot take ACE inhibitors/ARBs",
+        "Severe hypertension in pregnancy / preeclampsia (IV)",
+        "Hypertensive emergency (IV, second-line)",
+        "Resistant hypertension (with a beta blocker and diuretic)"
+      ],
+      "adverse": [
+        "Reflex tachycardia, palpitations, angina",
+        "Sodium and water retention, edema",
+        "Drug-induced lupus (dose-related; more common in slow acetylators and HLA-DR4)",
+        "Headache, flushing, nausea",
+        "Pyridoxine-responsive peripheral neuropathy (rare)"
+      ],
+      "contra": [
+        "Coronary artery disease / angina, when given without a beta blocker",
+        "Aortic dissection (reflex tachycardia raises dP/dt and propagates the tear)",
+        "Mitral valve rheumatic heart disease",
+        "Systemic lupus erythematosus"
+      ],
+      "pearls": [
+        "Hydralazine dilates ARTERIES; nitrates dilate VEINS. The hydralazine + isosorbide dinitrate combination in heart failure is deliberately designed to unload both sides.",
+        "Drug-induced lupus from hydralazine is anti-histone antibody positive, spares the kidneys and CNS, and resolves on stopping the drug.",
+        "Slow acetylator status (an NAT2 polymorphism) predisposes to hydralazine-induced lupus, exactly as it does for isoniazid and procainamide.",
+        "Never use a pure vasodilator alone in aortic dissection — the beta blocker goes first."
+      ],
+      "electrolytes": "No direct electrolyte disturbance; secondary hyperaldosteronism causes sodium and water retention.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Vasodilators; Heart failure therapy",
+        "Katzung — Antihypertensive Agents (vasodilators)"
+      ]
+    },
+    {
+      "id": "minoxidil",
+      "name": "Minoxidil",
+      "aka": ["Loniten (oral)", "Rogaine (topical)"],
+      "class": "Direct arteriolar vasodilator (ATP-sensitive potassium channel opener)",
+      "classId": "direct-vasodilator",
+      "target": "ATP-sensitive potassium (K-ATP) channels in arteriolar smooth muscle; the active metabolite is minoxidil sulfate",
+      "site": "Arterioles (resistance vessels); hair follicles when applied topically",
+      "moa": "Minoxidil sulfate opens K-ATP channels, allowing potassium efflux that hyperpolarizes vascular smooth muscle. Hyperpolarization keeps voltage-gated L-type calcium channels closed, intracellular calcium falls, and profound sustained arteriolar relaxation follows. Veins are not affected.",
+      "effects": {
+        "svr": -3,
+        "afterload": -3,
+        "map": -3,
+        "hr": 3,
+        "co": 2,
+        "contractility": 1,
+        "sympatheticTone": 2,
+        "reninActivity": 2,
+        "aldosterone": 2,
+        "bloodVolume": 2,
+        "preload": 1,
+        "myocardialO2Demand": 3
+      },
+      "effectNotes": "The most powerful oral arteriolar dilator available, and correspondingly the one with the most extreme compensatory reflex tachycardia and salt/water retention — it must be co-prescribed with a beta blocker AND a loop diuretic or the patient develops high-output failure and massive edema.",
+      "uses": [
+        "Severe refractory/resistant hypertension not controlled by other agents",
+        "Androgenetic alopecia (topical)"
+      ],
+      "adverse": [
+        "Hypertrichosis — excess hair on face, arms, and back in a majority of patients (the basis for its topical hair-growth use)",
+        "Marked sodium and water retention, edema, high-output heart failure",
+        "Reflex tachycardia, angina",
+        "Pericardial effusion, occasionally progressing to tamponade",
+        "ECG T-wave changes"
+      ],
+      "contra": [
+        "Pheochromocytoma",
+        "Use without concurrent beta blocker and loop diuretic",
+        "Recent MI / significant coronary disease",
+        "Pre-existing pericardial disease"
+      ],
+      "pearls": [
+        "Hypertrichosis and pericardial effusion are the two buzzword toxicities.",
+        "Mechanism buzzword: K-ATP channel opener causing hyperpolarization (shared conceptually with diazoxide).",
+        "Both hydralazine and minoxidil require a beta blocker for the reflex tachycardia and a loop diuretic for the fluid retention — a favorite 'why add a second drug' question.",
+        "Diazoxide, its K-ATP-opening relative, is used for hyperinsulinism because opening pancreatic beta cell K-ATP channels prevents insulin release — hence hyperglycemia."
+      ],
+      "electrolytes": "Secondary hyperaldosteronism with sodium and water retention; potassium may fall modestly from the aldosterone rise and concurrent loop diuretic.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Vasodilators",
+        "Katzung — Antihypertensive Agents",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2015/018154s026lbl.pdf (Loniten label — pericardial effusion, hypertrichosis, required concurrent therapy)"
+      ]
+    },
+    {
+      "id": "nitroprusside",
+      "name": "Sodium nitroprusside",
+      "aka": ["Nipride", "SNP"],
+      "class": "Direct nitric oxide donor / balanced arterial and venous vasodilator",
+      "classId": "no-donor-vasodilator",
+      "target": "Releases nitric oxide spontaneously (non-enzymatically, and via interaction with oxyhemoglobin), which activates soluble guanylyl cyclase → cGMP → protein kinase G",
+      "site": "Both arteriolar resistance vessels and venous capacitance vessels — a balanced dilator",
+      "moa": "The nitroprusside molecule contains a nitroso group plus five cyanide moieties bound to iron. It liberates nitric oxide, which stimulates soluble guanylyl cyclase to raise cGMP; protein kinase G then activates myosin light chain phosphatase (dephosphorylating myosin light chains) and lowers intracellular calcium, relaxing both arterial and venous smooth muscle. Onset is within seconds and the effect resolves in 1-2 minutes.",
+      "effects": {
+        "svr": -3,
+        "afterload": -3,
+        "venousTone": -3,
+        "preload": -3,
+        "map": -3,
+        "hr": 1,
+        "sympatheticTone": 1,
+        "reninActivity": 1,
+        "myocardialO2Demand": -1
+      },
+      "effectNotes": "Balanced arterial and venous dilation drops both afterload and preload within seconds and reverses within minutes — in a failing ventricle this raises cardiac output, whereas in a normal or preload-dependent heart the fall in filling reduces output; reflex tachycardia and renin activation limit prolonged use.",
+      "uses": [
+        "Hypertensive emergency requiring second-to-second control",
+        "Acute decompensated heart failure with severe hypertension / acute mitral or aortic regurgitation (afterload reduction)",
+        "Aortic dissection — only AFTER a beta blocker is on board",
+        "Controlled hypotension in the operating room"
+      ],
+      "adverse": [
+        "Cyanide toxicity — cyanide binds cytochrome c oxidase (complex IV), halting oxidative phosphorylation and producing anion-gap lactic acidosis, altered mental status, and arteriolized (bright red) venous blood despite normal PaO2",
+        "Thiocyanate toxicity with prolonged infusion or renal failure — confusion, weakness, seizures, tinnitus",
+        "Methemoglobinemia",
+        "Hypotension, reflex tachycardia",
+        "Increased intracranial pressure (cerebral vasodilation)",
+        "Coronary steal in ischemic heart disease"
+      ],
+      "contra": [
+        "Renal failure (thiocyanate accumulation) and hepatic failure (impaired cyanide detoxification) — relative, requires dose limitation",
+        "Increased intracranial pressure",
+        "Compensatory hypertension (e.g., coarctation, AV shunt)",
+        "Leber hereditary optic atrophy / tobacco amblyopia (impaired cyanide metabolism)",
+        "Pregnancy — cyanide and thiocyanate cross the placenta and accumulate in the fetus; use labetalol, hydralazine, or nicardipine instead",
+        "Never use as sole agent in aortic dissection"
+      ],
+      "pearls": [
+        "Cyanide is detoxified by hepatic rhodanese using a THIOSULFATE sulfur donor to make thiocyanate, which the kidney excretes. Thiosulfate stores are finite, so high-dose or prolonged infusions overwhelm the pathway.",
+        "Cyanide toxicity antidotes: hydroxocobalamin (binds cyanide to form cyanocobalamin — turns urine red), sodium thiosulfate (substrate for rhodanese), and sodium nitrite (induces methemoglobin, which scavenges cyanide) — nitrite is avoided if methemoglobinemia or smoke inhalation with carboxyhemoglobin is present.",
+        "Classic vignette: patient on a prolonged high-dose nitroprusside infusion develops altered mental status, high anion-gap lactic acidosis, and a narrowed arteriovenous oxygen difference.",
+        "Must be protected from light; the drug degrades and releases cyanide.",
+        "Contrast with fenoldopam, which lowers blood pressure without cyanide risk and actually improves renal perfusion."
+      ],
+      "electrolytes": "Cyanide toxicity produces high-anion-gap lactic acidosis (serum bicarbonate falls); no primary electrolyte effect otherwise.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Vasodilators; Toxicology",
+        "https://www.ncbi.nlm.nih.gov/books/NBK557487/ (Sodium Nitroprusside, StatPearls)",
+        "Katzung — Antihypertensive Agents (parenteral vasodilators)"
+      ]
+    },
+    {
+      "id": "nitroglycerin",
+      "name": "Nitroglycerin",
+      "aka": ["glyceryl trinitrate", "GTN", "NTG", "Nitrostat"],
+      "class": "Organic nitrate (nitric oxide donor), venous-predominant vasodilator",
+      "classId": "nitrate",
+      "target": "Bioactivated by mitochondrial aldehyde dehydrogenase-2 (ALDH2) to release nitric oxide, which activates soluble guanylyl cyclase → cGMP → protein kinase G → myosin light chain dephosphorylation",
+      "site": "Venous capacitance vessels preferentially; large epicardial coronary arteries and collaterals; arterioles only at higher doses",
+      "moa": "Requires enzymatic bioactivation (chiefly by mitochondrial ALDH2) to liberate nitric oxide, which raises cGMP in vascular smooth muscle. Veins express more of the bioactivating machinery than arterioles, giving the class its venous selectivity: preload falls markedly while afterload changes little at usual doses.",
+      "effects": {
+        "venousTone": -3,
+        "preload": -3,
+        "map": -1,
+        "svr": -1,
+        "co": -1,
+        "hr": 1,
+        "sympatheticTone": 1,
+        "myocardialO2Demand": -3
+      },
+      "effectNotes": "Relief of angina comes almost entirely from preload reduction — less LV end-diastolic volume means lower ventricular wall stress (Laplace) and lower myocardial oxygen demand — plus epicardial coronary and collateral dilation; at high doses arteriolar dilation adds afterload reduction, and continuous exposure produces tolerance within 24 hours.",
+      "uses": [
+        "Acute angina (sublingual) and acute coronary syndrome",
+        "Vasospastic (Prinzmetal) angina",
+        "Acute decompensated heart failure with pulmonary edema (IV)",
+        "Hypertensive emergency with pulmonary edema or myocardial ischemia",
+        "Anal fissure (topical)"
+      ],
+      "adverse": [
+        "Throbbing headache (most common — 'nitrate headache')",
+        "Reflex tachycardia",
+        "Orthostatic hypotension, flushing, dizziness, syncope",
+        "Tolerance with continuous exposure (requires a nitrate-free interval of 8-12 hours daily)",
+        "Methemoglobinemia (high doses)"
+      ],
+      "contra": [
+        "Concurrent PDE5 inhibitor (sildenafil, tadalafil, vardenafil) within 24-48 hours — cGMP accumulates from both increased production and blocked degradation, causing life-threatening hypotension",
+        "Right ventricular infarction (the RV is preload dependent; nitrates cause profound hypotension)",
+        "Hypertrophic cardiomyopathy with outflow obstruction",
+        "Severe aortic stenosis",
+        "Hypotension or hypovolemia",
+        "Increased intracranial pressure"
+      ],
+      "pearls": [
+        "Nitrates reduce PRELOAD; hydralazine and other arteriolar dilators reduce AFTERLOAD. Nitrates are venodilators at usual doses.",
+        "Nitrates do not reduce mortality in stable angina or heart failure (except the hydralazine + isosorbide dinitrate combination); they are symptomatic therapy.",
+        "'Monday disease': industrial nitroglycerin workers develop tolerance during the work week, lose it over the weekend, and get headache, tachycardia, and dizziness on returning Monday.",
+        "Inferior MI with hypotension after sublingual nitroglycerin → suspect right ventricular infarction; treat with IV fluids, not more nitrate.",
+        "Combining a beta blocker with a nitrate is synergistic: the nitrate's reflex tachycardia is blocked, and the beta blocker's increase in end-diastolic volume is offset by venodilation."
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 — Antianginal therapy; Nitrates",
+        "Katzung — Vasodilators & the Treatment of Angina Pectoris",
+        "Costanzo Physiology — Cardiovascular (ventricular wall stress and oxygen demand)"
+      ]
+    },
+    {
+      "id": "isosorbide-dinitrate",
+      "name": "Isosorbide dinitrate",
+      "aka": ["ISDN", "Isordil", "isosorbide mononitrate is the active metabolite/long-acting relative"],
+      "class": "Organic nitrate (long-acting), venous-predominant vasodilator",
+      "classId": "nitrate",
+      "target": "Nitric oxide donor after bioactivation; activates soluble guanylyl cyclase → cGMP",
+      "site": "Venous capacitance vessels preferentially; epicardial coronary arteries",
+      "moa": "Longer-acting organic nitrate with the same NO/cGMP mechanism as nitroglycerin. Its mononitrate metabolite avoids first-pass hepatic metabolism and has near-complete oral bioavailability, which is why isosorbide mononitrate is the preferred oral maintenance nitrate.",
+      "effects": {
+        "venousTone": -3,
+        "preload": -3,
+        "map": -1,
+        "svr": -1,
+        "hr": 1,
+        "myocardialO2Demand": -3
+      },
+      "effectNotes": "Chronic preload reduction for angina prophylaxis and, combined with hydralazine, for HFrEF — the pairing is deliberate, with the nitrate unloading the venous side and hydralazine the arterial side, and hydralazine additionally attenuating nitrate tolerance.",
+      "uses": [
+        "Chronic angina prophylaxis",
+        "HFrEF in combination with hydralazine — mortality benefit, especially in self-identified Black patients and in those unable to take ACE inhibitors/ARBs",
+        "Esophageal spasm"
+      ],
+      "adverse": [
+        "Headache",
+        "Orthostatic hypotension, dizziness",
+        "Reflex tachycardia",
+        "Tolerance with round-the-clock dosing",
+        "Methemoglobinemia (high doses)"
+      ],
+      "contra": [
+        "PDE5 inhibitor use",
+        "Right ventricular infarction",
+        "Hypertrophic obstructive cardiomyopathy",
+        "Severe aortic stenosis",
+        "Hypotension"
+      ],
+      "pearls": [
+        "An asymmetric dosing schedule that leaves a 10-14 hour nitrate-free interval is required to prevent tolerance — a mechanism-of-tolerance question stem.",
+        "Nitrate tolerance is attributed to depletion/inactivation of ALDH2 bioactivation capacity and to increased superoxide-mediated scavenging of nitric oxide.",
+        "Hydralazine + isosorbide dinitrate (BiDil) is the only vasodilator combination with a proven HFrEF mortality benefit."
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 — Nitrates; Heart failure therapy",
+        "Katzung — Vasodilators & the Treatment of Angina Pectoris"
+      ]
+    },
+    {
+      "id": "fenoldopam",
+      "name": "Fenoldopam",
+      "aka": ["Corlopam"],
+      "class": "Selective dopamine D1 receptor agonist (IV antihypertensive)",
+      "classId": "dopamine-d1-agonist",
+      "target": "Dopamine D1 receptor (Gs-coupled) — selective agonist; no D2, alpha-1, or beta-adrenergic activity (it does have weak alpha-2 antagonist activity)",
+      "site": "Renal, mesenteric/splanchnic, coronary, and cerebral arterioles; renal proximal tubule and thick ascending limb",
+      "moa": "Stimulates D1 receptors, raising adenylyl cyclase activity and cAMP in vascular smooth muscle to cause vasodilation preferentially in the renal, splanchnic, coronary, and cerebral beds. In the nephron, D1 stimulation inhibits the proximal tubule Na/H exchanger and Na-K-ATPase, producing natriuresis and diuresis on top of the rise in renal blood flow.",
+      "effects": {
+        "svr": -2,
+        "afterload": -2,
+        "map": -2,
+        "hr": 1,
+        "rbf": 3,
+        "gfr": 1,
+        "natriuresis": 2,
+        "urineOutput": 2,
+        "kaliuresis": 1,
+        "reninActivity": 1
+      },
+      "effectNotes": "Uniquely among IV antihypertensives it INCREASES renal blood flow and urinary sodium excretion while lowering blood pressure, making it attractive in hypertensive emergency complicated by renal insufficiency; the trade-off is reflex tachycardia and a rise in intraocular pressure.",
+      "uses": [
+        "Hypertensive emergency, particularly with acute kidney injury or renal insufficiency",
+        "Severe perioperative hypertension"
+      ],
+      "adverse": [
+        "Reflex tachycardia",
+        "Hypotension",
+        "Headache, flushing",
+        "Increased intraocular pressure",
+        "Hypokalemia (from the brisk natriuresis/diuresis)"
+      ],
+      "contra": [
+        "Glaucoma or ocular hypertension (labeled WARNING, not a formal contraindication — fenoldopam raises IOP by a mean of ~6.5 mmHg, reversible within 2 hours of stopping; the manufacturer lists no absolute contraindications)",
+        "Caution with concurrent beta blockers (unpredictable hypotension)",
+        "Sulfite sensitivity (formulation contains metabisulfite)"
+      ],
+      "pearls": [
+        "Fenoldopam = D1 agonist = the hypertensive-emergency drug that PROTECTS the kidney by raising renal blood flow, in direct contrast to nitroprusside.",
+        "No cyanide toxicity, not light-sensitive, and no rebound hypertension on discontinuation.",
+        "The rise in intraocular pressure makes glaucoma the classic contraindication."
+      ],
+      "electrolytes": "Natriuresis, diuresis, and kaliuresis with a risk of hypokalemia; monitor potassium during infusion.",
+      "sources": [
+        "First Aid for the USMLE Step 1 — Antihypertensives (fenoldopam)",
+        "Katzung — Antihypertensive Agents (parenteral vasodilators)",
+        "https://pubmed.ncbi.nlm.nih.gov/9597553/ (fenoldopam for hypertensive urgencies and emergencies)"
+      ]
+    }
+  ],
+  "raasCascade": [
+    {
+      "step": 1,
+      "molecule": "Angiotensinogen",
+      "enzyme": null,
+      "site": "Synthesized constitutively by the liver and released into plasma; synthesis is upregulated by glucocorticoids, estrogen (including oral contraceptives), thyroid hormone, and angiotensin II itself",
+      "actions": [
+        "Inactive alpha-2 globulin precursor; the abundant substrate of the cascade",
+        "Not rate-limiting — plasma levels far exceed renin's capacity to cleave it",
+        "Estrogen-driven increases in angiotensinogen are one mechanism of oral-contraceptive-associated hypertension"
+      ],
+      "drugsInhibiting": []
+    },
+    {
+      "step": 2,
+      "molecule": "Renin",
+      "enzyme": "Renin (an aspartyl protease) cleaves the N-terminal decapeptide from angiotensinogen to form angiotensin I — the RATE-LIMITING step",
+      "site": "Synthesized and stored as prorenin in the juxtaglomerular (granular) cells of the AFFERENT arteriole; secretion is stimulated by (1) decreased renal perfusion pressure sensed by the intrarenal baroreceptor, (2) decreased NaCl delivery to the macula densa of the thick ascending limb, which signals via prostaglandins (PGE2/PGI2), and (3) beta-1 adrenergic stimulation from renal sympathetic nerves. Secretion is inhibited by angiotensin II (short-loop negative feedback), ANP/BNP, ADH, and increased perfusion pressure.",
+      "actions": [
+        "Generates angiotensin I from angiotensinogen",
+        "Plasma renin activity is the standard clinical readout of RAAS drive",
+        "High renin: renovascular hypertension, diuretic use, volume depletion, malignant hypertension, renin-secreting juxtaglomerular tumor",
+        "Low renin: primary hyperaldosteronism (Conn syndrome), Liddle syndrome, syndrome of apparent mineralocorticoid excess, licorice ingestion — the aldosterone-to-renin ratio distinguishes primary from secondary hyperaldosteronism"
+      ],
+      "drugsInhibiting": [
+        "aliskiren",
+        "propranolol",
+        "metoprolol",
+        "atenolol",
+        "esmolol",
+        "carvedilol",
+        "labetalol",
+        "nebivolol",
+        "clonidine",
+        "methyldopa"
+      ]
+    },
+    {
+      "step": 3,
+      "molecule": "Angiotensin I",
+      "enzyme": null,
+      "site": "Circulating decapeptide",
+      "actions": [
+        "Biologically inactive precursor; it is a substrate for both ACE and neprilysin"
+      ],
+      "drugsInhibiting": []
+    },
+    {
+      "step": 4,
+      "molecule": "Angiotensin-converting enzyme (ACE) = kininase II",
+      "enzyme": "ACE, a zinc-dependent dipeptidyl carboxypeptidase, removes the C-terminal dipeptide from angiotensin I to yield the octapeptide angiotensin II; the SAME enzyme degrades bradykinin and substance P",
+      "site": "Membrane-bound on vascular endothelium throughout the body, with the greatest concentration on the pulmonary capillary endothelium; also present in renal proximal tubular brush border. (Elevated serum ACE is a nonspecific marker in sarcoidosis.)",
+      "actions": [
+        "Converts angiotensin I → angiotensin II",
+        "Inactivates bradykinin (a vasodilator that works via B2 receptors → NO and prostacyclin release)",
+        "ACE inhibition therefore does two things at once: less angiotensin II AND more bradykinin — the latter adds vasodilation but causes cough (~5-20%) and angioedema"
+      ],
+      "drugsInhibiting": ["captopril", "enalapril", "lisinopril"]
+    },
+    {
+      "step": 5,
+      "molecule": "Angiotensin II",
+      "enzyme": null,
+      "site": "Acts on AT1 receptors in vascular smooth muscle, the renal efferent arteriole and proximal tubule, adrenal zona glomerulosa, hypothalamus (subfornical organ/OVLT), posterior pituitary, sympathetic nerve terminals, and heart",
+      "actions": [
+        "Potent systemic arteriolar vasoconstriction → increased systemic vascular resistance and mean arterial pressure",
+        "Preferential constriction of the EFFERENT arteriole (efferent arterioles are more sensitive to angiotensin II) → increased glomerular capillary hydrostatic pressure, preserved or increased GFR, decreased renal plasma flow, and therefore an INCREASED FILTRATION FRACTION — the mechanism by which GFR is defended during hypovolemia and renal artery stenosis",
+        "Stimulates the Na+/H+ exchanger (NHE3) in the proximal convoluted tubule → increased Na+ and HCO3- reabsorption (contributing to contraction alkalosis)",
+        "Stimulates aldosterone release from the adrenal zona glomerulosa",
+        "Stimulates ADH (vasopressin) release from the posterior pituitary and stimulates thirst via the hypothalamus",
+        "Facilitates norepinephrine release from sympathetic nerve terminals and enhances central sympathetic outflow",
+        "Promotes cardiac and vascular hypertrophy, fibrosis, and adverse remodeling (the target of chronic RAAS blockade in heart failure)",
+        "Constricts the glomerular mesangium, lowering the filtration surface area (Kf)",
+        "Also degraded by neprilysin — the reason a neprilysin inhibitor raises angiotensin II and must be paired with an AT1 blocker"
+      ],
+      "drugsInhibiting": ["captopril", "enalapril", "lisinopril", "aliskiren"]
+    },
+    {
+      "step": 6,
+      "molecule": "AT1 receptor",
+      "enzyme": null,
+      "site": "Gq-coupled GPCR on vascular smooth muscle, adrenal zona glomerulosa, proximal tubule, efferent arteriole, heart, and brain. (The AT2 receptor mediates largely opposing effects — vasodilation and antiproliferation — and is left unopposed and stimulated when AT1 is blocked.)",
+      "actions": [
+        "Gq → phospholipase C → IP3 and DAG → increased intracellular Ca2+ → smooth muscle contraction",
+        "Mediates essentially all of the classic pressor, sodium-retaining, and remodeling actions of angiotensin II",
+        "Blockade lowers blood pressure and filtration fraction without any effect on bradykinin, which is why ARBs cause little cough"
+      ],
+      "drugsInhibiting": ["losartan", "valsartan", "sacubitril-valsartan"]
+    },
+    {
+      "step": 7,
+      "molecule": "Aldosterone",
+      "enzyme": "Aldosterone synthase (CYP11B2) in the adrenal zona glomerulosa; release is driven by angiotensin II and by hyperkalemia (and weakly by ACTH)",
+      "site": "Binds the cytosolic mineralocorticoid receptor in principal cells of the late distal convoluted tubule and cortical collecting duct; also acts on alpha-intercalated cells and on colon and sweat/salivary glands",
+      "actions": [
+        "Upregulates the epithelial sodium channel (ENaC) on the apical membrane and the basolateral Na+/K+-ATPase in principal cells → sodium and water reabsorption, expansion of ECF volume",
+        "The resulting lumen-negative transepithelial potential drives K+ secretion through ROMK/BK channels → kaliuresis",
+        "Stimulates the H+-ATPase of alpha-intercalated cells → H+ secretion and new bicarbonate generation → metabolic alkalosis",
+        "Net: hypernatremia (mild, blunted by aldosterone escape via ANP), hypokalemia, and metabolic alkalosis when in excess; hyperkalemia and type 4 RTA when deficient",
+        "Chronic excess also drives myocardial and vascular fibrosis — the rationale for mineralocorticoid receptor antagonists in HFrEF"
+      ],
+      "drugsInhibiting": [
+        "captopril",
+        "enalapril",
+        "lisinopril",
+        "losartan",
+        "valsartan",
+        "aliskiren",
+        "sacubitril-valsartan",
+        "propranolol",
+        "metoprolol",
+        "atenolol",
+        "carvedilol"
+      ]
+    },
+    {
+      "step": 8,
+      "molecule": "Natriuretic peptides (ANP, BNP, CNP) — the counter-regulatory arm",
+      "enzyme": "Degraded by neprilysin (neutral endopeptidase) and cleared by the NPR-C clearance receptor",
+      "site": "ANP released from atrial myocytes and BNP from ventricular myocytes in response to wall stretch; act on NPR-A/NPR-B particulate guanylyl cyclase receptors in vasculature, adrenal gland, and the medullary collecting duct and afferent/efferent arterioles",
+      "actions": [
+        "Raise intracellular cGMP → vasodilation of both arteries and veins",
+        "Dilate the AFFERENT arteriole and constrict the EFFERENT arteriole → increased GFR and increased filtration fraction",
+        "Inhibit Na+ reabsorption in the medullary collecting duct → natriuresis and diuresis",
+        "Inhibit renin release, aldosterone secretion, ADH release, and sympathetic outflow — a direct physiologic brake on the RAAS",
+        "Mediate 'aldosterone escape,' limiting sodium retention in chronic mineralocorticoid excess",
+        "Pharmacologic augmentation of this arm (by inhibiting neprilysin) is the basis of ARNI therapy"
+      ],
+      "drugsInhibiting": ["sacubitril-valsartan"]
+    }
+  ],
+  "hypertensiveEmergency": {
+    "definitions": {
+      "hypertensiveUrgency": "Severe hypertension (commonly cited as systolic >180 or diastolic >120 mmHg) WITHOUT acute target-organ damage. Manage with oral agents and gradual reduction over 24-48 hours in the outpatient setting; rapid lowering is harmful.",
+      "hypertensiveEmergency": "Severe hypertension WITH acute target-organ damage — hypertensive encephalopathy, intracranial hemorrhage, acute ischemic stroke, acute MI or unstable angina, acute pulmonary edema, aortic dissection, acute kidney injury, retinal hemorrhage/papilledema, or eclampsia. Requires IV therapy with arterial monitoring in an ICU.",
+      "malignantHypertension": "Hypertensive emergency with retinal hemorrhages, exudates, or papilledema, often with fibrinoid necrosis of arterioles and a microangiopathic hemolytic anemia with schistocytes and thrombocytopenia (hypertensive thrombotic microangiopathy)."
+    },
+    "generalRule": "Autoregulation of cerebral and renal blood flow is shifted rightward in chronic hypertension, so an abrupt drop to 'normal' pressure causes watershed cerebral, myocardial, and renal ischemia. Reduce mean arterial pressure by no more than about 25% in the first hour, then to roughly 160/100-110 mmHg over the next 2-6 hours, and to normal over 24-48 hours.",
+    "exceptions": [
+      {
+        "scenario": "Aortic dissection",
+        "target": "Systolic ~100-120 mmHg and heart rate <60/min within about 20 minutes — the fastest and most aggressive target of any emergency",
+        "agents": "IV beta blocker FIRST (esmolol or labetalol), then add a vasodilator (nitroprusside or nicardipine/clevidipine) once the heart rate is controlled",
+        "why": "The goal is to reduce aortic wall shear stress (dP/dt), not just pressure. A vasodilator given alone causes reflex tachycardia and increased dP/dt, propagating the dissection."
+      },
+      {
+        "scenario": "Acute ischemic stroke",
+        "target": "Permissive hypertension — treat only if >220/120 mmHg, or >185/110 mmHg if thrombolysis or thrombectomy is planned",
+        "agents": "Labetalol, nicardipine or clevidipine",
+        "why": "The ischemic penumbra depends on collateral perfusion driven by systemic pressure; lowering it extends the infarct."
+      },
+      {
+        "scenario": "Intracerebral hemorrhage",
+        "target": "More aggressive lowering than ischemic stroke (commonly toward systolic 140 mmHg when presenting systolic is 150-220 mmHg)",
+        "agents": "Nicardipine, clevidipine, labetalol",
+        "why": "Reducing pressure limits hematoma expansion. Avoid nitroprusside and nitroglycerin, which are cerebral vasodilators and raise intracranial pressure."
+      },
+      {
+        "scenario": "Acute pulmonary edema / acute decompensated heart failure",
+        "target": "Rapid afterload and preload reduction",
+        "agents": "IV nitroglycerin (or nitroprusside) plus a loop diuretic; clevidipine is an alternative",
+        "why": "Beta blockers are contraindicated acutely because negative inotropy worsens congestion."
+      },
+      {
+        "scenario": "Acute coronary syndrome",
+        "target": "Reduce myocardial oxygen demand",
+        "agents": "IV nitroglycerin plus a beta blocker (esmolol/metoprolol)",
+        "why": "Avoid pure arteriolar dilators such as hydralazine and immediate-release nifedipine, whose reflex tachycardia increases oxygen demand."
+      },
+      {
+        "scenario": "Preeclampsia with severe features / eclampsia",
+        "target": "Systolic <160 and diastolic <110 mmHg, avoiding an abrupt drop that compromises uteroplacental perfusion",
+        "agents": "IV labetalol, IV hydralazine, or oral immediate-release nifedipine, PLUS magnesium sulfate for seizure prophylaxis; definitive treatment is delivery",
+        "why": "ACE inhibitors, ARBs, aliskiren, and nitroprusside (fetal cyanide risk) are contraindicated in pregnancy."
+      },
+      {
+        "scenario": "Pheochromocytoma / catecholamine crisis",
+        "target": "Control the alpha-mediated vasoconstriction first",
+        "agents": "Phentolamine (or phenoxybenzamine preoperatively); a beta blocker may be added only AFTER adequate alpha blockade. Nicardipine and nitroprusside are alternatives.",
+        "why": "Beta blockade alone leaves alpha-1 vasoconstriction unopposed and beta-2 vasodilation blocked, causing a hypertensive crisis."
+      },
+      {
+        "scenario": "Cocaine or amphetamine toxicity",
+        "target": "Reduce sympathetic drive",
+        "agents": "Benzodiazepines first-line; add phentolamine, nitroglycerin, or nicardipine as needed",
+        "why": "Classic teaching is to avoid pure beta blockers because of unopposed alpha vasoconstriction and coronary vasospasm."
+      },
+      {
+        "scenario": "Hypertension with acute kidney injury",
+        "target": "Standard 25% first-hour rule",
+        "agents": "Fenoldopam (increases renal blood flow and natriuresis) or nicardipine/clevidipine",
+        "why": "Nitroprusside risks thiocyanate accumulation in renal failure."
+      },
+      {
+        "scenario": "Scleroderma renal crisis",
+        "target": "Restore renal perfusion",
+        "agents": "ACE inhibitor (captopril) — the treatment of choice even though creatinine will rise initially",
+        "why": "This is the one setting where an ACE inhibitor is the correct answer despite acute renal failure; it is driven by renin-mediated intrarenal vasoconstriction."
+      }
+    ],
+    "avoidList": [
+      "Sublingual immediate-release nifedipine — uncontrolled precipitous drop; causes stroke and MI",
+      "Nitroprusside in renal or hepatic failure, or in raised intracranial pressure",
+      "Pure vasodilators alone in aortic dissection",
+      "Beta blockers in acute decompensated heart failure and in cocaine toxicity",
+      "ACE inhibitors, ARBs, aliskiren, and nitroprusside in pregnancy",
+      "Nitroglycerin in right ventricular infarction or with recent PDE5 inhibitor use"
+    ]
+  }
+}

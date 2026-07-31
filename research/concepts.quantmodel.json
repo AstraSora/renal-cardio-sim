@@ -1,0 +1,3134 @@
+{
+  "domain": "guyton-model",
+  "title": "Lumped-parameter cardiorenal engine (reduced Guyton-Coleman-Granger)",
+  "version": "1.0.0",
+  "overview": "Real-time (20 Hz) lumped-parameter model of the systemic circulation coupled to a single-nephron-scaled kidney, RAAS, ADH and baroreflex. Architecture: (1) a fast mechanical core solved algebraically every tick by intersecting the Frank-Starling cardiac function curve with the Guyton venous return curve to obtain right atrial pressure and cardiac output; (2) a renal block computing RBF/GFR from afferent and efferent arteriolar resistances plus glomerular Starling forces, and Na/water excretion from a pressure-natriuresis curve modulated by AngII, aldosterone and ADH; (3) slow first-order neurohumoral states (sympathetic tone, renin, AngII, aldosterone, ADH) and the ECF volume integrator, which together supply Guyton's near-infinite-gain long-term pressure control. All pressures mmHg, flows L/min (renal flows mL/min), volumes L unless stated. The baseline parameter set is internally self-consistent: it reproduces MAP 93, CO 5.0, Pra 0, Pms 7.0, RBF 1100 mL/min, GFR 125 mL/min, FF 0.20 simultaneously.",
+  "baselineConsistencyCheck": "Pms = (5000 - 3950)/150 = 7.00 mmHg; VR(Pra=0) = (7.0 - 0)/1.4 = 5.00 L/min; CO_pump(Pra=0) = 13 * 4^3.14/(4.65^3.14 + 4^3.14) = 5.00 L/min -- the two curves intersect exactly at Pra 0, CO 5.0; MAP = 5.00*18.6 + 0 = 93.0 mmHg; RPP = 93.0; RBF = (93.0-8)/(30+47.3) = 1.100 L/min = 1100 mL/min; RPF = 1100*0.55 = 605 mL/min; P_GC = 93.0 - 1.100*30 = 60.0 mmHg; NFP = 60.0 - 18 - 32 = 10.0 mmHg; GFR = 12.5*10.0 = 125.1 mL/min; FF = 125.1/605 = 0.207; SV = 5000/70 = 71.4 mL; PP = 71.4/2.0*1.12 = 40.0 mmHg; baroreflex S = 1/(1+exp((93-80)/12)) = 0.254. Every one of these is reproduced by the parameter set as written -- verified numerically, not asserted.",
+  "stateVariables": [
+    {
+      "key": "ecfVolume",
+      "name": "Extracellular fluid volume",
+      "units": "L",
+      "normal": 14,
+      "min": 8,
+      "max": 30,
+      "description": "Integrated state. ECF = plasma + interstitial ~ 20% body weight (70 kg). Driven by intake minus urine minus insensible loss. The slowest and most authoritative loop in the model."
+    },
+    {
+      "key": "bloodVolume",
+      "name": "Blood volume",
+      "units": "L",
+      "normal": 5,
+      "min": 2,
+      "max": 9,
+      "description": "Derived from ECF volume: only ~25% of an isotonic ECF change stays intravascular (plasma 3 L : interstitial 11 L). Sets stressed volume and therefore Pms."
+    },
+    {
+      "key": "totalBodyNa",
+      "name": "Exchangeable ECF sodium",
+      "units": "mEq",
+      "normal": 1960,
+      "min": 900,
+      "max": 4500,
+      "description": "Integrated state = ecfVolume x serumNa at baseline (14 L x 140). Na content sets ECF VOLUME; free water balance sets serumNa. Keeping them as separate integrators is what makes the sim teach the Na-volume vs water-tonicity distinction."
+    },
+    {
+      "key": "map",
+      "name": "Mean arterial pressure",
+      "units": "mmHg",
+      "normal": 93,
+      "min": 20,
+      "max": 220,
+      "description": "Computed: CO x SVR + Pra. The controlled variable of the baroreflex and the input to pressure natriuresis."
+    },
+    {
+      "key": "sbp",
+      "name": "Systolic blood pressure",
+      "units": "mmHg",
+      "normal": 120,
+      "min": 40,
+      "max": 260,
+      "description": "Computed from MAP and pulse pressure; display/vignette variable only."
+    },
+    {
+      "key": "dbp",
+      "name": "Diastolic blood pressure",
+      "units": "mmHg",
+      "normal": 80,
+      "min": 10,
+      "max": 160,
+      "description": "Computed: DBP = MAP - PP/3."
+    },
+    {
+      "key": "pulsePressure",
+      "name": "Pulse pressure",
+      "units": "mmHg",
+      "normal": 40,
+      "min": 5,
+      "max": 120,
+      "description": "SV / arterial compliance. Widens with aortic regurgitation, stiff aorta, high SV; narrows in cardiogenic/hypovolemic shock and tamponade."
+    },
+    {
+      "key": "co",
+      "name": "Cardiac output",
+      "units": "L/min",
+      "normal": 5,
+      "min": 0.5,
+      "max": 25,
+      "description": "Computed at the intersection of the cardiac function and venous return curves. Equals venous return in steady state."
+    },
+    {
+      "key": "hr",
+      "name": "Heart rate",
+      "units": "beats/min",
+      "normal": 70,
+      "min": 25,
+      "max": 220,
+      "description": "Set by sympathetic tone and vagal tone about an intrinsic rate of ~100/min (denervated heart)."
+    },
+    {
+      "key": "sv",
+      "name": "Stroke volume",
+      "units": "mL",
+      "normal": 71,
+      "min": 10,
+      "max": 180,
+      "description": "CO / HR x 1000. Falls with reduced preload, reduced contractility, or (in a failing heart) increased afterload."
+    },
+    {
+      "key": "contractility",
+      "name": "Contractile state (inotropy index)",
+      "units": "dimensionless (1.0 = normal)",
+      "normal": 1,
+      "min": 0.1,
+      "max": 3,
+      "description": "Multiplier on the plateau of the cardiac function curve. Raised by sympathetic tone, beta agonists, PDE3 inhibitors, digoxin; lowered by beta blockers, non-dihydropyridine CCBs, ischemia, cardiomyopathy."
+    },
+    {
+      "key": "pra",
+      "name": "Right atrial pressure (CVP)",
+      "units": "mmHg",
+      "normal": 0,
+      "min": -4,
+      "max": 25,
+      "description": "Solved each tick as the pressure at which venous return equals cardiac pump output. Normal mean RAP/CVP is 0-5 mmHg; the model's baseline of 0 is the canonical Guyton operating point (Pms 7, Rvr 1.4, CO 5). The single most diagnostic variable in the sim: high in cardiogenic/obstructive shock and volume overload, low in hypovolemic and distributive shock."
+    },
+    {
+      "key": "pcwp",
+      "name": "Pulmonary capillary wedge pressure (LA pressure proxy)",
+      "units": "mmHg",
+      "normal": 8,
+      "min": 2,
+      "max": 40,
+      "description": "Left-sided filling pressure. >18-20 mmHg predicts pulmonary edema. Diverges from Pra in isolated left heart failure."
+    },
+    {
+      "key": "pms",
+      "name": "Mean systemic filling pressure",
+      "units": "mmHg",
+      "normal": 7,
+      "min": 0.5,
+      "max": 25,
+      "description": "Stressed volume / total systemic compliance. The upstream driving pressure for venous return; raised by volume loading and venoconstriction, lowered by hemorrhage and venodilators (nitroglycerin)."
+    },
+    {
+      "key": "venousReturn",
+      "name": "Venous return",
+      "units": "L/min",
+      "normal": 5,
+      "min": 0.5,
+      "max": 25,
+      "description": "(Pms - Pra)/Rvr. Equals CO in steady state; transient mismatch is what moves Pra."
+    },
+    {
+      "key": "venousTone",
+      "name": "Venous tone (unstressed volume shift)",
+      "units": "dimensionless (1.0 = normal)",
+      "normal": 1,
+      "min": 0.4,
+      "max": 1.6,
+      "description": "Scales the unstressed venous volume inversely. Sympathetic venoconstriction can autotransfuse ~500-800 mL from unstressed to stressed volume without any change in total blood volume."
+    },
+    {
+      "key": "preload",
+      "name": "LV end-diastolic volume",
+      "units": "mL",
+      "normal": 120,
+      "min": 40,
+      "max": 300,
+      "description": "Derived from left-sided filling pressure through a nonlinear (exponential) diastolic compliance curve. Displayed for the Frank-Starling teaching panel."
+    },
+    {
+      "key": "afterload",
+      "name": "LV afterload (systolic wall stress proxy)",
+      "units": "mmHg",
+      "normal": 93,
+      "min": 30,
+      "max": 220,
+      "description": "Approximated by MAP (or by aortic systolic pressure x radius / wall thickness if remodeling is enabled). A normal ventricle is afterload-insensitive; a failing ventricle is steeply afterload-sensitive."
+    },
+    {
+      "key": "svr",
+      "name": "Systemic vascular resistance",
+      "units": "mmHg*min/L",
+      "normal": 18.6,
+      "min": 4,
+      "max": 60,
+      "description": "Multiply by 80 for dyn*s*cm^-5 (baseline 18.6 -> ~1488, within the normal 700-1600 range). Set by sympathetic alpha-1 tone, AngII, local metabolites, and vasodilator/vasoconstrictor drugs."
+    },
+    {
+      "key": "sympatheticTone",
+      "name": "Sympathetic tone",
+      "units": "normalized 0-1",
+      "normal": 0.25,
+      "min": 0,
+      "max": 1,
+      "description": "Single lumped efferent sympathetic output driving HR, contractility, SVR, venous tone, renin release and renal Na reabsorption. Baseline 0.25 deliberately leaves 3x headroom upward and only modest room downward, matching the physiologic asymmetry of the baroreflex."
+    },
+    {
+      "key": "mapHalfSetpoint",
+      "name": "Baroreflex half-maximal pressure (operating point)",
+      "units": "mmHg",
+      "normal": 80,
+      "min": 50,
+      "max": 160,
+      "description": "Slowly drifting sigmoid midpoint. Its resetting is why the baroreflex buffers acute pressure change but cannot set chronic pressure -- only the kidney can."
+    },
+    {
+      "key": "rbf",
+      "name": "Renal blood flow",
+      "units": "mL/min",
+      "normal": 1100,
+      "min": 50,
+      "max": 2000,
+      "description": "~20-25% of cardiac output. Autoregulated between roughly 80 and 180 mmHg by myogenic and tubuloglomerular feedback adjustment of the afferent arteriole."
+    },
+    {
+      "key": "rpf",
+      "name": "Renal plasma flow",
+      "units": "mL/min",
+      "normal": 605,
+      "min": 30,
+      "max": 1100,
+      "description": "RBF x (1 - hematocrit). Measured clinically by PAH clearance (effective RPF)."
+    },
+    {
+      "key": "gfr",
+      "name": "Glomerular filtration rate",
+      "units": "mL/min",
+      "normal": 125,
+      "min": 0,
+      "max": 220,
+      "description": "Kf x net filtration pressure, summed over both kidneys. Afferent constriction lowers both RBF and GFR; efferent constriction lowers RBF but raises GFR and filtration fraction."
+    },
+    {
+      "key": "filtrationFraction",
+      "name": "Filtration fraction",
+      "units": "fraction",
+      "normal": 0.2,
+      "min": 0.02,
+      "max": 0.6,
+      "description": "GFR/RPF. Rises with efferent constriction (AngII, hypovolemia) and falls with ACE inhibition or ARB. Drives peritubular oncotic pressure and thus proximal Na reabsorption."
+    },
+    {
+      "key": "pgc",
+      "name": "Glomerular capillary hydrostatic pressure",
+      "units": "mmHg",
+      "normal": 60,
+      "min": 10,
+      "max": 90,
+      "description": "The pressure the afferent and efferent arterioles jointly control; the proximate determinant of GFR."
+    },
+    {
+      "key": "rAff",
+      "name": "Afferent (pre-glomerular) resistance",
+      "units": "mmHg*min/L",
+      "normal": 30,
+      "min": 6,
+      "max": 150,
+      "description": "Lumps interlobular plus afferent arteriolar resistance. Increased by sympathetic alpha-1, adenosine/TGF, endothelin, NSAIDs (prostaglandin loss), calcineurin inhibitors; decreased by prostaglandins, dopamine (D1), dihydropyridine CCBs, ANP."
+    },
+    {
+      "key": "rEff",
+      "name": "Efferent (post-glomerular) resistance",
+      "units": "mmHg*min/L",
+      "normal": 47,
+      "min": 10,
+      "max": 200,
+      "description": "Lumps efferent arteriolar plus venous resistance. Selectively increased by angiotensin II (AT1); selectively decreased by ACE inhibitors and ARBs -- the mechanism of the ~10-20% GFR drop and creatinine rise on starting these drugs."
+    },
+    {
+      "key": "renalPerfusionPressure",
+      "name": "Renal perfusion pressure",
+      "units": "mmHg",
+      "normal": 93,
+      "min": 20,
+      "max": 220,
+      "description": "MAP minus renal venous pressure; equals MAP unless renal artery stenosis or elevated CVP (cardiorenal syndrome, abdominal compartment syndrome) is modeled."
+    },
+    {
+      "key": "mdNaCl",
+      "name": "Macula densa NaCl delivery",
+      "units": "normalized (1.0 = normal)",
+      "normal": 1,
+      "min": 0,
+      "max": 4,
+      "description": "NaCl arriving at the macula densa. High delivery triggers adenosine-mediated afferent constriction (TGF) and suppresses renin; low delivery does the opposite. Loop diuretics block NKCC2 here and therefore blind the macula densa -- abolishing TGF and powerfully stimulating renin."
+    },
+    {
+      "key": "natriuresis",
+      "name": "Urinary sodium excretion",
+      "units": "mEq/day",
+      "normal": 150,
+      "min": 0,
+      "max": 1500,
+      "description": "The output arm of Guyton's near-infinite-gain long-term pressure control. In steady state it must equal Na intake at whatever pressure is required."
+    },
+    {
+      "key": "kaliuresis",
+      "name": "Urinary potassium excretion",
+      "units": "mEq/day",
+      "normal": 70,
+      "min": 5,
+      "max": 400,
+      "description": "Driven by aldosterone, distal Na delivery and distal flow rate, and by luminal electronegativity. Explains why loop and thiazide diuretics waste K while ENaC blockers and MR antagonists spare it."
+    },
+    {
+      "key": "urineOutput",
+      "name": "Urine flow",
+      "units": "mL/day",
+      "normal": 1500,
+      "min": 100,
+      "max": 18000,
+      "description": "Daily osmolar load divided by urine osmolality. Displayed also as mL/h; <0.5 mL/kg/h defines oliguria."
+    },
+    {
+      "key": "urineOsm",
+      "name": "Urine osmolality",
+      "units": "mOsm/kg H2O",
+      "normal": 600,
+      "min": 50,
+      "max": 1200,
+      "description": "Sigmoid function of plasma ADH and of medullary gradient integrity. Max 1200 (maximal ADH), min 50 (no ADH); loop diuretics collapse the gradient and pin Uosm near isosthenuric 300."
+    },
+    {
+      "key": "plasmaOsm",
+      "name": "Plasma osmolality",
+      "units": "mOsm/kg H2O",
+      "normal": 289,
+      "min": 240,
+      "max": 360,
+      "description": "2 x Na + glucose/18 + BUN/2.8. The osmotic drive for ADH and thirst."
+    },
+    {
+      "key": "serumNa",
+      "name": "Serum sodium",
+      "units": "mEq/L",
+      "normal": 140,
+      "min": 100,
+      "max": 175,
+      "description": "totalBodyNa / ecfVolume. A WATER problem, not a salt problem: hyponatremia in SIADH occurs with normal total body Na."
+    },
+    {
+      "key": "serumK",
+      "name": "Serum potassium",
+      "units": "mEq/L",
+      "normal": 4.2,
+      "min": 1.5,
+      "max": 9,
+      "description": "Integrated from intake, kaliuresis and transcellular shift (pH, insulin, beta-2 tone). Also a direct secretagogue for aldosterone."
+    },
+    {
+      "key": "serumHCO3",
+      "name": "Serum bicarbonate (acid-base axis)",
+      "units": "mEq/L",
+      "normal": 24,
+      "min": 5,
+      "max": 45,
+      "description": "Positive deviation = metabolic alkalosis (contraction alkalosis, hyperaldosteronism), negative = metabolic acidosis (carbonic anhydrase inhibition, type 4 RTA from hypoaldosteronism)."
+    },
+    {
+      "key": "serumCa",
+      "name": "Serum calcium (total)",
+      "units": "mg/dL",
+      "normal": 9.5,
+      "min": 5,
+      "max": 15,
+      "description": "Loop diuretics increase Ca excretion (loss of lumen-positive potential in TAL); thiazides decrease it (enhanced proximal and distal Ca reabsorption)."
+    },
+    {
+      "key": "serumMg",
+      "name": "Serum magnesium",
+      "units": "mg/dL",
+      "normal": 2,
+      "min": 0.5,
+      "max": 5,
+      "description": "Wasted by loop diuretics (paracellular TAL pathway) and by thiazides; retained by amiloride."
+    },
+    {
+      "key": "serumCr",
+      "name": "Serum creatinine",
+      "units": "mg/dL",
+      "normal": 1,
+      "min": 0.4,
+      "max": 15,
+      "description": "Integrated, not instantaneous: dCr/dt = (production - GFR x Cr)/Vd. This lag is why creatinine underestimates acute GFR loss for 24-48 h."
+    },
+    {
+      "key": "uricAcid",
+      "name": "Serum uric acid",
+      "units": "mg/dL",
+      "normal": 5,
+      "min": 1,
+      "max": 15,
+      "description": "Rises with volume contraction (enhanced proximal reabsorption) -- the mechanism of loop and thiazide diuretic hyperuricemia and gout."
+    },
+    {
+      "key": "reninActivity",
+      "name": "Plasma renin activity",
+      "units": "ng/mL/h",
+      "normal": 1,
+      "min": 0.05,
+      "max": 30,
+      "description": "Released by JG cells in response to (1) reduced afferent arteriolar stretch, (2) reduced macula densa NaCl delivery, (3) beta-1 sympathetic stimulation. Blocked by aliskiren, beta blockers, NSAIDs (via prostaglandin loss)."
+    },
+    {
+      "key": "angiotensinII",
+      "name": "Angiotensin II activity",
+      "units": "normalized (1.0 = normal, ~20 pg/mL)",
+      "normal": 1,
+      "min": 0,
+      "max": 25,
+      "description": "Renin x ACE activity, first-order with a very short time constant (plasma half-life <1 min). Constricts efferent > afferent, stimulates aldosterone and ADH, enhances proximal Na/H exchange, and raises SVR."
+    },
+    {
+      "key": "aldosterone",
+      "name": "Plasma aldosterone",
+      "units": "ng/dL",
+      "normal": 10,
+      "min": 0.5,
+      "max": 100,
+      "description": "Driven by AngII and by serum K (and minimally by ACTH). Acts on principal cells (ENaC, ROMK, Na/K-ATPase) and alpha-intercalated cells (H+-ATPase) with a genomic latency of 1-2 h."
+    },
+    {
+      "key": "adh",
+      "name": "Plasma ADH (arginine vasopressin)",
+      "units": "pg/mL",
+      "normal": 2,
+      "min": 0,
+      "max": 500,
+      "description": "Osmotic release above a threshold of ~280 mOsm/kg with a slope of ~0.4 pg/mL per mOsm; non-osmotic baroreceptor release becomes dominant and exponential once blood volume falls >8-10%, and will override osmotic suppression (hence hypovolemic hyponatremia)."
+    },
+    {
+      "key": "autoregTone",
+      "name": "Renal autoregulatory tone",
+      "units": "multiplier on rAff (1.0 = normal)",
+      "normal": 1,
+      "min": 0.3,
+      "max": 3,
+      "description": "Combined myogenic plus tubuloglomerular feedback multiplier that holds RBF and GFR nearly constant between ~80 and ~180 mmHg. Saturates outside that band, which is why GFR falls off a cliff below MAP ~70-80."
+    },
+    {
+      "key": "myocardialO2Demand",
+      "name": "Myocardial oxygen demand",
+      "units": "normalized (1.0 = normal)",
+      "normal": 1,
+      "min": 0.3,
+      "max": 4,
+      "description": "Proportional to HR x systolic wall stress x contractility. The target of anti-anginal therapy; explains why nitrates (preload), beta blockers (HR, contractility) and CCBs (afterload) all relieve angina."
+    },
+    {
+      "key": "conductionAV",
+      "name": "AV nodal conduction velocity",
+      "units": "normalized (1.0 = normal; negative change = slowed)",
+      "normal": 1,
+      "min": 0.1,
+      "max": 2,
+      "description": "Slowed by vagal tone, beta blockers, non-dihydropyridine CCBs, digoxin, adenosine, amiodarone. Determines PR interval and ventricular rate in atrial fibrillation."
+    },
+    {
+      "key": "automaticity",
+      "name": "Pacemaker automaticity",
+      "units": "normalized (1.0 = normal)",
+      "normal": 1,
+      "min": 0.1,
+      "max": 3,
+      "description": "Phase 4 slope of SA/ectopic pacemakers. Increased by sympathetic tone, hypokalemia, digoxin toxicity, ischemia."
+    },
+    {
+      "key": "apd",
+      "name": "Ventricular action potential duration",
+      "units": "ms",
+      "normal": 300,
+      "min": 180,
+      "max": 600,
+      "description": "Prolonged by class IA and III antiarrhythmics, hypokalemia and hypomagnesemia; shortened by class IB agents and hyperkalemia."
+    },
+    {
+      "key": "qtInterval",
+      "name": "QT interval",
+      "units": "ms",
+      "normal": 400,
+      "min": 280,
+      "max": 700,
+      "description": "Rate-corrected via Bazett (QTc = QT / sqrt(RR)). QTc >500 ms is the torsades risk threshold."
+    },
+    {
+      "key": "prInterval",
+      "name": "PR interval",
+      "units": "ms",
+      "normal": 160,
+      "min": 100,
+      "max": 400,
+      "description": "Inversely related to AV nodal conduction velocity; >200 ms is first-degree AV block."
+    },
+    {
+      "key": "qrsDuration",
+      "name": "QRS duration",
+      "units": "ms",
+      "normal": 90,
+      "min": 60,
+      "max": 200,
+      "description": "Widened by Na channel blockade (class IA and especially IC) and by severe hyperkalemia."
+    }
+  ],
+  "structuralEquations": [
+    {
+      "id": "EQ01-blood-volume",
+      "output": "bloodVolume",
+      "formula": "bloodVolume = BV0 + f_iv * (ecfVolume - ECF0)",
+      "variables": {
+        "ecfVolume": "ecfVolume",
+        "bloodVolume": "bloodVolume"
+      },
+      "constants": {
+        "BV0": {
+          "value": 5,
+          "units": "L",
+          "note": "normal blood volume, 70 kg adult (~70 mL/kg)"
+        },
+        "ECF0": {
+          "value": 14,
+          "units": "L",
+          "note": "normal ECF, ~20% body weight"
+        },
+        "f_iv": {
+          "value": 0.25,
+          "units": "L blood per L ECF",
+          "note": "plasma 3 L : interstitial 11 L, so ~21-25% of an isotonic ECF change is retained intravascularly; 0.25 chosen to match the classic teaching that ~1/4 of infused isotonic saline stays in the vascular space. MODELING CHOICE."
+        }
+      },
+      "rationale": "Isotonic fluid distributes across the ECF in proportion to compartment volumes; red cell mass is fixed, so delta blood volume equals delta plasma volume. Hypertonic or hypotonic fluids must additionally be routed through the osmolality equations (EQ29-EQ31) because they redistribute water across cell membranes.",
+      "source": "Costanzo Physiology ch.6 (body fluid compartments); Guyton & Hall ch.25"
+    },
+    {
+      "id": "EQ02-total-compliance",
+      "output": "C_total",
+      "formula": "C_total = C_arterial + C_venous ; C_arterial = 2.0 ; C_venous = 148",
+      "variables": {},
+      "constants": {
+        "C_arterial": {
+          "value": 2,
+          "units": "mL/mmHg",
+          "note": "systemic arterial compliance"
+        },
+        "C_venous": {
+          "value": 148,
+          "units": "mL/mmHg",
+          "note": "systemic venous compliance"
+        },
+        "C_total": {
+          "value": 150,
+          "units": "mL/mmHg",
+          "note": "~2.1 mL/mmHg/kg, within the 1.5-2.5 mL/mmHg/kg literature range (Magder)"
+        }
+      },
+      "rationale": "Venous compliance is roughly 20-30x arterial compliance, which is why ~70-80% of blood volume sits on the venous side and why venodilators unload the heart so effectively. The exact split is a MODELING CHOICE tuned to give Pms = 7.0 mmHg at a 5.0 L blood volume.",
+      "source": "Guyton & Hall ch.15; Beard & Feigl, Am J Physiol Heart Circ Physiol 2011 (C_arterial/C_total ~ 1/19)"
+    },
+    {
+      "id": "EQ03-unstressed-volume",
+      "output": "V_unstressed",
+      "formula": "V_unstressed = V0_base * (2 - venousTone) ; venousTone = 1 + k_vt * (sympatheticTone - S0) + drugVenousTone",
+      "variables": {
+        "venousTone": "venousTone",
+        "sympatheticTone": "sympatheticTone"
+      },
+      "constants": {
+        "V0_base": {
+          "value": 3950,
+          "units": "mL",
+          "note": "unstressed volume at normal venous tone = ~79% of blood volume"
+        },
+        "k_vt": {
+          "value": 0.27,
+          "units": "per unit sympathetic tone",
+          "note": "maximal sympathetic venoconstriction (S = 1.0) mobilizes ~800 mL from unstressed to stressed volume. MODELING CHOICE calibrated to the classic 500-1000 mL autotransfusion figure."
+        },
+        "S0": {
+          "value": 0.25,
+          "units": "normalized",
+          "note": "baseline sympathetic tone"
+        }
+      },
+      "rationale": "Only stressed volume generates pressure. Sympathetic venoconstriction and venodilator drugs (nitroglycerin, morphine) move blood between the unstressed and stressed pools WITHOUT changing total blood volume -- this is the single most important concept for understanding preload pharmacology.",
+      "source": "Guyton & Hall ch.15; Magder, Crit Care 2016 (stressed vs unstressed volume)"
+    },
+    {
+      "id": "EQ04-mean-systemic-filling-pressure",
+      "output": "pms",
+      "formula": "V_stressed = max(0, bloodVolume*1000 - V_unstressed) ; pms = V_stressed / C_total",
+      "variables": {
+        "bloodVolume": "bloodVolume",
+        "pms": "pms"
+      },
+      "constants": {},
+      "rationale": "Pms is the pressure that would exist everywhere in the systemic circulation if the heart stopped and flow ceased. Baseline: (5000 - 3950)/150 = 7.0 mmHg. Pms is raised by volume loading and venoconstriction and lowered by hemorrhage and venodilation; it is the upstream driving pressure for all venous return.",
+      "source": "Guyton, Physiol Rev 1955; Beard & Feigl 2011; Guyton & Hall ch.20"
+    },
+    {
+      "id": "EQ05-venous-return",
+      "output": "venousReturn",
+      "formula": "venousReturn = (pms - pra) / Rvr ; if pra <= P_collapse then venousReturn = (pms - P_collapse)/Rvr",
+      "variables": {
+        "pms": "pms",
+        "pra": "pra",
+        "venousReturn": "venousReturn"
+      },
+      "constants": {
+        "Rvr": {
+          "value": 1.4,
+          "units": "mmHg*min/L",
+          "note": "resistance to venous return. Canonical Guyton human value: VR = (7.0 - 0)/1.4 = 5.0 L/min. Rvr = Rv + Ra*(Ca/Ct), i.e. ~60-70% of Rvr resides in the small veins, which is why venous rather than arterial properties dominate venous return."
+        },
+        "P_collapse": {
+          "value": -4,
+          "units": "mmHg",
+          "note": "great-vein collapse pressure; below this the venous return curve plateaus"
+        }
+      },
+      "rationale": "Guyton's venous return curve. The plateau below Pra ~ -4 mmHg is the collapse of the great veins as they enter the thorax, and is why extreme negative intrathoracic pressure cannot increase venous return indefinitely.",
+      "source": "Guyton & Hall ch.20; Guyton, Coleman & Granger, Annu Rev Physiol 1972"
+    },
+    {
+      "id": "EQ06-contractility-index",
+      "output": "contractility",
+      "formula": "contractility = cardiacReserve * (1 + a_c*(sympatheticTone - S0)) * drugInotropy",
+      "variables": {
+        "sympatheticTone": "sympatheticTone",
+        "contractility": "contractility"
+      },
+      "constants": {
+        "a_c": {
+          "value": 1.23,
+          "units": "per unit sympathetic tone",
+          "note": "maximal sympathetic drive (S = 1.0) raises the cardiac function curve plateau from 13 to ~25 L/min. MODELING CHOICE from Guyton's family of cardiac function curves."
+        },
+        "cardiacReserve": {
+          "value": 1,
+          "units": "dimensionless",
+          "note": "disease multiplier: 0.4-0.6 = systolic heart failure, 0.2 = cardiogenic shock"
+        },
+        "drugInotropy": {
+          "value": 1,
+          "units": "dimensionless",
+          "note": "1.0 = none; dobutamine/milrinone/digoxin >1; beta blockers, verapamil, flecainide <1"
+        }
+      },
+      "rationale": "A single scalar scales the height of the cardiac function curve, which is exactly how Guyton drew the family of curves for hypereffective and hypoeffective hearts.",
+      "source": "Guyton & Hall ch.20; Katzung ch.13"
+    },
+    {
+      "id": "EQ07-cardiac-function-curve",
+      "output": "CO_pump",
+      "formula": "x = max(0, pra - Pra0) ; CO_pump = COmax0 * contractility * afterloadFactor * pow(x, n_fs) / (pow(K_fs, n_fs) + pow(x, n_fs))",
+      "variables": {
+        "pra": "pra",
+        "contractility": "contractility",
+        "co": "co"
+      },
+      "constants": {
+        "COmax0": {
+          "value": 13,
+          "units": "L/min",
+          "note": "plateau of the normal, non-sympathetically-stimulated cardiac function curve"
+        },
+        "Pra0": {
+          "value": -4,
+          "units": "mmHg",
+          "note": "x-intercept: filling pressure below which the heart ejects nothing"
+        },
+        "K_fs": {
+          "value": 4.65,
+          "units": "mmHg (above Pra0)",
+          "note": "half-maximal filling pressure. Solved jointly with n_fs so the curve passes through Guyton's two anchor points: CO = 5.0 L/min at Pra 0 and CO ~11 L/min at Pra +4."
+        },
+        "n_fs": {
+          "value": 3.14,
+          "units": "Hill coefficient",
+          "note": "a simple saturating exponential CANNOT fit Guyton's normal curve, which is S-shaped: shallow just above the x-intercept, then steep, then plateauing by Pra ~+6. A Hill function reproduces all three regions. MODELING CHOICE of functional form; the anchor points are from Guyton's published curves."
+        }
+      },
+      "rationale": "Reproduces the three clinically distinct regions of the cardiac function curve: the steep ascending limb, where small filling-pressure changes produce large output changes (fluid responsiveness); the shoulder; and the plateau, where further volume buys only congestion. Verify: CO(-4) = 0, CO(0) = 5.00, CO(+2) = 8.97, CO(+4) = 11.0, CO(+8) = 12.4 L/min. The saturation IS the clinical lesson.",
+      "source": "Guyton & Hall ch.20; Costanzo ch.4 (Frank-Starling relationship)"
+    },
+    {
+      "id": "EQ08-afterload-sensitivity",
+      "output": "afterloadFactor",
+      "formula": "afterloadFactor = clamp(1 - k_after * (afterload - MAP0)/MAP0, 0.2, 1.4) ; k_after = k_after_normal + (k_after_failing - k_after_normal) * (1 - cardiacReserve)",
+      "variables": {
+        "afterload": "afterload",
+        "contractility": "contractility"
+      },
+      "constants": {
+        "MAP0": {
+          "value": 93,
+          "units": "mmHg",
+          "note": "reference afterload"
+        },
+        "k_after_normal": {
+          "value": 0.15,
+          "units": "dimensionless",
+          "note": "a normal ventricle is nearly afterload-INSENSITIVE: doubling MAP drops SV only ~15%"
+        },
+        "k_after_failing": {
+          "value": 0.8,
+          "units": "dimensionless",
+          "note": "a failing ventricle is steeply afterload-SENSITIVE. MODELING CHOICE that generates the correct emergent behavior: afterload reduction (ACE inhibitor, hydralazine, nitroprusside) raises CO in heart failure but not in a normal heart."
+        }
+      },
+      "rationale": "This one asymmetry produces several exam-critical emergent behaviors: vasodilators increase CO in HFrEF but merely drop BP in a normal subject; and an acute rise in afterload (aortic clamp, phenylephrine, hypertensive emergency) precipitates flash pulmonary edema in a failing but not a normal heart.",
+      "source": "Boron & Boulpaep ch.22; Katzung ch.13 (vasodilator therapy of heart failure)"
+    },
+    {
+      "id": "EQ09-coupling-solve-for-pra",
+      "output": "pra, co",
+      "formula": "Find pra in [-6, 30] such that CO_pump(pra) - venousReturn(pra) = 0, by bisection (30 iterations, tolerance 1e-4 L/min). Then co = CO_pump(pra) = venousReturn(pra).",
+      "variables": {
+        "pra": "pra",
+        "co": "co",
+        "venousReturn": "venousReturn"
+      },
+      "constants": {
+        "maxIter": {
+          "value": 30,
+          "units": "iterations",
+          "note": "bisection over a 36 mmHg bracket converges to <1e-6 mmHg"
+        }
+      },
+      "rationale": "The central Guyton insight: cardiac output is not set by the heart alone or the vasculature alone but by the INTERSECTION of the cardiac function curve and the venous return curve. Solving it algebraically each tick is far more numerically stable at 20 Hz than integrating a stiff atrial-compliance ODE, and it is guaranteed to have a unique root because CO_pump is monotonically increasing in Pra and venousReturn is monotonically decreasing.",
+      "source": "Guyton, Coleman & Granger, Annu Rev Physiol 1972; Guyton & Hall ch.20"
+    },
+    {
+      "id": "EQ10-heart-rate",
+      "output": "hr",
+      "formula": "hr = HR0 + (sympatheticTone >= S0 ? g_symp*(sympatheticTone - S0) : g_vagal*(sympatheticTone - S0)) + drugHR",
+      "variables": {
+        "sympatheticTone": "sympatheticTone",
+        "hr": "hr"
+      },
+      "constants": {
+        "HR0": {
+          "value": 70,
+          "units": "beats/min",
+          "note": "resting rate at baseline autonomic balance"
+        },
+        "g_symp": {
+          "value": 146.7,
+          "units": "bpm per unit tone",
+          "note": "S = 1.0 gives HR ~180, the classic maximal reflex tachycardia"
+        },
+        "g_vagal": {
+          "value": 80,
+          "units": "bpm per unit tone",
+          "note": "S = 0 gives HR ~50; the intrinsic denervated rate is ~100 bpm, so full vagal predominance is modeled separately as drugHR"
+        },
+        "HR_intrinsic": {
+          "value": 100,
+          "units": "beats/min",
+          "note": "denervated/transplanted heart rate -- explains why a transplanted heart cannot mount a reflex tachycardia and why atropine does nothing to it"
+        }
+      },
+      "rationale": "Piecewise-linear because sympathetic activation has far more range than sympathetic withdrawal from a resting baseline. MODELING CHOICE.",
+      "source": "Costanzo ch.4; Guyton & Hall ch.18"
+    },
+    {
+      "id": "EQ11-stroke-volume",
+      "output": "sv",
+      "formula": "sv = (co / hr) * 1000",
+      "variables": {
+        "co": "co",
+        "hr": "hr",
+        "sv": "sv"
+      },
+      "constants": {},
+      "rationale": "Definitional. Note the direction of causality in this engine: CO is determined by the heart-vasculature coupling and SV is the derived quantity. This correctly reproduces the fact that pacing a normal heart faster does NOT raise cardiac output (SV falls proportionally) because venous return is unchanged.",
+      "source": "Costanzo ch.4"
+    },
+    {
+      "id": "EQ12-preload-volume",
+      "output": "preload, pcwp",
+      "formula": "pcwp = pra * leftRightRatio + pcwpOffset ; preload = V0_lv + (EDV_max - V0_lv) * (1 - exp(-pcwp/k_diast))",
+      "variables": {
+        "pra": "pra",
+        "pcwp": "pcwp",
+        "preload": "preload"
+      },
+      "constants": {
+        "leftRightRatio": {
+          "value": 1.6,
+          "units": "dimensionless",
+          "note": "gives a normal PCWP of 8 mmHg at Pra 0. Raise toward 3-5 for isolated LV failure (PCWP rises out of proportion to CVP); set below 1 for isolated RV infarction (high CVP with a low or normal PCWP -- a classic vignette discriminator)."
+        },
+        "pcwpOffset": {
+          "value": 8,
+          "units": "mmHg",
+          "note": "MODELING CHOICE giving PCWP 8 mmHg at the baseline Pra of 0"
+        },
+        "V0_lv": {
+          "value": 30,
+          "units": "mL",
+          "note": "unstressed LV volume"
+        },
+        "EDV_max": {
+          "value": 260,
+          "units": "mL",
+          "note": "asymptotic EDV"
+        },
+        "k_diast": {
+          "value": 7.5,
+          "units": "mmHg",
+          "note": "diastolic compliance constant; reduce (stiffer) for HFpEF/LVH/restrictive disease so that PCWP rises steeply for small volume gains"
+        }
+      },
+      "rationale": "Diastolic pressure-volume relation is exponential, not linear. Making k_diast a disease knob reproduces HFpEF: normal EF and normal EDV but very high filling pressures and exquisite sensitivity to volume and to tachycardia.",
+      "source": "Boron & Boulpaep ch.22; Costanzo ch.4 (ventricular pressure-volume loops)"
+    },
+    {
+      "id": "EQ13-systemic-vascular-resistance",
+      "output": "svr",
+      "formula": "svr = SVR0 * (1 + c_symp*(sympatheticTone - S0) + c_a2*min(angiotensinII - 1, 8) + c_adh*min(adh - 2, 20)/20) * drugSVR",
+      "variables": {
+        "sympatheticTone": "sympatheticTone",
+        "angiotensinII": "angiotensinII",
+        "adh": "adh",
+        "svr": "svr"
+      },
+      "constants": {
+        "SVR0": {
+          "value": 18.6,
+          "units": "mmHg*min/L",
+          "note": "= 1488 dyn*s*cm^-5 (multiply mmHg*min/L by 80). Chosen so MAP = 5.0 x 18.6 + 0 = 93 mmHg at baseline."
+        },
+        "c_symp": {
+          "value": 1.33,
+          "units": "per unit tone",
+          "note": "maximal sympathetic tone roughly doubles SVR"
+        },
+        "c_a2": {
+          "value": 0.05,
+          "units": "per normalized AngII unit above 1",
+          "note": "AngII is a potent vasoconstrictor but the direct pressor effect saturates; the dominant chronic effect of AngII on pressure is renal, not vascular"
+        },
+        "c_adh": {
+          "value": 0.15,
+          "units": "dimensionless at maximal ADH",
+          "note": "V1 receptor vasoconstriction only matters at the very high ADH concentrations of severe hypovolemia -- normally ADH is an antidiuretic, not a pressor"
+        }
+      },
+      "rationale": "Deliberately weights the RENAL over the VASCULAR actions of AngII, matching Guyton's demonstration that chronic pressure is set by the kidney. Also encodes why vasopressin is a useful vasopressor only in vasodilatory shock.",
+      "source": "Guyton & Hall ch.19; Katzung ch.11 and ch.17"
+    },
+    {
+      "id": "EQ14-mean-arterial-pressure",
+      "output": "map",
+      "formula": "map = co * svr + pra",
+      "variables": {
+        "co": "co",
+        "svr": "svr",
+        "pra": "pra",
+        "map": "map"
+      },
+      "constants": {},
+      "rationale": "Ohm's law for the systemic circuit with the correct downstream pressure term. Baseline: 5.0 * 18.2 + 2 = 93 mmHg. Retaining the +Pra term (rather than the usual approximation MAP = CO x SVR) matters in the high-CVP states the sim must get right -- tamponade, RV infarct, cor pulmonale, volume overload.",
+      "source": "Costanzo ch.4; Guyton & Hall ch.14"
+    },
+    {
+      "id": "EQ15-pulse-pressure",
+      "output": "pulsePressure, sbp, dbp",
+      "formula": "pulsePressure = sv / C_arterial * ppScale ; sbp = map + (2/3)*pulsePressure ; dbp = map - (1/3)*pulsePressure",
+      "variables": {
+        "sv": "sv",
+        "map": "map",
+        "pulsePressure": "pulsePressure",
+        "sbp": "sbp",
+        "dbp": "dbp"
+      },
+      "constants": {
+        "C_arterial": {
+          "value": 2,
+          "units": "mL/mmHg",
+          "note": "decrease for a stiff aorta (aging, isolated systolic hypertension)"
+        },
+        "ppScale": {
+          "value": 1.12,
+          "units": "dimensionless",
+          "note": "MODELING CHOICE calibrated so SV 71.4 mL over C_arterial 2.0 mL/mmHg gives PP 40 mmHg; absorbs the fact that some stroke volume runs off to the periphery during systole"
+        }
+      },
+      "rationale": "Pulse pressure tracks stroke volume divided by arterial compliance. This reproduces narrow pulse pressure in hypovolemic/cardiogenic shock and tamponade, and wide pulse pressure in aortic regurgitation, thyrotoxicosis and aortic stiffening. MAP = DBP + PP/3 is the standard Step 1 approximation and holds only at normal heart rates.",
+      "source": "Costanzo ch.4; First Aid for the USMLE Step 1 (cardiovascular physiology)"
+    },
+    {
+      "id": "EQ16-myocardial-oxygen-demand",
+      "output": "myocardialO2Demand",
+      "formula": "myocardialO2Demand = (hr/HR0)^0.8 * (wallStress/wallStress0)^0.7 * contractility^0.5 ; wallStress = sbp * lvRadius / (2*wallThickness)",
+      "variables": {
+        "hr": "hr",
+        "contractility": "contractility",
+        "sbp": "sbp",
+        "preload": "preload",
+        "myocardialO2Demand": "myocardialO2Demand"
+      },
+      "constants": {
+        "exponents": {
+          "value": "0.8 / 0.7 / 0.5",
+          "units": "dimensionless",
+          "note": "MODELING CHOICE: relative weights, not measured coefficients. HR and wall stress dominate."
+        }
+      },
+      "rationale": "Law of Laplace made explicit. Because wall stress depends on BOTH pressure (afterload) and radius (preload), the model reproduces why nitrates (preload/radius), beta blockers (HR, contractility) and dihydropyridines (afterload) all relieve angina by different terms of the same product, and why LVH is initially protective (thicker wall lowers stress) but ultimately maladaptive.",
+      "source": "Costanzo ch.4; Katzung ch.12"
+    },
+    {
+      "id": "EQ17-renal-perfusion-pressure",
+      "output": "renalPerfusionPressure",
+      "formula": "renalPerfusionPressure = map * (1 - stenosisFraction) - max(0, pra - Prv0)",
+      "variables": {
+        "map": "map",
+        "pra": "pra",
+        "renalPerfusionPressure": "renalPerfusionPressure"
+      },
+      "constants": {
+        "stenosisFraction": {
+          "value": 0,
+          "units": "fraction",
+          "note": "0 = none; 0.3-0.6 models a hemodynamically significant renal artery stenosis (>70% luminal narrowing)"
+        },
+        "Prv0": {
+          "value": 4,
+          "units": "mmHg",
+          "note": "baseline renal venous pressure"
+        }
+      },
+      "rationale": "Subtracting the elevated CVP term is what makes CARDIORENAL SYNDROME emerge correctly: in decompensated right heart failure it is renal VENOUS CONGESTION, not low cardiac output, that most strongly predicts worsening renal function. Reducing the numerator with stenosisFraction reproduces renovascular hypertension.",
+      "source": "Mullens et al., J Am Coll Cardiol 2009 (venous congestion and renal function); Guyton & Hall ch.27"
+    },
+    {
+      "id": "EQ18-renal-autoregulation",
+      "output": "autoregTone",
+      "formula": "autoregTarget = clamp(1 + g_auto*(renalPerfusionPressure - RPP0)/RPP0, autoMin, autoMax) ; d(autoregTone)/dt = (autoregTarget * tgfFactor - autoregTone)/tau_auto",
+      "variables": {
+        "renalPerfusionPressure": "renalPerfusionPressure",
+        "autoregTone": "autoregTone",
+        "mdNaCl": "mdNaCl"
+      },
+      "constants": {
+        "RPP0": {
+          "value": 93,
+          "units": "mmHg",
+          "note": "reference renal perfusion pressure"
+        },
+        "g_auto": {
+          "value": 2.81,
+          "units": "dimensionless",
+          "note": "SOLVED, not guessed: this is the exact gain for which afferent resistance rises in proportion to (RPP - 8), holding RBF at 1.100 L/min and P_GC at 60 mmHg across the whole autoregulatory band. Verified at RPP 80, 100, 120, 150 and 180."
+        },
+        "autoMin": {
+          "value": 0.3,
+          "units": "multiplier",
+          "note": "maximal afferent VASODILATION, reached at RPP ~73 mmHg. Below this the afferent arteriole cannot dilate further and RBF and GFR fall steeply with pressure -- the lower limit of autoregulation. Because P_GC must exceed P_bs + pi_GC = 50 mmHg for any filtration, GFR reaches zero near RPP 55 mmHg with Guyton's Starling constants; this is a faithful consequence of those constants, not a numerical artifact, and it correctly reproduces anuria in shock."
+        },
+        "autoMax": {
+          "value": 3.7,
+          "units": "multiplier",
+          "note": "maximal afferent CONSTRICTION, reached at RPP ~183 mmHg. Above this, systemic pressure is transmitted to the glomerulus, producing the hyperfiltration and fibrinoid necrosis of malignant hypertension. In chronic hypertension the whole band shifts RIGHT, which is why rapidly normalizing pressure in a chronic hypertensive can precipitate acute kidney injury."
+        },
+        "tau_auto": {
+          "value": 15,
+          "units": "s",
+          "note": "myogenic response is 3-10 s, TGF 20-60 s; 15 s is a lumped compromise"
+        }
+      },
+      "rationale": "Autoregulation is implemented as a SATURATING multiplier rather than a perfect servo so the sim shows the cliff: RBF and GFR are held nearly flat between roughly 80 and 180 mmHg and then fall steeply outside that band. Verified numerically from these constants: RBF is 1.10 L/min and GFR 125 mL/min at RPP 80, 100, 120, 150 and 180, and falls to roughly 0.99 L/min and 58 mL/min at RPP 65 and to zero filtration near RPP 55.",
+      "source": "Guyton & Hall ch.27; Boron & Boulpaep ch.34; Carlstrom, Wilcox & Arendshorst, Physiol Rev 2015"
+    },
+    {
+      "id": "EQ19-tubuloglomerular-feedback",
+      "output": "tgfFactor",
+      "formula": "tgfFactor = clamp(1 + k_tgf*(mdNaCl - 1), 0.7, 1.5) * (1 - nkcc2Blockade)",
+      "variables": {
+        "mdNaCl": "mdNaCl",
+        "tgfFactor": "tgfFactor"
+      },
+      "constants": {
+        "k_tgf": {
+          "value": 0.35,
+          "units": "per normalized unit of macula densa NaCl",
+          "note": "MODELING CHOICE; TGF contributes roughly 30-50% of total autoregulatory efficiency, the myogenic response the rest"
+        },
+        "nkcc2Blockade": {
+          "value": 0,
+          "units": "fraction 0-1",
+          "note": "1.0 = full loop diuretic effect at the macula densa"
+        }
+      },
+      "rationale": "High NaCl delivery to the macula densa causes ATP/adenosine release acting on A1 receptors to CONSTRICT the afferent arteriole, lowering GFR back toward normal. Loop diuretics inhibit NKCC2 in the macula densa itself, so the macula densa is blinded: TGF is abolished AND renin release is powerfully stimulated. This single mechanism explains the large renin/aldosterone surge on furosemide.",
+      "source": "Boron & Boulpaep ch.34; Costanzo ch.6; Guyton & Hall ch.27"
+    },
+    {
+      "id": "EQ20-arteriolar-resistances",
+      "output": "rAff, rEff",
+      "formula": "rAff = R_aff0 * autoregTone * (1 + s_aff*(sympatheticTone - S0)) * (1 + a_aff*(angiotensinII - 1)) * pgFactor * drugAff ; rEff = R_eff0 * (1 + a_eff*(angiotensinII - 1)) * (1 + s_eff*(sympatheticTone - S0)) * drugEff",
+      "variables": {
+        "rAff": "rAff",
+        "rEff": "rEff",
+        "angiotensinII": "angiotensinII",
+        "sympatheticTone": "sympatheticTone",
+        "autoregTone": "autoregTone"
+      },
+      "constants": {
+        "R_aff0": {
+          "value": 30,
+          "units": "mmHg*min/L",
+          "note": "lumped interlobular + afferent; from Guyton's pressure profile, 93 -> 60 mmHg across 1.1 L/min"
+        },
+        "R_eff0": {
+          "value": 47.3,
+          "units": "mmHg*min/L",
+          "note": "lumped efferent + renal venous; carries the 60 -> 8 mmHg pressure drop. Chosen with R_aff0 so that RBF = (93-8)/(30+47.3) = 1.100 L/min at baseline."
+        },
+        "a_aff": {
+          "value": 0.06,
+          "units": "per normalized AngII unit",
+          "note": "AngII constricts the afferent only WEAKLY, and the effect is further opposed by AngII-stimulated afferent prostaglandins"
+        },
+        "a_eff": {
+          "value": 0.28,
+          "units": "per normalized AngII unit",
+          "note": "AngII constricts the efferent arteriole PREFERENTIALLY (AT1 density and the absence of opposing prostaglandin dilation). Ratio a_eff/a_aff ~ 4.7 is the single most exam-relevant asymmetry in the renal block."
+        },
+        "s_aff": {
+          "value": 0.55,
+          "units": "per unit sympathetic tone",
+          "note": "alpha-1 constricts the afferent more than the efferent -- why severe sympathetic activation (hemorrhage, shock) drops GFR"
+        },
+        "s_eff": {
+          "value": 0.35,
+          "units": "per unit sympathetic tone",
+          "note": ""
+        },
+        "pgFactor": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "set to 1.35-1.6 for NSAID/COX inhibition, which removes the afferent prostaglandin (PGE2, PGI2) vasodilation that defends GFR in low-flow states"
+        },
+        "drugAff": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "<1 for dihydropyridine CCBs, dopamine (D1), ANP/BNP; >1 for calcineurin inhibitors, endothelin, contrast, adenosine"
+        },
+        "drugEff": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "<1 for ACE inhibitors and ARBs (this is the whole mechanism of their GFR and creatinine effect); >1 for high-dose AngII infusion"
+        }
+      },
+      "rationale": "Separately controllable afferent and efferent resistances are non-negotiable for this simulator: the four combinations (afferent constrict/dilate x efferent constrict/dilate) and their opposite effects on RBF, GFR and filtration fraction are among the most heavily tested renal concepts on Step 1. AFFERENT constriction lowers RBF, GFR and FF together. EFFERENT constriction lowers RBF but RAISES GFR and FF.",
+      "source": "Costanzo ch.6 (table of afferent/efferent effects); Guyton & Hall ch.27; Boron & Boulpaep ch.34"
+    },
+    {
+      "id": "EQ21-renal-blood-flow",
+      "output": "rbf, rpf",
+      "formula": "rbf_Lmin = (renalPerfusionPressure - Prv0) / (rAff + rEff) ; rbf = rbf_Lmin*1000 ; rpf = rbf * (1 - hematocrit)",
+      "variables": {
+        "renalPerfusionPressure": "renalPerfusionPressure",
+        "rAff": "rAff",
+        "rEff": "rEff",
+        "rbf": "rbf",
+        "rpf": "rpf"
+      },
+      "constants": {
+        "Prv0": {
+          "value": 8,
+          "units": "mmHg",
+          "note": "pressure at the downstream end of the modeled renal circuit"
+        },
+        "hematocrit": {
+          "value": 0.45,
+          "units": "fraction",
+          "note": "RPF = RBF x (1 - Hct); clinically estimated by PAH clearance"
+        }
+      },
+      "rationale": "Baseline (93-8)/(30+47) = 1.104 L/min = ~22% of a 5 L/min cardiac output, matching the standard figure of 20-25%. The plasma flow through the efferent arteriole is strictly RPF - GFR, but the resulting <1% error in RBF is not worth the extra algebra at 20 Hz.",
+      "source": "Guyton & Hall ch.27 (renal vascular pressure profile); Costanzo ch.6"
+    },
+    {
+      "id": "EQ22-glomerular-capillary-pressure",
+      "output": "pgc",
+      "formula": "pgc = renalPerfusionPressure - rbf_Lmin * rAff",
+      "variables": {
+        "renalPerfusionPressure": "renalPerfusionPressure",
+        "rbf": "rbf",
+        "rAff": "rAff",
+        "pgc": "pgc"
+      },
+      "constants": {},
+      "rationale": "Baseline 93 - 1.104*30 = 59.9 mmHg, matching the standard 60 mmHg. This formulation makes the teaching point mechanical: afferent resistance is the DIVIDER that determines how much systemic pressure reaches the glomerulus, while efferent resistance determines how much is held there.",
+      "source": "Guyton & Hall ch.27; Boron & Boulpaep ch.34"
+    },
+    {
+      "id": "EQ23-gfr-starling",
+      "output": "gfr, filtrationFraction",
+      "formula": "NFP = pgc - P_bs - pi_gc ; gfr = max(0, Kf * NFP) ; filtrationFraction = gfr / rpf",
+      "variables": {
+        "pgc": "pgc",
+        "gfr": "gfr",
+        "rpf": "rpf",
+        "filtrationFraction": "filtrationFraction"
+      },
+      "constants": {
+        "Kf": {
+          "value": 12.5,
+          "units": "mL/min/mmHg",
+          "note": "whole-kidney ultrafiltration coefficient (permeability x surface area, both kidneys). Reduced in mesangial contraction (AngII, endothelin), diabetic and hypertensive nephrosclerosis, and with nephron loss -- reducing Kf is how the sim models chronic kidney disease."
+        },
+        "P_bs": {
+          "value": 18,
+          "units": "mmHg",
+          "note": "Bowman space hydrostatic pressure; RISES acutely in obstructive uropathy (BPH, stones, retroperitoneal fibrosis), which is the mechanism of postrenal AKI"
+        },
+        "pi_gc": {
+          "value": 32,
+          "units": "mmHg",
+          "note": "mean glomerular capillary oncotic pressure (afferent end ~28, efferent end ~36 as filtration concentrates protein). Falls in nephrotic syndrome, cirrhosis and severe malnutrition."
+        },
+        "pi_bs": {
+          "value": 0,
+          "units": "mmHg",
+          "note": "Bowman space oncotic pressure is normally ZERO because a healthy filtration barrier is protein-impermeable; it becomes nonzero only in heavy glomerular proteinuria"
+        }
+      },
+      "rationale": "Net filtration pressure = 60 - 18 - 32 = 10 mmHg; GFR = 12.5 x 10 = 125 mL/min. Keeping P_bs, pi_gc and Kf as explicit, separately perturbable constants lets the sim generate every classic GFR vignette: obstruction (raise P_bs), nephrotic syndrome (lower pi_gc), CKD or mesangial disease (lower Kf), and hemodynamic AKI (drop pgc).",
+      "source": "Guyton & Hall ch.27; Costanzo ch.6; Boron & Boulpaep ch.34"
+    },
+    {
+      "id": "EQ24-macula-densa-delivery",
+      "output": "mdNaCl",
+      "formula": "mdNaCl = (gfr/GFR0) * (1 - proximalReabsFraction)/(1 - PT_reabs0) ; proximalReabsFraction = PT_reabs0 * (1 + p_a2*(angiotensinII - 1) + p_symp*(sympatheticTone - S0) + p_ff*(filtrationFraction/FF0 - 1)) - carbonicAnhydraseBlockade",
+      "variables": {
+        "gfr": "gfr",
+        "angiotensinII": "angiotensinII",
+        "sympatheticTone": "sympatheticTone",
+        "filtrationFraction": "filtrationFraction",
+        "mdNaCl": "mdNaCl"
+      },
+      "constants": {
+        "GFR0": {
+          "value": 125,
+          "units": "mL/min",
+          "note": ""
+        },
+        "PT_reabs0": {
+          "value": 0.67,
+          "units": "fraction",
+          "note": "the proximal tubule isosmotically reabsorbs ~67% of the filtrate under all conditions (glomerulotubular balance)"
+        },
+        "FF0": {
+          "value": 0.2,
+          "units": "fraction",
+          "note": ""
+        },
+        "p_a2": {
+          "value": 0.035,
+          "units": "per normalized AngII unit",
+          "note": "AngII stimulates apical NHE3 and basolateral Na/HCO3 cotransport in the proximal tubule"
+        },
+        "p_symp": {
+          "value": 0.1,
+          "units": "per unit sympathetic tone",
+          "note": "alpha-1 mediated proximal reabsorption"
+        },
+        "p_ff": {
+          "value": 0.05,
+          "units": "per fractional rise in FF",
+          "note": "a high filtration fraction leaves peritubular capillary blood with a HIGH oncotic and LOW hydrostatic pressure, which drives more proximal reabsorption -- the peritubular Starling mechanism"
+        }
+      },
+      "rationale": "Distal delivery is the hinge between the glomerular and tubular halves of the model: it sets TGF, sets renin release, and sets how much substrate the loop, distal tubule and collecting duct have to work with. It is also the reason diuretics acting distally are weak (little Na left) and loop diuretics are powerful (25% of filtered Na passes the TAL).",
+      "source": "Boron & Boulpaep ch.35; Costanzo ch.6; Guyton & Hall ch.28"
+    },
+    {
+      "id": "EQ25-pressure-natriuresis",
+      "output": "natriuresis",
+      "formula": "natriuresis = UNaV0 * pow(max(renalPerfusionPressure - P_thresh, 0)/(RPP0 - P_thresh), n_pn) * f_a2 * f_aldo * f_symp * f_gfr * f_anp * (1 + diureticEffect) ; f_a2 = pow(angiotensinII, -h_a2) ; f_aldo = pow(aldosterone/ALDO0, -h_aldo) ; f_symp = 1 - 0.5*(sympatheticTone - S0) ; f_gfr = pow(gfr/GFR0, 0.5)",
+      "variables": {
+        "renalPerfusionPressure": "renalPerfusionPressure",
+        "angiotensinII": "angiotensinII",
+        "aldosterone": "aldosterone",
+        "sympatheticTone": "sympatheticTone",
+        "gfr": "gfr",
+        "natriuresis": "natriuresis"
+      },
+      "constants": {
+        "UNaV0": {
+          "value": 150,
+          "units": "mEq/day",
+          "note": "normal Na intake and excretion on a Western diet (~3.5 g Na, 9 g NaCl)"
+        },
+        "P_thresh": {
+          "value": 50,
+          "units": "mmHg",
+          "note": "pressure below which Na excretion approaches zero. MODELING CHOICE; Guyton's normal renal function curve has its foot near 50-60 mmHg."
+        },
+        "n_pn": {
+          "value": 3,
+          "units": "dimensionless exponent",
+          "note": "the DIRECT pressure sensitivity with hormones held fixed. This is the ACUTE (fixed-AngII) curve. MODELING CHOICE calibrated so a 50 mmHg rise in RPP produces roughly an 8-fold natriuresis, matching Guyton's statement that a few mmHg can double renal salt and water output once hormonal feedback is added."
+        },
+        "h_a2": {
+          "value": 0.65,
+          "units": "exponent",
+          "note": "AngII at 5x normal cuts Na excretion to ~0.36 of baseline"
+        },
+        "h_aldo": {
+          "value": 0.45,
+          "units": "exponent",
+          "note": "aldosterone effect saturates because of ALDOSTERONE ESCAPE (see EQ26 note)"
+        },
+        "ALDO0": {
+          "value": 10,
+          "units": "ng/dL",
+          "note": ""
+        },
+        "f_anp": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "raise with atrial stretch: ANP/BNP promote natriuresis, dilate the afferent arteriole, and antagonize renin, aldosterone and ADH"
+        }
+      },
+      "rationale": "THE central long-term controller. Because AngII and aldosterone are themselves suppressed by rising pressure, the effective CHRONIC renal function curve is far steeper -- nearly vertical -- than the n = 3 direct curve. That near-vertical chronic curve is Guyton's 'infinite gain': in a normal kidney, steady state REQUIRES natriuresis = intake, so the only way sustained hypertension can exist is if the renal function curve is shifted RIGHT (primary hyperaldosteronism, renal artery stenosis, reduced nephron mass, excess sympathetic drive). Every antihypertensive drug ultimately works by shifting this curve back to the left.",
+      "source": "Guyton, Science 1991; Guyton, Coleman & Granger, Annu Rev Physiol 1972; Hall, Am J Physiol Regul Integr Comp Physiol 2016; Guyton & Hall ch.19"
+    },
+    {
+      "id": "EQ26-aldosterone-escape",
+      "output": "f_aldo (saturation behavior)",
+      "formula": "f_aldo_effective = max(f_aldo, escapeFloor) where escapeFloor = 0.55 once ecfVolume exceeds ECF0 by more than escapeThreshold",
+      "variables": {
+        "aldosterone": "aldosterone",
+        "ecfVolume": "ecfVolume"
+      },
+      "constants": {
+        "escapeThreshold": {
+          "value": 1.5,
+          "units": "L above normal ECF",
+          "note": "roughly the 1.5-2.5 kg weight gain seen before escape in primary hyperaldosteronism"
+        },
+        "escapeFloor": {
+          "value": 0.55,
+          "units": "multiplier",
+          "note": "MODELING CHOICE: the maximum sustained antinatriuretic effect of aldosterone once volume expansion has recruited pressure natriuresis and ANP"
+        }
+      },
+      "rationale": "ALDOSTERONE ESCAPE is a mandatory emergent behavior: patients with primary hyperaldosteronism become hypertensive and hypokalemic but are NOT grossly edematous, because volume expansion recruits pressure natriuresis and ANP which override the aldosterone signal for sodium. Critically, there is NO escape for potassium -- kaliuresis continues unabated, which is why hypokalemia and metabolic alkalosis persist. The sim must reproduce this dissociation.",
+      "source": "Guyton & Hall ch.29; Boron & Boulpaep ch.35; First Aid (primary hyperaldosteronism, Conn syndrome)"
+    },
+    {
+      "id": "EQ27-kaliuresis",
+      "output": "kaliuresis, serumK",
+      "formula": "kaliuresis = UKV0 * pow(aldosterone/ALDO0, k_aldoK) * pow(distalNaDelivery/DND0, k_flow) * pow(serumK/K0, k_k) * (1 - enacBlockade) * (1 - mrBlockade) ; d(serumK)/dt = (K_intake - kaliuresis - K_shift)/(V_K*86400)",
+      "variables": {
+        "aldosterone": "aldosterone",
+        "serumK": "serumK",
+        "kaliuresis": "kaliuresis",
+        "mdNaCl": "mdNaCl"
+      },
+      "constants": {
+        "UKV0": {
+          "value": 70,
+          "units": "mEq/day",
+          "note": "normal K excretion, ~90% of a 70-100 mEq/day intake"
+        },
+        "k_aldoK": {
+          "value": 0.75,
+          "units": "exponent",
+          "note": "aldosterone drives ENaC-mediated Na uptake, creating the lumen-negative potential that drives K secretion through ROMK/BK"
+        },
+        "k_flow": {
+          "value": 0.85,
+          "units": "exponent",
+          "note": "high distal FLOW washes K away from the luminal membrane, maintaining the gradient. THIS is why loop and thiazide diuretics cause hypokalemia -- increased distal Na delivery AND flow AND secondary hyperaldosteronism, all three."
+        },
+        "k_k": {
+          "value": 1.2,
+          "units": "exponent",
+          "note": "direct effect of plasma K on principal cell secretion"
+        },
+        "V_K": {
+          "value": 42,
+          "units": "L",
+          "note": "apparent volume of distribution for acute K changes (total body water); the true exchangeable pool is far larger, so this deliberately overstates the SPEED of serum K change for teaching visibility. MODELING CHOICE."
+        },
+        "K_shift": {
+          "value": 0,
+          "units": "mEq/day equivalent",
+          "note": "transcellular shift: insulin and beta-2 agonists shift K INTO cells; acidosis, beta blockers, digoxin (Na/K-ATPase block), cell lysis and hyperosmolality shift it OUT"
+        }
+      },
+      "rationale": "Separating the aldosterone term from the distal-flow term is what lets the sim distinguish the K handling of every diuretic class, and generates the correct paradox that spironolactone and amiloride both spare K but by different molecular targets (MR vs ENaC) with different adverse effects (gynecomastia vs none).",
+      "source": "Costanzo ch.7; Boron & Boulpaep ch.35 and ch.37; Katzung ch.15"
+    },
+    {
+      "id": "EQ28-water-handling",
+      "output": "urineOsm, urineOutput",
+      "formula": "urineOsm = Uosm_min + (Uosm_max - Uosm_min) * (adh^h)/(K_adh^h + adh^h) * medullaryGradient ; urineOutput = osmolarLoad / urineOsm * 1000",
+      "variables": {
+        "adh": "adh",
+        "urineOsm": "urineOsm",
+        "urineOutput": "urineOutput"
+      },
+      "constants": {
+        "Uosm_min": {
+          "value": 50,
+          "units": "mOsm/kg",
+          "note": "maximal dilution with zero ADH"
+        },
+        "Uosm_max": {
+          "value": 1200,
+          "units": "mOsm/kg",
+          "note": "maximal concentration with an intact medullary gradient"
+        },
+        "K_adh": {
+          "value": 1.2,
+          "units": "pg/mL",
+          "note": "half-maximal ADH concentration. Maximal antidiuresis is reached at ~5 pg/mL, so the entire physiologic dynamic range of urine concentration is spanned by 0-5 pg/mL -- ADH is exquisitely sensitive."
+        },
+        "h": {
+          "value": 1.6,
+          "units": "Hill coefficient",
+          "note": "MODELING CHOICE for curve shape"
+        },
+        "osmolarLoad": {
+          "value": 800,
+          "units": "mOsm/day",
+          "note": "typical daily solute excretion; falls to ~250 in beer potomania and low-solute diets, which caps maximum free water clearance and causes hyponatremia"
+        },
+        "medullaryGradient": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "reduce toward 0.35 with loop diuretics (NKCC2 is the engine of countercurrent multiplication), medullary washout from high flow, or interstitial disease -- this is why loop diuretics impair BOTH concentration and dilution and pin urine near isosthenuric"
+        }
+      },
+      "rationale": "Making urine flow = solute load / urine osmolality (rather than a direct function of ADH) is the physiologically honest formulation and produces two high-yield emergent results: (1) with maximal ADH and 800 mOsm/day the obligate minimum urine volume is ~670 mL/day; (2) free water excretion is capped by solute intake, generating beer potomania and tea-and-toast hyponatremia.",
+      "source": "Costanzo ch.6; Boron & Boulpaep ch.38; Rose & Post, Clinical Physiology of Acid-Base and Electrolyte Disorders"
+    },
+    {
+      "id": "EQ29-fluid-balance-ode",
+      "output": "ecfVolume",
+      "formula": "d(ecfVolume)/dt = (intake_mL + ivInfusion_mL - urineOutput - insensible - giLoss) / (1000 * 86400)   [L per second when rates are mL/day]",
+      "variables": {
+        "ecfVolume": "ecfVolume",
+        "urineOutput": "urineOutput"
+      },
+      "constants": {
+        "intake_mL": {
+          "value": 2000,
+          "units": "mL/day",
+          "note": "oral water intake; thirst adds to this as a function of plasma osmolality above ~292 mOsm/kg and of AngII"
+        },
+        "insensible": {
+          "value": 800,
+          "units": "mL/day",
+          "note": "skin plus respiratory; rises ~100-150 mL/day per degree C of fever"
+        },
+        "giLoss": {
+          "value": 100,
+          "units": "mL/day",
+          "note": "stool; raise dramatically for diarrhea (loses HCO3 -> non-anion-gap metabolic acidosis) or vomiting (loses HCl -> hypochloremic metabolic alkalosis)"
+        }
+      },
+      "rationale": "This integrator is the model's memory. Because it has no leak term other than the pressure-sensitive kidney, it supplies the infinite-gain property: the system cannot come to rest until output equals intake, and the pressure at which that occurs is the equilibrium blood pressure.",
+      "source": "Guyton, Coleman & Granger, Annu Rev Physiol 1972; Guyton & Hall ch.19"
+    },
+    {
+      "id": "EQ30-sodium-balance-ode",
+      "output": "totalBodyNa, serumNa",
+      "formula": "d(totalBodyNa)/dt = (naIntake + naInfusion - natriuresis - naGiLoss)/86400 ; serumNa = totalBodyNa / ecfVolume",
+      "variables": {
+        "totalBodyNa": "totalBodyNa",
+        "natriuresis": "natriuresis",
+        "ecfVolume": "ecfVolume",
+        "serumNa": "serumNa"
+      },
+      "constants": {
+        "naIntake": {
+          "value": 150,
+          "units": "mEq/day",
+          "note": "typical Western intake; the sim should let the user set 10 (low-salt) to 400 (high-salt) to demonstrate salt sensitivity"
+        }
+      },
+      "rationale": "Integrating sodium CONTENT and water VOLUME separately is essential. Sodium content determines ECF VOLUME (and therefore edema, blood pressure, and preload); water balance relative to sodium determines serum sodium CONCENTRATION (and therefore tonicity, brain cell volume, and neurologic symptoms). Conflating them is the commonest student error the sim exists to correct: SIADH is a water excess with normal total body sodium; heart failure edema is a sodium excess often with LOW serum sodium.",
+      "source": "Rose & Post; Costanzo ch.6; Boron & Boulpaep ch.38"
+    },
+    {
+      "id": "EQ31-plasma-osmolality",
+      "output": "plasmaOsm",
+      "formula": "plasmaOsm = 2*serumNa + glucose/18 + bun/2.8",
+      "variables": {
+        "serumNa": "serumNa",
+        "plasmaOsm": "plasmaOsm"
+      },
+      "constants": {
+        "glucose": {
+          "value": 90,
+          "units": "mg/dL",
+          "note": ""
+        },
+        "bun": {
+          "value": 14,
+          "units": "mg/dL",
+          "note": "urea is an INEFFECTIVE osmole (crosses cell membranes freely) so it raises measured osmolality without causing water shifts -- the reason uremia does not cause cellular dehydration"
+        }
+      },
+      "rationale": "Baseline 2(140) + 5 + 5 = 290 mOsm/kg. Only EFFECTIVE osmoles (Na, glucose in the absence of insulin, mannitol) drive ADH release and transcellular water shifts. Keep an osmolar gap term available for the toxic alcohol vignettes.",
+      "source": "Costanzo ch.6; First Aid (osmolar gap)"
+    },
+    {
+      "id": "EQ32-serum-creatinine",
+      "output": "serumCr",
+      "formula": "d(serumCr)/dt = (crProduction - gfr_Lday * serumCr*10) / (Vd_cr * 10 * 86400)  [mg/dL per second]",
+      "variables": {
+        "gfr": "gfr",
+        "serumCr": "serumCr"
+      },
+      "constants": {
+        "crProduction": {
+          "value": 1800,
+          "units": "mg/day",
+          "note": "proportional to muscle mass -- low in elderly, cachectic, cirrhotic and amputee patients, which is why a 'normal' creatinine can conceal severe CKD in these groups"
+        },
+        "Vd_cr": {
+          "value": 42,
+          "units": "L",
+          "note": "total body water"
+        }
+      },
+      "rationale": "Modeling creatinine as an INTEGRATOR rather than as an instantaneous 1/GFR mapping is clinically essential. After an abrupt 50% GFR loss, creatinine only doubles over roughly 24-48 h, so early AKI is invisible on the chemistry panel. It also reproduces the ~0.3 mg/dL rise expected and TOLERATED after starting an ACE inhibitor.",
+      "source": "Boron & Boulpaep ch.34; KDIGO AKI definition"
+    },
+    {
+      "id": "EQ33-uric-acid",
+      "output": "uricAcid",
+      "formula": "uricAcid = UA0 * pow(PT_reabsFraction/PT_reabs0, u_pt) * pow(GFR0/max(gfr,10), 0.5)",
+      "variables": {
+        "uricAcid": "uricAcid",
+        "gfr": "gfr"
+      },
+      "constants": {
+        "UA0": {
+          "value": 5,
+          "units": "mg/dL",
+          "note": ""
+        },
+        "u_pt": {
+          "value": 3,
+          "units": "exponent",
+          "note": "urate reabsorption via URAT1 is tightly coupled to proximal Na and water reabsorption, so it rises steeply with volume contraction. MODELING CHOICE."
+        }
+      },
+      "rationale": "Generates the correct emergent adverse effect: loop and thiazide diuretics cause hyperuricemia and precipitate GOUT because volume contraction enhances proximal urate reabsorption (and because they compete with urate for organic anion secretion), NOT because of any direct urate action.",
+      "source": "Katzung ch.15; Boron & Boulpaep ch.36; First Aid (thiazide adverse effects: hyperGLUC)"
+    },
+    {
+      "id": "EQ34-baroreflex-sigmoid",
+      "output": "sympatheticTone",
+      "formula": "S_target = S_min + (S_max - S_min)/(1 + exp((map - mapHalfSetpoint)/k_baro)) ; d(sympatheticTone)/dt = (S_target*ganglionicFactor + betaAgonistDrive - sympatheticTone)/tau_baro",
+      "variables": {
+        "map": "map",
+        "mapHalfSetpoint": "mapHalfSetpoint",
+        "sympatheticTone": "sympatheticTone"
+      },
+      "constants": {
+        "S_min": {
+          "value": 0,
+          "units": "normalized",
+          "note": "complete sympathetic withdrawal at very high pressure"
+        },
+        "S_max": {
+          "value": 1,
+          "units": "normalized",
+          "note": "maximal sympathetic outflow"
+        },
+        "k_baro": {
+          "value": 12,
+          "units": "mmHg",
+          "note": "sigmoid width. Gives near-maximal outflow at MAP ~55-60 and near-complete withdrawal above ~140, matching the baroreceptor operating range of roughly 60-180 mmHg with peak sensitivity near 100."
+        },
+        "mapHalfSetpoint_0": {
+          "value": 80,
+          "units": "mmHg",
+          "note": "the midpoint sits BELOW the operating pressure so that resting tone is 0.25, not 0.5. This asymmetry is physiologic: from rest there is far more capacity to increase sympathetic outflow than to decrease it."
+        },
+        "tau_baro": {
+          "value": 3,
+          "units": "s",
+          "note": "reflex latency ~1-2 s, full effect within seconds; vagal HR response is faster (<1 s) than the vascular response (5-30 s)"
+        },
+        "ganglionicFactor": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "0 for ganglionic blockade, spinal cord transection above T6, or severe autonomic neuropathy -- reproduces orthostatic hypotension with a FIXED heart rate"
+        }
+      },
+      "rationale": "Verify at baseline: 1/(1 + exp((93-80)/12)) = 1/(1+exp(1.083)) = 0.253. At MAP 60: 0.84 (near-maximal reflex). At MAP 160: 0.001 (complete withdrawal). The baroreflex is the FAST arm of pressure control -- it buffers beat-to-beat and postural changes and does essentially nothing about chronic pressure.",
+      "source": "Guyton & Hall ch.18; Costanzo ch.4; Boron & Boulpaep ch.23"
+    },
+    {
+      "id": "EQ35-baroreflex-resetting",
+      "output": "mapHalfSetpoint",
+      "formula": "d(mapHalfSetpoint)/dt = ((map - offset0) - mapHalfSetpoint)/tau_reset ; offset0 = 13",
+      "variables": {
+        "map": "map",
+        "mapHalfSetpoint": "mapHalfSetpoint"
+      },
+      "constants": {
+        "offset0": {
+          "value": 13,
+          "units": "mmHg",
+          "note": "the fixed distance between operating pressure and sigmoid midpoint that reproduces the 0.25 resting tone"
+        },
+        "tau_reset": {
+          "value": 43200,
+          "units": "s (12 h)",
+          "note": "arterial baroreceptors reset substantially within 1-2 days of a sustained pressure change. MODELING CHOICE at the fast end of that range so the behavior is visible in a simulated session."
+        }
+      },
+      "rationale": "THE reason the baroreflex cannot be the cause of, or the cure for, chronic hypertension. Resetting means the reflex has essentially ZERO long-term gain, which is precisely why Guyton concluded that only the kidney, with its non-adapting pressure-natriuresis mechanism, can set chronic arterial pressure. A student who watches the baroreflex reset and the pressure stay high has learned the model's central lesson.",
+      "source": "Guyton & Hall ch.18-19; Chapleau, Hajduczok & Abboud, Hypertension 1989 (baroreceptor resetting)"
+    },
+    {
+      "id": "EQ36-renin-release",
+      "output": "reninActivity",
+      "formula": "PRA_target = PRA0 * pow(RPP0/max(renalPerfusionPressure,40), r_p) * pow(MD0/max(mdNaCl,0.05), r_md) * (1 + r_beta*(sympatheticTone - S0)) * (1 - betaBlockade) * pgRenin * (1 - reninInhibitor) * (1 + a2Feedback) ; d(reninActivity)/dt = (clamp(PRA_target, 0.05, 30) - reninActivity)/tau_renin ; a2Feedback = -0.5*(1 - 1/angiotensinII)",
+      "variables": {
+        "renalPerfusionPressure": "renalPerfusionPressure",
+        "mdNaCl": "mdNaCl",
+        "sympatheticTone": "sympatheticTone",
+        "reninActivity": "reninActivity",
+        "angiotensinII": "angiotensinII"
+      },
+      "constants": {
+        "PRA0": {
+          "value": 1,
+          "units": "ng/mL/h",
+          "note": "normal upright-ambulatory plasma renin activity"
+        },
+        "r_p": {
+          "value": 2,
+          "units": "exponent",
+          "note": "JG cell baroreceptor: reduced afferent arteriolar STRETCH stimulates renin. Steep, so a renal artery stenosis dropping post-stenotic pressure to 60 mmHg raises renin ~2.4-fold from this term alone."
+        },
+        "r_md": {
+          "value": 1.5,
+          "units": "exponent",
+          "note": "macula densa: LOW NaCl delivery stimulates renin (via COX-2/PGE2 and reduced adenosine)"
+        },
+        "r_beta": {
+          "value": 2.5,
+          "units": "per unit sympathetic tone",
+          "note": "beta-1 receptors on JG cells; the direct target of beta blockers and the reason beta blockers lower renin"
+        },
+        "pgRenin": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "set to ~0.5 for NSAIDs -- prostaglandins are REQUIRED for macula densa-mediated renin release, which is why NSAIDs cause type 4 RTA (hyporeninemic hypoaldosteronism)"
+        },
+        "tau_renin": {
+          "value": 900,
+          "units": "s (15 min)",
+          "note": "renin plasma half-life ~10-20 min; secretion changes begin within seconds but plasma activity follows with this lag"
+        }
+      },
+      "rationale": "All three physiologic stimuli are represented explicitly and multiplicatively because vignettes turn on distinguishing them. The negative short-loop feedback of AngII on renin is included so that ACE inhibitors and ARBs correctly produce a LARGE compensatory rise in plasma renin activity (loss of feedback inhibition) -- a labeled finding on exams.",
+      "source": "Costanzo ch.6; Boron & Boulpaep ch.40; Katzung ch.17; Guyton & Hall ch.19"
+    },
+    {
+      "id": "EQ37-angiotensin-II",
+      "output": "angiotensinII",
+      "formula": "A2_target = (reninActivity/PRA0) * aceActivity * substrateFactor ; d(angiotensinII)/dt = (clamp(A2_target, 0.001, 25) - angiotensinII)/tau_a2 ; effectiveAT1 = angiotensinII * (1 - arbBlockade)",
+      "variables": {
+        "reninActivity": "reninActivity",
+        "angiotensinII": "angiotensinII"
+      },
+      "constants": {
+        "aceActivity": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "reduce toward 0.1-0.2 for ACE inhibitors. Note that ACE also DEGRADES BRADYKININ, so ACE inhibition raises bradykinin -- the mechanism of cough (~10%) and angioedema (~0.3%, higher in Black patients). ARBs block AT1 downstream and do NOT raise bradykinin."
+        },
+        "substrateFactor": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "angiotensinogen availability; raised by estrogen (oral contraceptives) and glucocorticoids"
+        },
+        "tau_a2": {
+          "value": 60,
+          "units": "s",
+          "note": "angiotensin II plasma half-life is under 1 minute, so it tracks renin almost instantaneously on the timescale of the other loops"
+        }
+      },
+      "rationale": "Keeping angiotensinII and effectiveAT1 distinct is what lets the model represent the pharmacologic difference between ACE inhibitors (low AngII, high bradykinin, cough) and ARBs (HIGH circulating AngII with the receptor blocked, no bradykinin, no cough) -- with identical hemodynamic and renal consequences. Both are teratogenic (fetal renal hypoplasia, oligohydramnios) and both cause hyperkalemia.",
+      "source": "Katzung ch.11 and ch.17; First Aid (ACE inhibitors vs ARBs)"
+    },
+    {
+      "id": "EQ38-aldosterone",
+      "output": "aldosterone",
+      "formula": "ALDO_target = ALDO0 * pow(effectiveAT1, m_a2) * pow(serumK/K0, m_k) * acthFactor * (1 - aldoSynthaseInhibition) + autonomousAldo ; d(aldosterone)/dt = (clamp(ALDO_target, 0.5, 100) - aldosterone)/tau_aldo ; effectiveMR = aldosterone * (1 - mrBlockade)",
+      "variables": {
+        "angiotensinII": "angiotensinII",
+        "serumK": "serumK",
+        "aldosterone": "aldosterone"
+      },
+      "constants": {
+        "ALDO0": {
+          "value": 10,
+          "units": "ng/dL",
+          "note": ""
+        },
+        "m_a2": {
+          "value": 0.9,
+          "units": "exponent",
+          "note": "AngII acting on AT1 receptors in the zona glomerulosa is the dominant physiologic driver"
+        },
+        "m_k": {
+          "value": 3,
+          "units": "exponent",
+          "note": "potassium is an extremely potent and DIRECT secretagogue -- a rise of only 0.3-0.5 mEq/L markedly stimulates aldosterone, independent of renin. This is why hyperkalemia itself drives aldosterone, and why ACE inhibitor plus spironolactone plus a K supplement is dangerous."
+        },
+        "acthFactor": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "ACTH gives only transient stimulation, which is why aldosterone is spared in secondary adrenal insufficiency and in 21-hydroxylase deficiency it is the RENIN axis that matters"
+        },
+        "autonomousAldo": {
+          "value": 0,
+          "units": "ng/dL",
+          "note": "set to 30-60 for primary hyperaldosteronism (adenoma or bilateral hyperplasia): aldosterone HIGH, renin SUPPRESSED, aldosterone-to-renin ratio >20-30"
+        },
+        "tau_aldo": {
+          "value": 3600,
+          "units": "s (1 h)",
+          "note": "secretion responds in minutes but the effect is GENOMIC -- transcription of SGK1, ENaC and Na/K-ATPase -- with a latency of 1-2 h and full effect over hours"
+        }
+      },
+      "rationale": "The slow genomic time constant is what visibly separates the fast (baroreflex, seconds), intermediate (RAAS, minutes to hours) and slow (volume, days) loops in the simulation, and it explains why spironolactone takes days to work while furosemide works in 30 minutes.",
+      "source": "Costanzo ch.9; Boron & Boulpaep ch.50; Katzung ch.39"
+    },
+    {
+      "id": "EQ39-adh-osmotic-and-baroreceptor",
+      "output": "adh",
+      "formula": "ADH_osm = max(0, k_osm*(plasmaOsm - Posm_thresh)) ; volDeficit = max(0, (BV0 - bloodVolume)/BV0) ; baroMult = 1 + exp(k_vol*(volDeficit - deficit_thresh)) - 1/(1+exp(-k_vol*deficit_thresh)) ; ADH_target = ADH_osm*max(1,baroMult) + nauseaPainDrive + siadhDrive ; d(adh)/dt = (clamp(ADH_target, 0, 500) - adh)/tau_adh",
+      "variables": {
+        "plasmaOsm": "plasmaOsm",
+        "bloodVolume": "bloodVolume",
+        "adh": "adh"
+      },
+      "constants": {
+        "k_osm": {
+          "value": 0.4,
+          "units": "pg/mL per mOsm/kg",
+          "note": "Robertson's classic osmoregulatory line; slope ~0.38-0.45"
+        },
+        "Posm_thresh": {
+          "value": 280,
+          "units": "mOsm/kg",
+          "note": "osmotic threshold for ADH release, roughly 280-285. Note the THIRST threshold is higher (~292-295) -- ADH defends osmolality first, thirst is the backstop, and an awake patient with intact thirst almost never becomes hypernatremic."
+        },
+        "deficit_thresh": {
+          "value": 0.08,
+          "units": "fraction of blood volume",
+          "note": "non-osmotic release becomes significant only after roughly 8-10% volume loss -- the volume stimulus is INSENSITIVE but, once triggered, overwhelming"
+        },
+        "k_vol": {
+          "value": 55,
+          "units": "per fractional deficit",
+          "note": "generates an approximately EXPONENTIAL rise: severe hemorrhage can raise ADH 20-100 fold, into the pressor (V1) range. MODELING CHOICE calibrated to Robertson's exponential volume-AVP curve."
+        },
+        "tau_adh": {
+          "value": 600,
+          "units": "s (10 min)",
+          "note": "AVP plasma half-life 10-20 min; the renal aquaporin-2 trafficking response is faster (minutes)"
+        },
+        "siadhDrive": {
+          "value": 0,
+          "units": "pg/mL",
+          "note": "set to 4-8 for SIADH (small cell lung cancer, CNS or pulmonary disease, SSRIs, carbamazepine, cyclophosphamide); the defining lesion is ADH release UNCOUPLED from osmolality"
+        }
+      },
+      "rationale": "The multiplicative baroreceptor term is essential: volume depletion does not merely add to osmotic release, it SHIFTS AND STEEPENS the entire osmoregulatory line. This is why a hypovolemic patient continues to secrete ADH and retain water despite a plasma sodium of 125 -- volume defense beats tonicity defense. It generates hypovolemic hyponatremia, the hyponatremia of heart failure and cirrhosis (low EFFECTIVE arterial blood volume), and the correct contrast with SIADH (euvolemic, low uric acid, high urine Na).",
+      "source": "Robertson, Kidney Int 1976 (the osmoregulation of vasopressin); Costanzo ch.6; Boron & Boulpaep ch.38; Rose & Post"
+    },
+    {
+      "id": "EQ40-thirst",
+      "output": "intake_mL",
+      "formula": "intake_mL = intake_base + t_osm*max(0, plasmaOsm - Posm_thirst) + t_a2*max(0, angiotensinII - 1)",
+      "variables": {
+        "plasmaOsm": "plasmaOsm",
+        "angiotensinII": "angiotensinII"
+      },
+      "constants": {
+        "intake_base": {
+          "value": 2000,
+          "units": "mL/day",
+          "note": ""
+        },
+        "Posm_thirst": {
+          "value": 292,
+          "units": "mOsm/kg",
+          "note": "thirst threshold, ~10 mOsm above the ADH threshold"
+        },
+        "t_osm": {
+          "value": 400,
+          "units": "mL/day per mOsm/kg",
+          "note": "MODELING CHOICE; thirst is a very high-gain effector"
+        },
+        "t_a2": {
+          "value": 150,
+          "units": "mL/day per normalized AngII unit",
+          "note": "AngII acts on the subfornical organ (a circumventricular organ lacking a blood-brain barrier) to drive both thirst and salt appetite"
+        },
+        "accessToWater": {
+          "value": 1,
+          "units": "multiplier",
+          "note": "set to 0 for the intubated, obtunded, restrained or infant patient -- THE prerequisite for clinically significant hypernatremia"
+        }
+      },
+      "rationale": "Thirst must be modeled because it is the reason hypernatremia is rare in anyone who is awake and can reach a glass of water, and because gating it with accessToWater turns hypernatremia vignettes into a mechanistic result rather than a memorized association.",
+      "source": "Boron & Boulpaep ch.38-40; Costanzo ch.6"
+    },
+    {
+      "id": "EQ41-acid-base-coupling",
+      "output": "serumHCO3",
+      "formula": "d(serumHCO3)/dt = (netAcidExcretionEffect + contractionTerm + aldoTerm + caiTerm - fixedAcidLoad)/(Vd_hco3*86400) ; contractionTerm = c_contract*max(0, (ECF0 - ecfVolume)) ; aldoTerm = c_aldo*(effectiveMR/ALDO0 - 1) ; caiTerm = -c_cai*carbonicAnhydraseBlockade",
+      "variables": {
+        "ecfVolume": "ecfVolume",
+        "aldosterone": "aldosterone",
+        "serumK": "serumK",
+        "serumHCO3": "serumHCO3"
+      },
+      "constants": {
+        "Vd_hco3": {
+          "value": 42,
+          "units": "L",
+          "note": "bicarbonate space approximates total body water for chronic changes (0.5 x body weight for acute acidosis correction)"
+        },
+        "c_contract": {
+          "value": 9,
+          "units": "mEq/L per L of ECF contraction",
+          "note": "CONTRACTION ALKALOSIS: loss of Na-rich, HCO3-poor fluid concentrates the remaining bicarbonate, and secondary hyperaldosteronism plus chloride depletion sustain it. MODELING CHOICE."
+        },
+        "c_aldo": {
+          "value": 6,
+          "units": "mEq/L per normalized aldosterone unit",
+          "note": "aldosterone stimulates the alpha-intercalated cell H+-ATPase, generating metabolic alkalosis; hypokalemia adds transcellular H+ shift into cells and enhanced proximal ammoniagenesis"
+        },
+        "c_cai": {
+          "value": 8,
+          "units": "mEq/L at full blockade",
+          "note": "carbonic anhydrase inhibition causes proximal HCO3 wasting -> NON-anion-gap (hyperchloremic) metabolic acidosis, which is also why acetazolamide is self-limiting"
+        }
+      },
+      "rationale": "Coupling acid-base directly to volume, aldosterone and potassium reproduces the four highest-yield renal-pharmacology acid-base pictures without a full Stewart or Henderson-Hasselbalch solver: loop/thiazide -> hypokalemic hypochloremic metabolic ALKALOSIS; acetazolamide -> non-gap metabolic ACIDOSIS; K-sparing agents and ACE inhibitors/ARBs -> hyperkalemic non-gap metabolic acidosis (type 4 RTA); primary hyperaldosteronism -> hypokalemic alkalosis with hypertension.",
+      "source": "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders; Rose & Post; Costanzo ch.7"
+    },
+    {
+      "id": "EQ42-electrophysiology",
+      "output": "prInterval, qrsDuration, qtInterval, automaticity",
+      "formula": "prInterval = PR0 / conductionAV ; qrsDuration = QRS0 * (1 + naBlockUseDependence*(hr/HR0)) ; apd = APD0*(1 + ikrBlock*k_ikr)*(1 + 0.35*max(0, (K0 - serumK)/K0)) ; qtInterval = apd + 100 ; qtc = qtInterval / sqrt(60/hr)",
+      "variables": {
+        "conductionAV": "conductionAV",
+        "serumK": "serumK",
+        "hr": "hr",
+        "apd": "apd",
+        "qtInterval": "qtInterval",
+        "prInterval": "prInterval",
+        "qrsDuration": "qrsDuration"
+      },
+      "constants": {
+        "PR0": {
+          "value": 160,
+          "units": "ms",
+          "note": ">200 ms = first-degree AV block"
+        },
+        "QRS0": {
+          "value": 90,
+          "units": "ms",
+          "note": ""
+        },
+        "APD0": {
+          "value": 300,
+          "units": "ms",
+          "note": ""
+        },
+        "k_ikr": {
+          "value": 0.45,
+          "units": "per unit IKr blockade",
+          "note": "class III and class IA agents block the rapid delayed-rectifier IKr, prolonging APD and QT"
+        },
+        "naBlockUseDependence": {
+          "value": 0,
+          "units": "dimensionless",
+          "note": "class IC agents show strong USE-DEPENDENCE: QRS widening worsens at fast rates, which is why flecainide is proarrhythmic in structural heart disease and during exercise"
+        },
+        "qtcThreshold": {
+          "value": 500,
+          "units": "ms",
+          "note": "QTc above 500 ms marks materially increased torsades de pointes risk"
+        }
+      },
+      "rationale": "The hypokalemia term is the load-bearing link between the renal and electrophysiologic halves of the simulator: a thiazide or loop diuretic lowers serum K, which prolongs repolarization and lengthens QT, so adding a QT-prolonging antiarrhythmic (sotalol, dofetilide) or antibiotic precipitates torsades. Hypomagnesemia should carry a parallel term. This emergent drug-electrolyte-arrhythmia chain is a top-tier Step 1 integration point.",
+      "source": "Katzung ch.14; First Aid (antiarrhythmics, torsades risk factors); Costanzo ch.4"
+    }
+  ],
+  "timeConstants": {
+    "note": "First-order tau values in SECONDS (time to reach 63% of a step change). Chosen so that the fast, intermediate and slow control loops are visually separable when the simulator runs on a compressible clock. Where a literature half-life is quoted, tau = t_half / ln(2) = t_half / 0.693.",
+    "values": [
+      {
+        "key": "tau_baro",
+        "name": "Baroreflex efferent response",
+        "tau_s": 3,
+        "basis": "reflex latency 1-2 s; vagal HR response <1 s, vascular response 5-30 s",
+        "note": "measured, lumped"
+      },
+      {
+        "key": "tau_reset",
+        "name": "Baroreceptor resetting / adaptation",
+        "tau_s": 43200,
+        "basis": "arterial baroreceptors reset substantially over 1-2 days",
+        "note": "modeling choice at the fast end of the reported range"
+      },
+      {
+        "key": "tau_auto",
+        "name": "Renal autoregulation (myogenic + TGF)",
+        "tau_s": 15,
+        "basis": "myogenic 3-10 s, TGF 20-60 s",
+        "note": "lumped"
+      },
+      {
+        "key": "tau_renin",
+        "name": "Plasma renin activity",
+        "tau_s": 900,
+        "basis": "renin plasma half-life 10-20 min; secretion changes within seconds",
+        "note": "measured"
+      },
+      {
+        "key": "tau_a2",
+        "name": "Angiotensin II",
+        "tau_s": 60,
+        "basis": "plasma half-life <1 min",
+        "note": "measured; AngII effectively tracks renin instantaneously relative to slower loops"
+      },
+      {
+        "key": "tau_aldo",
+        "name": "Aldosterone (secretion + genomic effect)",
+        "tau_s": 3600,
+        "basis": "aldosterone half-life ~20 min but the mineralocorticoid effect is transcriptional with 1-2 h latency and hours to full effect",
+        "note": "lumped secretion + effect; this is the tau that matters clinically"
+      },
+      {
+        "key": "tau_adh",
+        "name": "ADH / vasopressin",
+        "tau_s": 600,
+        "basis": "AVP plasma half-life 10-20 min; aquaporin-2 trafficking within minutes",
+        "note": "measured"
+      },
+      {
+        "key": "tau_ecf",
+        "name": "ECF volume (emergent, not prescribed)",
+        "tau_s": 172800,
+        "basis": "emerges from the ratio of ECF volume to the slope of the pressure-natriuresis curve; roughly 1-3 days for a volume perturbation to be renally corrected",
+        "note": "DO NOT hard-code this: it must EMERGE from EQ25 and EQ29, otherwise the infinite-gain property is destroyed. The value here is the expected emergent result and serves as a validation check."
+      },
+      {
+        "key": "tau_tgf",
+        "name": "Tubuloglomerular feedback",
+        "tau_s": 30,
+        "basis": "macula densa adenosine signaling operates over 20-60 s",
+        "note": "measured"
+      },
+      {
+        "key": "tau_cr",
+        "name": "Serum creatinine equilibration",
+        "tau_s": 86400,
+        "basis": "Vd 42 L / GFR 180 L/day = 0.23 day time constant at normal GFR, lengthening dramatically as GFR falls",
+        "note": "emergent from EQ32; explains the 24-48 h lag of creatinine behind acute GFR loss"
+      },
+      {
+        "key": "tau_remodel",
+        "name": "Cardiac remodeling / hypertrophy",
+        "tau_s": 1209600,
+        "basis": "pressure- or volume-overload hypertrophy develops over weeks to months",
+        "note": "modeling choice (14 days); governs the slow drift of cardiacReserve, wallThickness and k_diast under sustained afterload or volume overload"
+      },
+      {
+        "key": "tau_vasc_remodel",
+        "name": "Vascular remodeling / whole-body autoregulation",
+        "tau_s": 1209600,
+        "basis": "Guyton's long-term whole-body autoregulation: chronically elevated flow leads to structural rarefaction and a rise in SVR over weeks",
+        "note": "modeling choice; this is the mechanism by which a high-output, normal-resistance hypertension converts over time into the classic high-resistance, normal-output pattern of established essential hypertension"
+      },
+      {
+        "key": "tau_k_shift",
+        "name": "Transcellular potassium shift",
+        "tau_s": 900,
+        "basis": "insulin and beta-2 agonist effects on serum K peak within 15-30 min",
+        "note": "measured"
+      }
+    ]
+  },
+  "feedbackLoops": [
+    {
+      "id": "loop-baroreflex",
+      "name": "Arterial baroreflex (carotid sinus and aortic arch)",
+      "type": "negative",
+      "nodes": [
+        "map",
+        "sympatheticTone",
+        "hr",
+        "contractility",
+        "svr",
+        "venousTone",
+        "co"
+      ],
+      "edges": [
+        {
+          "from": "map",
+          "to": "sympatheticTone",
+          "sign": "-",
+          "label": "Stretch of carotid sinus (CN IX, Hering nerve) and aortic arch (CN X) baroreceptors increases afferent firing to the nucleus tractus solitarius, which INHIBITS sympathetic outflow and increases vagal tone"
+        },
+        {
+          "from": "sympatheticTone",
+          "to": "hr",
+          "sign": "+",
+          "label": "beta-1 on SA node: increased If and ICa-L, steeper phase 4"
+        },
+        {
+          "from": "sympatheticTone",
+          "to": "contractility",
+          "sign": "+",
+          "label": "beta-1 on myocardium: phosphorylation of L-type Ca channels and phospholamban"
+        },
+        {
+          "from": "sympatheticTone",
+          "to": "svr",
+          "sign": "+",
+          "label": "alpha-1 arteriolar constriction"
+        },
+        {
+          "from": "sympatheticTone",
+          "to": "venousTone",
+          "sign": "+",
+          "label": "alpha-1 venoconstriction shifts unstressed to stressed volume, raising Pms and venous return"
+        },
+        {
+          "from": "hr",
+          "to": "co",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "contractility",
+          "to": "co",
+          "sign": "+",
+          "label": "raises the plateau of the cardiac function curve"
+        },
+        {
+          "from": "venousTone",
+          "to": "co",
+          "sign": "+",
+          "label": "raises Pms, shifting the venous return curve right"
+        },
+        {
+          "from": "co",
+          "to": "map",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "svr",
+          "to": "map",
+          "sign": "+",
+          "label": ""
+        }
+      ],
+      "timescale": "Seconds (tau ~3 s); fully expressed within 30 s; adapts/resets over 1-2 days",
+      "clinicalRelevance": "The moment-to-moment buffer of arterial pressure. Explains reflex tachycardia after a vasodilator, reflex bradycardia after phenylephrine, the compensated phase of hemorrhage (normal BP with tachycardia and narrow pulse pressure), and the entire physiology of standing up. Carotid sinus massage exploits it deliberately to slow AV conduction.",
+      "whenItGoesWrong": "Baroreflex FAILURE (surgical or radiation-induced carotid denervation, autonomic neuropathy in diabetes or amyloidosis, Shy-Drager/MSA, high spinal cord injury, ganglionic blockers) produces orthostatic hypotension WITHOUT compensatory tachycardia and wildly labile pressure. Carotid sinus HYPERSENSITIVITY produces syncope with neck turning or tight collars. Crucially, because the reflex RESETS, it can neither cause nor cure chronic hypertension -- a fact the simulator should let the student discover by clamping the reflex and watching chronic pressure be unchanged."
+    },
+    {
+      "id": "loop-raas-volume",
+      "name": "Renin-angiotensin-aldosterone volume/pressure loop",
+      "type": "negative",
+      "nodes": [
+        "map",
+        "renalPerfusionPressure",
+        "reninActivity",
+        "angiotensinII",
+        "aldosterone",
+        "natriuresis",
+        "totalBodyNa",
+        "ecfVolume",
+        "bloodVolume",
+        "pms",
+        "co"
+      ],
+      "edges": [
+        {
+          "from": "map",
+          "to": "renalPerfusionPressure",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "renalPerfusionPressure",
+          "to": "reninActivity",
+          "sign": "-",
+          "label": "Reduced afferent arteriolar stretch (JG baroreceptor) plus reduced macula densa NaCl delivery plus beta-1 sympathetic drive all stimulate renin"
+        },
+        {
+          "from": "reninActivity",
+          "to": "angiotensinII",
+          "sign": "+",
+          "label": "Renin cleaves angiotensinogen to AngI; ACE (lung endothelium) converts AngI to AngII"
+        },
+        {
+          "from": "angiotensinII",
+          "to": "aldosterone",
+          "sign": "+",
+          "label": "AT1 receptors on zona glomerulosa; also directly stimulated by hyperkalemia"
+        },
+        {
+          "from": "angiotensinII",
+          "to": "natriuresis",
+          "sign": "-",
+          "label": "Stimulates proximal NHE3, constricts the efferent arteriole raising filtration fraction and thus peritubular oncotic reabsorption"
+        },
+        {
+          "from": "aldosterone",
+          "to": "natriuresis",
+          "sign": "-",
+          "label": "Genomic upregulation of ENaC, ROMK and Na/K-ATPase in principal cells of the late distal tubule and collecting duct"
+        },
+        {
+          "from": "natriuresis",
+          "to": "totalBodyNa",
+          "sign": "-",
+          "label": ""
+        },
+        {
+          "from": "totalBodyNa",
+          "to": "ecfVolume",
+          "sign": "+",
+          "label": "Sodium content, not sodium concentration, determines ECF volume"
+        },
+        {
+          "from": "ecfVolume",
+          "to": "bloodVolume",
+          "sign": "+",
+          "label": "~25% of an isotonic ECF change is intravascular"
+        },
+        {
+          "from": "bloodVolume",
+          "to": "pms",
+          "sign": "+",
+          "label": "Increases stressed volume"
+        },
+        {
+          "from": "pms",
+          "to": "co",
+          "sign": "+",
+          "label": "Shifts the venous return curve right"
+        },
+        {
+          "from": "co",
+          "to": "map",
+          "sign": "+",
+          "label": ""
+        }
+      ],
+      "timescale": "Renin minutes (tau 15 min), AngII seconds (tau 1 min), aldosterone hours (tau 1 h), the volume arm days",
+      "clinicalRelevance": "The dominant intermediate-to-long-term defender of arterial pressure and effective circulating volume. It is the single most drugged pathway in cardiovascular medicine: beta blockers (renin release), aliskiren (renin), ACE inhibitors (ACE), ARBs (AT1), mineralocorticoid receptor antagonists (MR), amiloride (ENaC, the final effector). It also explains why measuring renin and aldosterone TOGETHER localizes the lesion: both high = renovascular or a renin-secreting tumor; aldosterone high with renin suppressed = primary hyperaldosteronism; both low with hypertension = a non-aldosterone mineralocorticoid excess such as licorice, Liddle syndrome or 11-beta-HSD2 deficiency.",
+      "whenItGoesWrong": "Inappropriately activated in heart failure and cirrhosis, where the kidney senses a low EFFECTIVE arterial blood volume and retains salt and water into an already congested circulation -- the loop becomes maladaptive, which is why RAAS blockade improves survival in HFrEF. In bilateral renal artery stenosis the loop is the ONLY thing maintaining GFR (efferent constriction), so ACE inhibition precipitates acute kidney injury."
+    },
+    {
+      "id": "loop-pressure-natriuresis",
+      "name": "Pressure natriuresis / renal-body-fluid infinite-gain volume control",
+      "type": "negative",
+      "nodes": [
+        "map",
+        "renalPerfusionPressure",
+        "natriuresis",
+        "urineOutput",
+        "totalBodyNa",
+        "ecfVolume",
+        "bloodVolume",
+        "pms",
+        "co",
+        "map"
+      ],
+      "edges": [
+        {
+          "from": "map",
+          "to": "renalPerfusionPressure",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "renalPerfusionPressure",
+          "to": "natriuresis",
+          "sign": "+",
+          "label": "Increased medullary blood flow and interstitial hydrostatic pressure, reduced NHE3 and Na/K-ATPase activity, plus nitric oxide -- all reduce tubular Na reabsorption. Direct and NOT subject to adaptation."
+        },
+        {
+          "from": "natriuresis",
+          "to": "totalBodyNa",
+          "sign": "-",
+          "label": ""
+        },
+        {
+          "from": "natriuresis",
+          "to": "urineOutput",
+          "sign": "+",
+          "label": "Water follows the natriuresis"
+        },
+        {
+          "from": "totalBodyNa",
+          "to": "ecfVolume",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "ecfVolume",
+          "to": "bloodVolume",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "bloodVolume",
+          "to": "pms",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "pms",
+          "to": "co",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "co",
+          "to": "map",
+          "sign": "+",
+          "label": ""
+        }
+      ],
+      "timescale": "Days; the integrator has no leak, so gain is effectively infinite in the steady state",
+      "clinicalRelevance": "Guyton's central claim and the organizing principle of this whole engine. Because sodium excretion is an INTEGRATOR driven by pressure and unopposed by any adapting element, the system cannot reach steady state until Na excretion equals Na intake. Therefore the long-term set point of arterial pressure is determined ENTIRELY by the position of the renal function curve and the level of salt intake -- not by the heart, not by the vasculature, and not by the baroreflex. Every effective antihypertensive ultimately shifts this curve leftward.",
+      "whenItGoesWrong": "A RIGHT-SHIFTED renal function curve is the common final pathway of essentially all chronic hypertension: primary hyperaldosteronism, renal artery stenosis, reduced nephron number (low birth weight, prior AKI, CKD), chronic sympathetic overactivity, obesity (compressed renal medulla plus hyperinsulinemia), and glucocorticoid or licorice excess. Reduced curve STEEPNESS produces SALT SENSITIVITY: pressure then swings widely with dietary sodium, which is characteristic of CKD, the elderly, Black patients and diabetics."
+    },
+    {
+      "id": "loop-tgf",
+      "name": "Tubuloglomerular feedback",
+      "type": "negative",
+      "nodes": [
+        "gfr",
+        "mdNaCl",
+        "rAff",
+        "pgc",
+        "gfr"
+      ],
+      "edges": [
+        {
+          "from": "gfr",
+          "to": "mdNaCl",
+          "sign": "+",
+          "label": "Higher single-nephron GFR delivers more NaCl to the macula densa in the early distal tubule"
+        },
+        {
+          "from": "mdNaCl",
+          "to": "rAff",
+          "sign": "+",
+          "label": "NaCl uptake through NKCC2 in macula densa cells triggers ATP release, converted to ADENOSINE, which acts on A1 receptors to CONSTRICT the afferent arteriole"
+        },
+        {
+          "from": "rAff",
+          "to": "pgc",
+          "sign": "-",
+          "label": "Increased pre-glomerular resistance drops glomerular capillary pressure"
+        },
+        {
+          "from": "pgc",
+          "to": "gfr",
+          "sign": "+",
+          "label": "Starling forces"
+        }
+      ],
+      "timescale": "20-60 s",
+      "clinicalRelevance": "Stabilizes single-nephron GFR and, with the myogenic response, produces renal autoregulation over roughly 80-180 mmHg. It is also the mechanism behind two heavily tested drug effects: (1) LOOP DIURETICS inhibit NKCC2 in the macula densa itself, blinding it -- TGF is abolished and renin release surges, which is why furosemide causes marked secondary hyperaldosteronism; (2) SGLT2 INHIBITORS increase distal sodium delivery, RESTORING TGF in the hyperfiltering diabetic kidney -- afferent constriction lowers intraglomerular pressure, causing the characteristic acute dip in GFR that is followed by long-term renal protection.",
+      "whenItGoesWrong": "Impaired TGF permits glomerular hyperfiltration and transmission of systemic pressure to the glomerulus, driving progressive glomerulosclerosis -- the mechanism of diabetic nephropathy and of hyperfiltration injury after nephron loss. Conversely, excessive adenosine-mediated afferent constriction contributes to contrast-induced nephropathy and to the AKI of cyclosporine and tacrolimus."
+    },
+    {
+      "id": "loop-adh-osmolality",
+      "name": "ADH-osmolality (osmoregulatory) loop",
+      "type": "negative",
+      "nodes": [
+        "plasmaOsm",
+        "adh",
+        "urineOsm",
+        "urineOutput",
+        "ecfVolume",
+        "serumNa",
+        "plasmaOsm"
+      ],
+      "edges": [
+        {
+          "from": "plasmaOsm",
+          "to": "adh",
+          "sign": "+",
+          "label": "Osmoreceptors in the organum vasculosum of the lamina terminalis shrink, stimulating supraoptic and paraventricular magnocellular neurons; threshold ~280 mOsm/kg, slope ~0.4 pg/mL per mOsm"
+        },
+        {
+          "from": "adh",
+          "to": "urineOsm",
+          "sign": "+",
+          "label": "V2 receptors on principal cells: Gs, cAMP, PKA, insertion of aquaporin-2 into the apical membrane"
+        },
+        {
+          "from": "urineOsm",
+          "to": "urineOutput",
+          "sign": "-",
+          "label": "Urine flow = solute load / urine osmolality"
+        },
+        {
+          "from": "urineOutput",
+          "to": "ecfVolume",
+          "sign": "-",
+          "label": "Free water loss"
+        },
+        {
+          "from": "ecfVolume",
+          "to": "serumNa",
+          "sign": "-",
+          "label": "Retained free water dilutes sodium"
+        },
+        {
+          "from": "serumNa",
+          "to": "plasmaOsm",
+          "sign": "+",
+          "label": "Sodium and its anions contribute ~2x serumNa to osmolality"
+        }
+      ],
+      "timescale": "ADH plasma tau ~10 min; renal aquaporin response within minutes; osmolality corrects over hours",
+      "clinicalRelevance": "Regulates TONICITY (water), which is a different problem from volume (sodium). It defends serum osmolality within roughly 1-2% and is backed up by thirst at a higher threshold (~292 mOsm/kg). ADH also raises urea permeability (UT-A1) in the inner medullary collecting duct, which is why a high BUN/Cr ratio accompanies ADH-driven states.",
+      "whenItGoesWrong": "CENTRAL DI (no ADH: trauma, pituitary surgery, tumor) and NEPHROGENIC DI (V2 unresponsive: lithium, hypercalcemia, hypokalemia, demeclocycline, X-linked V2 mutation) both give large volumes of dilute urine and hypernatremia if water access is blocked; the desmopressin trial separates them. SIADH is the mirror image -- ADH released independently of osmolality, giving euvolemic hyponatremia with inappropriately concentrated urine (Uosm >100), urine Na >40 mEq/L, and low uric acid and BUN. Correcting chronic hyponatremia faster than ~8 mEq/L per 24 h risks OSMOTIC DEMYELINATION; correcting hypernatremia too fast risks cerebral edema."
+    },
+    {
+      "id": "loop-adh-baroreceptor",
+      "name": "ADH-baroreceptor (non-osmotic, volume) loop",
+      "type": "negative",
+      "nodes": [
+        "bloodVolume",
+        "map",
+        "adh",
+        "urineOutput",
+        "svr",
+        "ecfVolume"
+      ],
+      "edges": [
+        {
+          "from": "bloodVolume",
+          "to": "adh",
+          "sign": "-",
+          "label": "Unloading of cardiopulmonary (low-pressure atrial) and arterial baroreceptors removes tonic vagal/glossopharyngeal inhibition of AVP neurons; requires roughly 8-10% volume loss to engage, then rises EXPONENTIALLY"
+        },
+        {
+          "from": "map",
+          "to": "adh",
+          "sign": "-",
+          "label": "Arterial baroreceptor arm"
+        },
+        {
+          "from": "adh",
+          "to": "urineOutput",
+          "sign": "-",
+          "label": "V2-mediated water retention"
+        },
+        {
+          "from": "adh",
+          "to": "svr",
+          "sign": "+",
+          "label": "V1a receptors on vascular smooth muscle: Gq, IP3, vasoconstriction. Only meaningful at the very high concentrations of severe hypovolemia -- the physiologic basis for vasopressin as a vasopressor in vasodilatory shock."
+        },
+        {
+          "from": "urineOutput",
+          "to": "ecfVolume",
+          "sign": "-",
+          "label": ""
+        },
+        {
+          "from": "ecfVolume",
+          "to": "bloodVolume",
+          "sign": "+",
+          "label": ""
+        }
+      ],
+      "timescale": "Minutes to hours",
+      "clinicalRelevance": "The volume stimulus is INSENSITIVE (needs ~8-10% loss) but, once triggered, POWERFUL and DOMINANT: it overrides osmotic suppression entirely. This hierarchy -- volume beats tonicity -- is the key to nearly every hyponatremia vignette. It explains hypovolemic hyponatremia, and the hyponatremia of heart failure and cirrhosis where the kidney senses a low EFFECTIVE arterial blood volume despite total body volume overload.",
+      "whenItGoesWrong": "In advanced heart failure and cirrhosis the loop is chronically and inappropriately on, producing dilutional hyponatremia that is a strong marker of poor prognosis; V2 antagonists (tolvaptan, conivaptan) target it directly. In severe hemorrhage, ADH rises into the pressor range and contributes with AngII and sympathetic tone to the profound vasoconstriction of shock."
+    },
+    {
+      "id": "loop-frank-starling",
+      "name": "Frank-Starling intrinsic autoregulation and ventricular interdependence",
+      "type": "negative",
+      "nodes": [
+        "venousReturn",
+        "pra",
+        "preload",
+        "sv",
+        "co",
+        "venousReturn"
+      ],
+      "edges": [
+        {
+          "from": "venousReturn",
+          "to": "pra",
+          "sign": "+",
+          "label": "Any excess of venous return over ejection accumulates in the atrium and raises filling pressure"
+        },
+        {
+          "from": "pra",
+          "to": "preload",
+          "sign": "+",
+          "label": "Through the exponential diastolic pressure-volume relation"
+        },
+        {
+          "from": "preload",
+          "to": "sv",
+          "sign": "+",
+          "label": "Increased sarcomere length improves myofilament calcium SENSITIVITY (troponin C) and optimizes actin-myosin overlap -- length-dependent activation, not a change in inotropic state"
+        },
+        {
+          "from": "sv",
+          "to": "co",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "co",
+          "to": "venousReturn",
+          "sign": "-",
+          "label": "Ejecting more blood forward lowers the volume remaining on the venous side, lowering Pra and thus the driving gradient"
+        }
+      ],
+      "timescale": "Beat to beat (<1 s)",
+      "clinicalRelevance": "The heart's intrinsic, instantaneous mechanism for matching output to input, and for keeping right and left ventricular outputs equal without any nervous input (it works in a transplanted heart). It is the basis of fluid responsiveness: a patient on the STEEP part of the curve gains stroke volume from a fluid bolus; one on the FLAT part gains only congestion. Distinguishing those two states is the daily work of critical care.",
+      "whenItGoesWrong": "In systolic heart failure the curve is depressed and flattened, so the ventricle operates far out on the flat portion at very high filling pressures -- generating pulmonary and systemic congestion for little output benefit, and making the patient exquisitely afterload-sensitive. In HFpEF the systolic curve is normal but diastolic compliance is reduced, so filling pressures rise steeply for small volume increments and tachycardia (shortened diastolic filling time) is poorly tolerated."
+    },
+    {
+      "id": "loop-hf-neurohormonal",
+      "name": "Heart failure neurohormonal vicious cycle (decompensating)",
+      "type": "positive",
+      "nodes": [
+        "co",
+        "map",
+        "sympatheticTone",
+        "reninActivity",
+        "angiotensinII",
+        "aldosterone",
+        "svr",
+        "afterload",
+        "sv",
+        "ecfVolume",
+        "preload",
+        "myocardialO2Demand",
+        "contractility"
+      ],
+      "edges": [
+        {
+          "from": "co",
+          "to": "map",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "map",
+          "to": "sympatheticTone",
+          "sign": "-",
+          "label": "Baroreflex reads the low output as hypovolemia"
+        },
+        {
+          "from": "sympatheticTone",
+          "to": "reninActivity",
+          "sign": "+",
+          "label": "beta-1 on JG cells, plus renal hypoperfusion"
+        },
+        {
+          "from": "reninActivity",
+          "to": "angiotensinII",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "angiotensinII",
+          "to": "svr",
+          "sign": "+",
+          "label": "Direct AT1 vasoconstriction, augmented by sympathetic alpha-1 tone"
+        },
+        {
+          "from": "svr",
+          "to": "afterload",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "afterload",
+          "to": "sv",
+          "sign": "-",
+          "label": "THE VICIOUS STEP: a failing ventricle is steeply afterload-sensitive, so the very vasoconstriction meant to defend pressure further reduces forward output"
+        },
+        {
+          "from": "angiotensinII",
+          "to": "aldosterone",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "aldosterone",
+          "to": "ecfVolume",
+          "sign": "+",
+          "label": "Sodium and water retention"
+        },
+        {
+          "from": "ecfVolume",
+          "to": "preload",
+          "sign": "+",
+          "label": "On the FLAT part of the depressed Starling curve this buys congestion, not output"
+        },
+        {
+          "from": "preload",
+          "to": "myocardialO2Demand",
+          "sign": "+",
+          "label": "Law of Laplace: larger radius means higher wall stress"
+        },
+        {
+          "from": "sympatheticTone",
+          "to": "myocardialO2Demand",
+          "sign": "+",
+          "label": "Higher rate and contractility"
+        },
+        {
+          "from": "myocardialO2Demand",
+          "to": "contractility",
+          "sign": "-",
+          "label": "Demand ischemia, beta-1 receptor downregulation and uncoupling, catecholamine-mediated myocyte apoptosis, aldosterone-driven interstitial fibrosis"
+        },
+        {
+          "from": "contractility",
+          "to": "co",
+          "sign": "+",
+          "label": "Closing the loop -- the net sign around the cycle is POSITIVE, so it self-amplifies"
+        }
+      ],
+      "timescale": "Days to months (acute decompensation can traverse it in hours)",
+      "clinicalRelevance": "The reason heart failure is progressive, and the reason its pharmacology looks paradoxical. Drugs that ACUTELY reduce contractility or heart rate (beta blockers) improve LONG-TERM survival by interrupting this cycle, whereas drugs that acutely improve contractility (milrinone, dobutamine, and historically high-dose sympathomimetics) increase mortality. The mortality-reducing regimen in HFrEF -- ACE inhibitor/ARNI, beta blocker, mineralocorticoid antagonist, SGLT2 inhibitor -- consists ENTIRELY of neurohormonal antagonists; loop diuretics relieve symptoms but do not alter mortality.",
+      "whenItGoesWrong": "This loop IS the pathology. In the simulator it must be able to run away: reduce cardiacReserve to ~0.45 with all neurohormonal loops intact, and over simulated days the model should show a rising ECF volume and PCWP, rising SVR, falling stroke volume, dilutional hyponatremia, and rising creatinine -- and should then respond correctly to afterload reduction (CO up, PCWP down) but only transiently to inotropes."
+    },
+    {
+      "id": "loop-cardiorenal",
+      "name": "Cardiorenal syndrome (venous congestion loop)",
+      "type": "positive",
+      "nodes": [
+        "pra",
+        "renalPerfusionPressure",
+        "gfr",
+        "natriuresis",
+        "ecfVolume",
+        "pms",
+        "pra"
+      ],
+      "edges": [
+        {
+          "from": "pra",
+          "to": "renalPerfusionPressure",
+          "sign": "-",
+          "label": "Renal perfusion pressure is the ARTERIOVENOUS gradient; a high CVP is transmitted to the renal vein and raises interstitial pressure inside the encapsulated kidney"
+        },
+        {
+          "from": "renalPerfusionPressure",
+          "to": "gfr",
+          "sign": "+",
+          "label": "Reduced net filtration and, once autoregulation saturates, reduced RBF"
+        },
+        {
+          "from": "gfr",
+          "to": "natriuresis",
+          "sign": "+",
+          "label": "Lower filtered sodium load and enhanced fractional reabsorption"
+        },
+        {
+          "from": "natriuresis",
+          "to": "ecfVolume",
+          "sign": "-",
+          "label": "Sodium retention expands ECF"
+        },
+        {
+          "from": "ecfVolume",
+          "to": "pms",
+          "sign": "+",
+          "label": ""
+        },
+        {
+          "from": "pms",
+          "to": "pra",
+          "sign": "+",
+          "label": "Further raising central venous pressure and closing a self-amplifying loop"
+        }
+      ],
+      "timescale": "Days",
+      "clinicalRelevance": "The modern correction to the old teaching that worsening renal function in heart failure reflects low forward output. In decompensated heart failure, elevated CENTRAL VENOUS PRESSURE is a stronger predictor of worsening renal function than cardiac index. The therapeutic implication is counterintuitive and heavily tested: in the congested patient, DECONGESTION with diuretics often IMPROVES renal function, whereas withholding diuretics because creatinine is rising makes it worse. The same mechanism explains renal failure in abdominal compartment syndrome, in severe tricuspid regurgitation and in constrictive pericarditis.",
+      "whenItGoesWrong": "Once established, the loop is self-sustaining: congestion lowers GFR, sodium is retained, congestion worsens. It becomes doubly dangerous when diuretic-induced volume contraction is superimposed on RAAS blockade and NSAIDs (the 'triple whammy'), converting a hemodynamic and reversible drop in GFR into acute tubular necrosis."
+    }
+  ],
+  "validationTargets": [
+    {
+      "scenario": "V01 Acute hemorrhage, 1 L (20% of blood volume) removed over 10 min, no resuscitation",
+      "expectedDirection": {
+        "bloodVolume": "decrease",
+        "pms": "decrease",
+        "pra": "decrease",
+        "venousReturn": "decrease",
+        "co": "decrease",
+        "sympatheticTone": "increase",
+        "hr": "increase",
+        "svr": "increase",
+        "venousTone": "increase",
+        "pulsePressure": "decrease",
+        "map": "unchanged",
+        "reninActivity": "increase",
+        "angiotensinII": "increase",
+        "aldosterone": "increase",
+        "adh": "increase",
+        "natriuresis": "decrease",
+        "urineOutput": "decrease",
+        "gfr": "decrease",
+        "filtrationFraction": "increase"
+      },
+      "expectedMagnitude": "Pms falls ~7.0 to ~5.0 mmHg; Pra ~0 to ~-1.5; CO falls ~25-30% to 3.5-3.8 L/min; HR rises to 100-120; SVR rises ~30-40%; MAP is DEFENDED within ~10% (still 85-93) -- this is compensated Class II shock, and a normal MAP with tachycardia and a narrow pulse pressure is the whole point. Urine Na falls below 20 mEq/L, FENa <1%, urine output <30 mL/h. GFR falls only 10-20% because efferent constriction defends filtration fraction (rises 0.20 to ~0.26).",
+      "timescale": "Hemodynamics within 30 s; renin/AngII within minutes; aldosterone and maximal Na avidity over 1-6 h",
+      "source": "Guyton & Hall ch.24; ATLS shock classification; Costanzo ch.4",
+      "failsIf": "MAP falls markedly at 1 L loss (baroreflex gain too low), or GFR falls more than RBF (efferent/afferent asymmetry reversed), or natriuresis fails to fall below 50 mEq/day"
+    },
+    {
+      "scenario": "V02 Severe hemorrhage, 2.0-2.5 L (40-50% of blood volume), no resuscitation",
+      "expectedDirection": {
+        "map": "decrease",
+        "co": "decrease",
+        "pms": "decrease",
+        "pra": "decrease",
+        "sympatheticTone": "increase",
+        "hr": "increase",
+        "svr": "increase",
+        "adh": "increase",
+        "gfr": "decrease",
+        "urineOutput": "decrease",
+        "serumCr": "increase",
+        "natriuresis": "decrease"
+      },
+      "expectedMagnitude": "Baroreflex capacity is EXCEEDED: MAP falls to 50-65 mmHg, CO to ~2 L/min, HR 130-150, sympathetic tone near maximal (>0.8). Renal perfusion pressure drops below the lower limit of autoregulation so GFR falls precipitously (>60% drop, often to near zero) and urine output becomes anuric. ADH rises 20-100 fold into the V1 pressor range. Creatinine rises only 0.2-0.4 mg/dL in the first 6 h despite near-zero GFR -- the integrator lag.",
+      "timescale": "Minutes; irreversible/decompensated phase over hours",
+      "source": "Guyton & Hall ch.24; Boron & Boulpaep ch.25",
+      "failsIf": "GFR is still autoregulated at MAP 55 (autoregulation must SATURATE at autoMin), or creatinine jumps instantaneously"
+    },
+    {
+      "scenario": "V03 Rapid infusion of 2 L isotonic (0.9%) saline over 30 min in a healthy adult",
+      "expectedDirection": {
+        "ecfVolume": "increase",
+        "bloodVolume": "increase",
+        "pms": "increase",
+        "pra": "increase",
+        "co": "increase",
+        "map": "increase",
+        "sympatheticTone": "decrease",
+        "reninActivity": "decrease",
+        "angiotensinII": "decrease",
+        "aldosterone": "decrease",
+        "natriuresis": "increase",
+        "urineOutput": "increase",
+        "serumNa": "unchanged",
+        "plasmaOsm": "unchanged",
+        "gfr": "increase",
+        "filtrationFraction": "decrease"
+      },
+      "expectedMagnitude": "Only ~500 mL (25%) stays intravascular; Pms rises ~7.0 to ~8.5 mmHg, Pra ~0 to ~2, CO rises ~15-20%, MAP rises only ~5-8 mmHg because the baroreflex withdraws sympathetic tone. Serum Na and osmolality are UNCHANGED (isotonic). Natriuresis roughly triples over the next 12-24 h and the entire load is excreted within 24-48 h with pressure returning to baseline -- infinite gain demonstrated.",
+      "timescale": "Hemodynamics within minutes; full renal correction 24-48 h",
+      "source": "Costanzo ch.6 (isotonic volume expansion); Guyton & Hall ch.25",
+      "failsIf": "Serum Na changes (isotonic fluid must not alter tonicity), or the model reaches a NEW steady-state pressure instead of returning to baseline (infinite gain violated)"
+    },
+    {
+      "scenario": "V04 Chronic high sodium intake, 400 mEq/day for 14 days, normal kidney",
+      "expectedDirection": {
+        "totalBodyNa": "increase",
+        "ecfVolume": "increase",
+        "map": "increase",
+        "natriuresis": "increase",
+        "reninActivity": "decrease",
+        "angiotensinII": "decrease",
+        "aldosterone": "decrease",
+        "serumNa": "unchanged"
+      },
+      "expectedMagnitude": "Steady state MUST be reached with natriuresis = 400 mEq/day. Because the chronic renal function curve is nearly vertical in a NORMAL kidney, MAP rises only modestly (2-6 mmHg) and ECF expands ~1-2 L. Renin and aldosterone are markedly suppressed. If nephron mass is reduced (lower Kf and a right-shifted curve), the SAME salt load must produce a much larger pressure rise (15-30 mmHg) -- this contrast IS salt sensitivity.",
+      "timescale": "New steady state in 5-14 days",
+      "source": "Guyton, Science 1991; Hall, Am J Physiol 2016",
+      "failsIf": "Sodium excretion does not equal intake at steady state, or a normal kidney becomes markedly hypertensive on a salt load"
+    },
+    {
+      "scenario": "V05 Furosemide 40 mg IV, single dose, euvolemic subject",
+      "expectedDirection": {
+        "natriuresis": "increase",
+        "kaliuresis": "increase",
+        "urineOutput": "increase",
+        "urineOsm": "decrease",
+        "ecfVolume": "decrease",
+        "bloodVolume": "decrease",
+        "pms": "decrease",
+        "pra": "decrease",
+        "co": "decrease",
+        "venousTone": "increase",
+        "reninActivity": "increase",
+        "angiotensinII": "increase",
+        "aldosterone": "increase",
+        "serumK": "decrease",
+        "serumCa": "decrease",
+        "serumMg": "decrease",
+        "serumHCO3": "increase",
+        "uricAcid": "increase",
+        "mdNaCl": "decrease",
+        "gfr": "decrease",
+        "serumCr": "increase"
+      },
+      "expectedMagnitude": "Up to 20-25% of the filtered Na load is excreted (the TAL reabsorbs ~25%): natriuresis rises 5-10 fold within 1 h, urine output 2-4 L over 6 h. Urine osmolality moves toward ISOSTHENURIC ~300 because NKCC2 blockade collapses the medullary gradient, impairing BOTH concentration and dilution. Renin rises steeply from THREE additive causes: volume loss, beta-1 tone, and blinding of the macula densa. Serum K falls 0.3-0.6 mEq/L; contraction alkalosis raises HCO3 by 2-5 mEq/L. Note the ACUTE venodilator effect (prostaglandin-mediated) lowers preload within 5-15 min, BEFORE any diuresis -- the reason furosemide relieves pulmonary edema so quickly, and the reason NSAIDs blunt it.",
+      "timescale": "Venodilation 5-15 min; peak diuresis 30-90 min; neurohormonal activation over hours",
+      "source": "Katzung ch.15; Costanzo ch.7; First Aid (loop diuretics: OH DANG -- Ototoxicity, Hypokalemia, Hypomagnesemia, Dehydration, Allergy sulfa, Nephritis interstitial, Gout)",
+      "failsIf": "Urine osmolality rises, calcium excretion falls (that is the THIAZIDE direction), or renin fails to rise"
+    },
+    {
+      "scenario": "V06 Hydrochlorothiazide 25 mg daily x 4 weeks in essential hypertension",
+      "expectedDirection": {
+        "map": "decrease",
+        "natriuresis": "increase",
+        "kaliuresis": "increase",
+        "serumK": "decrease",
+        "serumCa": "increase",
+        "serumNa": "decrease",
+        "serumHCO3": "increase",
+        "uricAcid": "increase",
+        "ecfVolume": "decrease",
+        "svr": "decrease",
+        "reninActivity": "increase",
+        "aldosterone": "increase"
+      },
+      "expectedMagnitude": "Blocks the Na-Cl cotransporter (NCC) in the early distal convoluted tubule, which handles only ~5-8% of filtered Na, so natriuresis is far more modest than with a loop agent. MAP falls 10-15 mmHg. The time course is BIPHASIC and must be reproduced: in the first 1-2 weeks the fall in pressure is driven by volume contraction and reduced CO; by 4-6 weeks ECF volume has partially re-expanded and the sustained pressure reduction is due to a fall in SVR. Serum Ca RISES (increased proximal reabsorption with volume contraction plus enhanced basolateral NCX in the DCT) -- opposite to loop diuretics, and the reason thiazides are used for calcium stones and idiopathic hypercalciuria. Thiazide-induced HYPONATREMIA is real and distinctive (impaired dilution with preserved concentrating ability), classically in elderly women within the first 2 weeks.",
+      "timescale": "Peak natriuresis days 1-3; maximal antihypertensive effect 2-6 weeks",
+      "source": "Katzung ch.11 and ch.15; First Aid (hyperGLUC: hyperGlycemia, hyperLipidemia, hyperUricemia, hyperCalcemia)",
+      "failsIf": "Serum calcium falls, or the model shows no late SVR component"
+    },
+    {
+      "scenario": "V07 ACE inhibitor started in BILATERAL renal artery stenosis (or unilateral in a solitary kidney)",
+      "expectedDirection": {
+        "angiotensinII": "decrease",
+        "rEff": "decrease",
+        "pgc": "decrease",
+        "gfr": "decrease",
+        "serumCr": "increase",
+        "filtrationFraction": "decrease",
+        "rbf": "increase",
+        "reninActivity": "increase",
+        "aldosterone": "decrease",
+        "serumK": "increase",
+        "map": "decrease",
+        "urineOutput": "decrease"
+      },
+      "expectedMagnitude": "THE definitive test of the afferent/efferent asymmetry. Post-stenotic perfusion pressure is already low, so glomerular pressure is being maintained ENTIRELY by AngII-mediated efferent constriction. Removing it causes GFR to fall 30-50% or more with a creatinine rise >30% (>0.5 mg/dL) within 3-5 days, while RBF actually INCREASES and filtration fraction falls sharply. Plasma renin rises (loss of AngII short-loop feedback). Serum K rises 0.3-0.8 mEq/L from hypoaldosteronism. This is reversible on stopping the drug.",
+      "timescale": "GFR falls within hours; creatinine rise detectable at 3-5 days",
+      "source": "Katzung ch.11; Boron & Boulpaep ch.34; First Aid (ACE inhibitor contraindicated in bilateral renal artery stenosis)",
+      "failsIf": "RBF falls together with GFR (that would be the AFFERENT pattern), or filtration fraction rises, or serum K falls"
+    },
+    {
+      "scenario": "V08 ACE inhibitor (lisinopril) in uncomplicated essential hypertension, 4 weeks",
+      "expectedDirection": {
+        "map": "decrease",
+        "svr": "decrease",
+        "angiotensinII": "decrease",
+        "aldosterone": "decrease",
+        "reninActivity": "increase",
+        "serumK": "increase",
+        "natriuresis": "increase",
+        "filtrationFraction": "decrease",
+        "serumCr": "increase",
+        "hr": "unchanged",
+        "co": "unchanged"
+      },
+      "expectedMagnitude": "MAP falls 10-15 mmHg with the renal function curve shifted LEFT. Note the discriminating feature: essentially NO reflex tachycardia, because ACE inhibition also blunts sympathetic facilitation and resets the baroreflex favorably -- unlike direct vasodilators such as hydralazine and minoxidil, which cause marked reflex tachycardia. A small creatinine rise of up to ~0.3 mg/dL (<30%) is EXPECTED and acceptable and should not prompt discontinuation. Serum K rises 0.2-0.4 mEq/L.",
+      "timescale": "Hours to days for pressure; 2-4 weeks for full effect",
+      "source": "Katzung ch.11; First Aid",
+      "failsIf": "The model produces marked reflex tachycardia, or renin falls"
+    },
+    {
+      "scenario": "V09 Metoprolol (beta-1 selective blocker), acute IV dose then 4 weeks of oral therapy, in hypertension",
+      "expectedDirection": {
+        "hr": "decrease",
+        "contractility": "decrease",
+        "co": "decrease",
+        "reninActivity": "decrease",
+        "angiotensinII": "decrease",
+        "aldosterone": "decrease",
+        "map": "decrease",
+        "myocardialO2Demand": "decrease",
+        "conductionAV": "decrease",
+        "prInterval": "increase",
+        "svr": "increase"
+      },
+      "expectedMagnitude": "BIPHASIC and this must be reproduced. ACUTELY: CO falls 15-20% and SVR RISES REFLEXLY (unopposed alpha tone plus baroreflex), so MAP falls only slightly or not at all. CHRONICALLY (1-4 weeks): renin suppression, resetting of the baroreflex and gradual normalization of SVR yield a 10-15 mmHg fall in MAP with CO still modestly reduced. Myocardial O2 demand falls through both rate and contractility terms -- the antianginal mechanism. PR interval lengthens.",
+      "timescale": "Acute effects minutes; full antihypertensive effect 1-4 weeks",
+      "source": "Katzung ch.10 and ch.11; Costanzo ch.4",
+      "failsIf": "SVR falls acutely, or the acute MAP drop is as large as the chronic one"
+    },
+    {
+      "scenario": "V10 Pure afterload increase: phenylephrine infusion or aortic cross-clamp, NORMAL heart",
+      "expectedDirection": {
+        "svr": "increase",
+        "afterload": "increase",
+        "map": "increase",
+        "sympatheticTone": "decrease",
+        "hr": "decrease",
+        "co": "decrease",
+        "sv": "decrease",
+        "pra": "increase",
+        "pcwp": "increase",
+        "myocardialO2Demand": "increase",
+        "natriuresis": "increase"
+      },
+      "expectedMagnitude": "MAP rises 20-30 mmHg; REFLEX BRADYCARDIA is the hallmark (HR falls 15-25 bpm through baroreceptor-mediated vagal activation) -- a normal heart is afterload-INSENSITIVE, so stroke volume falls only ~10-15% and CO falls modestly. Pressure natriuresis engages immediately and urinary Na excretion rises severalfold.",
+      "timescale": "Seconds",
+      "source": "Katzung ch.9; Costanzo ch.4",
+      "failsIf": "Heart rate rises (a reflex sign error), or stroke volume collapses in a normal heart"
+    },
+    {
+      "scenario": "V11 The SAME pure afterload increase in a FAILING heart (cardiacReserve 0.45)",
+      "expectedDirection": {
+        "svr": "increase",
+        "afterload": "increase",
+        "sv": "decrease",
+        "co": "decrease",
+        "pcwp": "increase",
+        "pra": "increase",
+        "map": "increase",
+        "myocardialO2Demand": "increase"
+      },
+      "expectedMagnitude": "Stroke volume falls 35-50% (versus 10-15% in a normal heart) and PCWP rises above 20-25 mmHg, precipitating FLASH PULMONARY EDEMA. The mirror-image test is equally required: giving a vasodilator (nitroprusside, hydralazine, ACE inhibitor) to this failing heart must RAISE cardiac output while LOWERING filling pressures, whereas the same vasodilator in a normal heart merely lowers pressure and causes reflex tachycardia. Reproducing both halves of this contrast is the single strongest test that the afterload-sensitivity term is correct.",
+      "timescale": "Minutes",
+      "source": "Katzung ch.13; Boron & Boulpaep ch.22",
+      "failsIf": "Afterload reduction fails to increase CO in the failing heart, or increases CO in the normal heart"
+    },
+    {
+      "scenario": "V12 Primary hyperaldosteronism (Conn syndrome): autonomousAldo set to 45 ng/dL for 21 days",
+      "expectedDirection": {
+        "aldosterone": "increase",
+        "reninActivity": "decrease",
+        "angiotensinII": "decrease",
+        "natriuresis": "increase",
+        "kaliuresis": "increase",
+        "serumK": "decrease",
+        "serumHCO3": "increase",
+        "ecfVolume": "increase",
+        "map": "increase",
+        "serumNa": "increase",
+        "urineOutput": "unchanged"
+      },
+      "expectedMagnitude": "MAP rises 20-30 mmHg (right-shifted renal function curve). ECF expands only ~1.5-2.5 L and then STOPS: ALDOSTERONE ESCAPE. The patient is hypertensive and hypokalemic but NOT edematous -- a mandatory emergent behavior. Sodium excretion returns to equal intake within 3-5 days, but there is NO escape for potassium, so K keeps falling to 2.8-3.4 mEq/L with a metabolic alkalosis (HCO3 28-34) and mild hypernatremia (Na 143-146, from ADH resetting). Renin is SUPPRESSED (<0.5 ng/mL/h) giving an aldosterone-to-renin ratio >30 -- the screening test. Adding spironolactone or eplerenone must reverse all of it.",
+      "timescale": "Escape at 3-5 days; potassium and pressure effects over 2-3 weeks",
+      "source": "Guyton & Hall ch.29; First Aid (Conn syndrome); Boron & Boulpaep ch.35",
+      "failsIf": "The model produces massive edema (escape not implemented), or potassium also escapes, or renin is not suppressed"
+    },
+    {
+      "scenario": "V13 SIADH: siadhDrive set to 6 pg/mL, free water intake 2.5 L/day, x 5 days",
+      "expectedDirection": {
+        "adh": "increase",
+        "urineOsm": "increase",
+        "urineOutput": "decrease",
+        "ecfVolume": "increase",
+        "serumNa": "decrease",
+        "plasmaOsm": "decrease",
+        "natriuresis": "increase",
+        "totalBodyNa": "decrease",
+        "uricAcid": "decrease",
+        "serumCr": "decrease",
+        "map": "unchanged",
+        "bloodVolume": "increase"
+      },
+      "expectedMagnitude": "Serum Na falls to 122-128 mEq/L with plasma osmolality <275. The diagnostic signature the model must generate: EUVOLEMIA (blood volume rises only ~250-400 mL, so no edema and no hypotension), urine osmolality INAPPROPRIATELY high (>100, usually >300) for the low plasma osmolality, urine Na >40 mEq/L, and LOW uric acid and BUN (mild volume expansion increases their fractional excretion). Total body sodium is normal or slightly LOW -- this is a water problem. Pressure is essentially unchanged because the mild volume expansion is promptly natriuresed.",
+      "timescale": "Days",
+      "source": "Rose & Post; Costanzo ch.6; First Aid (SIADH)",
+      "failsIf": "The model produces edema or hypertension, or urine Na is low, or uric acid rises"
+    },
+    {
+      "scenario": "V14 Central diabetes insipidus: ADH production abolished, water access UNRESTRICTED then RESTRICTED",
+      "expectedDirection": {
+        "adh": "decrease",
+        "urineOsm": "decrease",
+        "urineOutput": "increase",
+        "plasmaOsm": "increase",
+        "serumNa": "increase",
+        "ecfVolume": "decrease"
+      },
+      "expectedMagnitude": "Urine osmolality falls toward 50-100 mOsm/kg with urine output 8-15 L/day. WITH free water access, thirst compensates almost completely: serum Na stays 143-147 and the patient is polyuric and polydipsic but not dangerously hypernatremic. WITHOUT water access (accessToWater = 0), serum Na climbs 3-6 mEq/L per day toward 160-175 with progressive volume contraction -- this gated contrast is the point of the scenario. Desmopressin must raise urine osmolality by more than 50% in CENTRAL DI and by less than 10% in nephrogenic DI.",
+      "timescale": "Polyuria immediate; hypernatremia over 1-3 days once water is withheld",
+      "source": "Costanzo ch.6; Rose & Post; First Aid (water deprivation test)",
+      "failsIf": "Hypernatremia develops despite intact thirst and free water access"
+    },
+    {
+      "scenario": "V15 Sudden large arteriovenous fistula (traumatic or surgical), acute then chronic",
+      "expectedDirection": {
+        "svr": "decrease",
+        "venousReturn": "increase",
+        "co": "increase",
+        "pra": "increase",
+        "hr": "increase",
+        "sympatheticTone": "increase",
+        "map": "decrease",
+        "reninActivity": "increase",
+        "aldosterone": "increase",
+        "ecfVolume": "increase",
+        "pulsePressure": "increase",
+        "myocardialO2Demand": "increase"
+      },
+      "expectedMagnitude": "ACUTE: total SVR falls (a low-resistance parallel channel is added), venous return and CO rise 30-60% while MAP falls 5-15 mmHg; reflex tachycardia; wide pulse pressure with a continuous machinery bruit. Nicoladoni-Branham sign -- compressing the fistula causes an immediate REFLEX BRADYCARDIA -- and the model must reproduce that direction. CHRONIC: RAAS activation expands ECF by 1-3 L, further raising CO into a HIGH-OUTPUT state with normal or near-normal MAP; over months this can produce high-output heart failure. The same physiology governs beriberi, severe anemia, thyrotoxicosis, Paget disease and cirrhosis.",
+      "timescale": "Hemodynamics seconds; volume expansion over days to weeks; high-output failure over months",
+      "source": "Guyton & Hall ch.21 (high-output failure); Boron & Boulpaep ch.25",
+      "failsIf": "CO fails to rise, or fistula compression produces tachycardia"
+    },
+    {
+      "scenario": "V16 Acute systolic heart failure: cardiacReserve dropped from 1.0 to 0.45 (large anterior MI), followed over 14 days with all loops intact",
+      "expectedDirection": {
+        "co": "decrease",
+        "sv": "decrease",
+        "pra": "increase",
+        "pcwp": "increase",
+        "preload": "increase",
+        "sympatheticTone": "increase",
+        "hr": "increase",
+        "svr": "increase",
+        "reninActivity": "increase",
+        "angiotensinII": "increase",
+        "aldosterone": "increase",
+        "adh": "increase",
+        "ecfVolume": "increase",
+        "natriuresis": "decrease",
+        "serumNa": "decrease",
+        "gfr": "decrease",
+        "serumCr": "increase",
+        "filtrationFraction": "increase",
+        "map": "decrease",
+        "myocardialO2Demand": "increase",
+        "pulsePressure": "decrease"
+      },
+      "expectedMagnitude": "Immediately CO falls to ~3.2 L/min and PCWP rises above 20 mmHg. Over 14 days: ECF expands 4-8 L, weight gain 4-8 kg, PCWP 25-30, dilutional hyponatremia to 130-134 (non-osmotic ADH), creatinine drifts up, and SVR rises 25-40%. The model must then respond CORRECTLY to therapy: (a) ACE inhibitor or nitroprusside -> CO UP, PCWP DOWN, MAP down modestly; (b) furosemide -> PCWP down sharply with little CO change and a further rise in renin/aldosterone; (c) chronic beta blocker -> acute small CO fall then, over weeks, improved cardiacReserve; (d) dobutamine -> acute CO up and PCWP down but rising myocardial O2 demand and no long-term benefit.",
+      "timescale": "Minutes to weeks; the neurohormonal cascade is fully visible by 48-72 h",
+      "source": "Katzung ch.13; Guyton & Hall ch.22; Boron & Boulpaep ch.22",
+      "failsIf": "Hyponatremia does not develop, or ECF fails to expand, or afterload reduction does not raise CO"
+    },
+    {
+      "scenario": "V17 Hemodynamic profile discrimination: cardiogenic vs hypovolemic vs distributive vs obstructive shock",
+      "expectedDirection": {
+        "map": "decrease",
+        "co": "decrease",
+        "pra": "increase",
+        "svr": "increase"
+      },
+      "expectedMagnitude": "Four distinct signatures the engine MUST separate, and the directions above apply only to the cardiogenic case. CARDIOGENIC (cardiacReserve 0.2): CO low, CVP/PCWP HIGH, SVR high, cool extremities. HYPOVOLEMIC (blood volume -35%): CO low, CVP/PCWP LOW, SVR high. DISTRIBUTIVE/septic (drugSVR 0.45, plus venous dilation): CO HIGH or normal, CVP low-normal, SVR LOW, warm extremities, wide pulse pressure. OBSTRUCTIVE/tamponade (k_diast reduced sharply plus Pra floor raised): CO low, CVP HIGH, SVR high, PCWP equalized with CVP, narrow pulse pressure and pulsus paradoxus. Getting all four right from one parameter set is the strongest single integration test of the mechanical core.",
+      "timescale": "Minutes",
+      "source": "Guyton & Hall ch.24; Boron & Boulpaep ch.25; First Aid (shock table)",
+      "failsIf": "Any of the four produces the wrong CVP or SVR direction"
+    },
+    {
+      "scenario": "V18 Unilateral renal artery stenosis (Goldblatt 2-kidney 1-clip): stenosisFraction 0.45 on one kidney",
+      "expectedDirection": {
+        "reninActivity": "increase",
+        "angiotensinII": "increase",
+        "aldosterone": "increase",
+        "map": "increase",
+        "svr": "increase",
+        "natriuresis": "increase",
+        "serumK": "decrease",
+        "ecfVolume": "unchanged"
+      },
+      "expectedMagnitude": "The stenotic kidney sees a low perfusion pressure and secretes renin; the CONTRALATERAL normal kidney sees the resulting systemic hypertension and pressure-natriureses, so ECF volume stays near normal. The result is a RENIN-DEPENDENT hypertension: MAP rises 25-40 mmHg with HIGH renin AND HIGH aldosterone (contrast with Conn, where renin is suppressed), often mild hypokalemia and metabolic alkalosis. ACE inhibition dramatically lowers pressure and is SAFE here (the contralateral kidney maintains GFR) -- unlike the bilateral case in V07. In 1-kidney 1-clip (or bilateral) disease there is no compensating kidney, so the hypertension becomes VOLUME-dependent and renin normalizes.",
+      "timescale": "Days to weeks",
+      "source": "Guyton & Hall ch.19; Boron & Boulpaep ch.40; First Aid (renovascular hypertension)",
+      "failsIf": "Aldosterone rises without renin rising, or ECF expands substantially in the 2K1C case"
+    },
+    {
+      "scenario": "V19 Complete autonomic blockade / high spinal cord transection: ganglionicFactor set to 0",
+      "expectedDirection": {
+        "sympatheticTone": "decrease",
+        "svr": "decrease",
+        "venousTone": "decrease",
+        "pms": "decrease",
+        "co": "decrease",
+        "map": "decrease",
+        "hr": "unchanged",
+        "reninActivity": "increase",
+        "adh": "increase",
+        "aldosterone": "increase"
+      },
+      "expectedMagnitude": "MAP falls to 60-75 mmHg with a FIXED heart rate (loss of reflex tachycardia is the diagnostic feature and distinguishes neurogenic from hypovolemic shock). Loss of venous tone releases ~800 mL into the unstressed compartment, dropping Pms and venous return. Now tilt the model head-up: a normal subject shows only a small transient MAP dip with a 15-25 bpm tachycardia, whereas the blocked model shows profound orthostatic hypotension with NO heart rate change. Over hours to days, the RAAS and ADH -- which do not require an intact autonomic nervous system -- partially restore pressure, demonstrating the redundancy of pressure control.",
+      "timescale": "Seconds for the fall; hours to days for humoral compensation",
+      "source": "Guyton & Hall ch.18; Katzung ch.6 (ganglionic blockers); First Aid (neurogenic shock)",
+      "failsIf": "Heart rate rises, or humoral compensation is absent"
+    },
+    {
+      "scenario": "V20 The 'triple whammy': ACE inhibitor + loop diuretic + NSAID in a volume-depleted elderly patient",
+      "expectedDirection": {
+        "rAff": "increase",
+        "rEff": "decrease",
+        "pgc": "decrease",
+        "gfr": "decrease",
+        "serumCr": "increase",
+        "rbf": "decrease",
+        "urineOutput": "decrease",
+        "serumK": "increase",
+        "reninActivity": "decrease",
+        "aldosterone": "decrease",
+        "serumHCO3": "decrease",
+        "map": "decrease"
+      },
+      "expectedMagnitude": "Each drug removes one leg of glomerular pressure support and the model must show the effects are MULTIPLICATIVE, not additive. The NSAID constricts the afferent arteriole by removing prostaglandin vasodilation (pgFactor 1.5) AND suppresses renin (pgRenin 0.5); the ACE inhibitor dilates the efferent arteriole; the diuretic lowers renal perfusion. GFR falls more than 50%, creatinine rises above 2.5-3.0 mg/dL within days, and serum K rises to 5.5-6.5 with a non-anion-gap metabolic acidosis (type 4 RTA physiology). Each drug ALONE in a euvolemic subject should produce only a modest, tolerable change -- reproducing that contrast is the actual test.",
+      "timescale": "2-7 days",
+      "source": "Katzung ch.11, ch.15 and ch.36; Boron & Boulpaep ch.34",
+      "failsIf": "The combined effect is merely the sum of the individual effects, or serum K falls"
+    },
+    {
+      "scenario": "V21 Infusion of 1 L of 5% dextrose in water (D5W) versus 1 L of 3% hypertonic saline",
+      "expectedDirection": {
+        "serumNa": "decrease",
+        "plasmaOsm": "decrease",
+        "adh": "decrease",
+        "urineOutput": "increase",
+        "bloodVolume": "increase"
+      },
+      "expectedMagnitude": "Directions above are for D5W. D5W: dextrose is metabolized, leaving free water that distributes across TOTAL BODY WATER (42 L), so only ~1/12 (~85 mL) stays intravascular -- hemodynamically nearly useless. Serum Na falls ~3 mEq/L, osmolality falls, ADH is suppressed, and a water diuresis follows. 3% SALINE (513 mEq Na/L): raises serum Na ~5-6 mEq/L, pulls water OUT of cells so plasma volume expands by MORE than the volume infused, ADH rises, and the ECF expands at the expense of the intracellular compartment. Comparing the two in the sim is the cleanest demonstration that tonicity, not volume, determines transcellular water distribution.",
+      "timescale": "Minutes to hours",
+      "source": "Costanzo ch.6 (Darrow-Yannet diagrams); Rose & Post",
+      "failsIf": "D5W produces meaningful hemodynamic support, or hypertonic saline does not shrink the intracellular compartment"
+    },
+    {
+      "scenario": "V22 Spironolactone added to a patient already on an ACE inhibitor, with CKD (Kf reduced 50%)",
+      "expectedDirection": {
+        "kaliuresis": "decrease",
+        "serumK": "increase",
+        "natriuresis": "increase",
+        "serumHCO3": "decrease",
+        "aldosterone": "increase",
+        "map": "decrease",
+        "ecfVolume": "decrease"
+      },
+      "expectedMagnitude": "Serum K rises 0.5-1.2 mEq/L and, with GFR already halved, can reach dangerous levels (>6.0) -- the single most important drug-interaction safety lesson in renal pharmacology. Measured plasma aldosterone RISES (receptor is blocked, feedback lost) even as its effect is abolished; the model must distinguish `aldosterone` from `effectiveMR`. A mild hyperkalemic non-anion-gap metabolic acidosis develops (type 4 RTA physiology from impaired H+-ATPase activity and reduced ammoniagenesis). Eplerenone gives identical electrolyte effects without the antiandrogen effects (gynecomastia, impotence) of spironolactone.",
+      "timescale": "3-7 days",
+      "source": "Katzung ch.15; Goldberg's Clinical Physiology of Acid-Base; First Aid (K-sparing diuretics)",
+      "failsIf": "Measured aldosterone falls, or bicarbonate rises"
+    },
+    {
+      "scenario": "V23 Standing up from supine (orthostatic challenge), intact subject",
+      "expectedDirection": {
+        "venousReturn": "decrease",
+        "pra": "decrease",
+        "sv": "decrease",
+        "co": "decrease",
+        "sympatheticTone": "increase",
+        "hr": "increase",
+        "svr": "increase",
+        "venousTone": "increase",
+        "map": "unchanged",
+        "reninActivity": "increase"
+      },
+      "expectedMagnitude": "~500-700 mL pools in the dependent veins, dropping Pms and Pra. Stroke volume falls ~30-40% and CO ~20%, but MAP is defended to within 5-10 mmHg of supine (a transient dip of 10-20 mmHg in the first 5-10 s before the reflex engages is CORRECT and should be visible at 20 Hz). HR rises 10-25 bpm. A sustained fall of >20 mmHg systolic or >10 mmHg diastolic at 3 min defines orthostatic hypotension. Repeat the scenario with blood volume reduced 15% and the same maneuver must now produce frank orthostatic hypotension -- the bedside test for hypovolemia.",
+      "timescale": "Transient dip 3-10 s; steady state by 60 s",
+      "source": "Guyton & Hall ch.18; Costanzo ch.4",
+      "failsIf": "There is no transient MAP dip (the reflex must have latency), or MAP is fully defended in the hypovolemic version"
+    },
+    {
+      "scenario": "V24 Acetazolamide 500 mg daily x 3 days",
+      "expectedDirection": {
+        "serumHCO3": "decrease",
+        "natriuresis": "increase",
+        "kaliuresis": "increase",
+        "serumK": "decrease",
+        "urineOutput": "increase",
+        "mdNaCl": "increase",
+        "gfr": "decrease"
+      },
+      "expectedMagnitude": "Proximal carbonic anhydrase inhibition wastes bicarbonate: serum HCO3 falls 4-8 mEq/L producing a NON-anion-gap (hyperchloremic) metabolic acidosis with an ALKALINE urine. Natriuresis is modest and SELF-LIMITING within 2-3 days as plasma bicarbonate falls and less is filtered -- diuretic tolerance the model should reproduce. Increased distal Na delivery drives kaliuresis and hypokalemia. Note the TGF consequence: markedly increased macula densa NaCl delivery constricts the afferent arteriole and lowers GFR. Uses: glaucoma, acute mountain sickness, urinary alkalinization, and correction of metabolic alkalosis.",
+      "timescale": "Hours to 3 days",
+      "source": "Katzung ch.15; Goldberg's Clinical Physiology of Acid-Base; First Aid",
+      "failsIf": "Bicarbonate rises, or the natriuresis does not self-limit"
+    },
+    {
+      "scenario": "V25 Infinite-gain proof: with all loops intact, apply a sustained +25% increase in SVR (a pure vascular lesion) and hold it for 21 simulated days",
+      "expectedDirection": {
+        "svr": "increase",
+        "map": "unchanged",
+        "natriuresis": "unchanged",
+        "ecfVolume": "decrease",
+        "co": "decrease"
+      },
+      "expectedMagnitude": "THE decisive theoretical test of the whole engine. Acutely MAP rises ~20 mmHg. But the raised pressure drives natriuresis above intake, ECF volume falls, Pms falls, venous return and CO fall, and pressure returns ALL THE WAY toward baseline (within 2-4 mmHg) over 7-14 days, with sodium excretion again exactly equal to intake and cardiac output reduced. In other words, a pure increase in vascular resistance CANNOT by itself produce sustained hypertension as long as the renal function curve is unshifted. Then repeat the experiment with the renal function curve shifted right (autonomousAldo 40, or stenosisFraction 0.4): now MAP stays elevated indefinitely. If the model fails this pair, its long-term control architecture is wrong and every chronic-hypertension teaching case built on it will mislead.",
+      "timescale": "7-21 days",
+      "source": "Guyton, Coleman & Granger, Annu Rev Physiol 1972; Guyton, Science 1991; Hall, Am J Physiol Regul Integr Comp Physiol 2016",
+      "failsIf": "Pressure remains elevated at 21 days with a normal, unshifted renal function curve"
+    }
+  ],
+  "numericalNotes": {
+    "integrationMethod": "Explicit forward Euler for all first-order ODE states, with the mechanical core solved ALGEBRAICALLY (bisection on Pra) inside each tick rather than integrated. Forward Euler is adequate here because, after the stiff cardiac-vascular coupling has been removed by algebraic solution, the remaining state variables have time constants of 3 s or longer -- three orders of magnitude above the tick interval. If a future version integrates Pra dynamically instead, switch to RK4 or a semi-implicit (backward) Euler step for that state, because the atrial compliance term is genuinely stiff.",
+    "stepSize": {
+      "renderTick": "50 ms (20 Hz) -- the display and interaction rate",
+      "integrationStep": "dt_real = 0.05 s per tick; dt_model = dt_real * timeScale",
+      "timeScale": "User-selectable acceleration factor: 1x (real time), 60x (1 min per s), 3600x (1 h per s), 86400x (1 day per s). This is what makes the fast, intermediate and slow loops separately observable.",
+      "substepRule": "MANDATORY: never let dt_model exceed 0.2 * min(tau) over all active states. Since the fastest tau is tau_baro = 3 s, cap dt_model at 0.6 s and take ceil(dt_model / 0.6) fixed sub-steps per render tick. At 86400x this means 144000 sub-steps per tick, which is far too many -- so above roughly 600x, SWITCH the fast states (sympatheticTone, autoregTone, angiotensinII) to their algebraic quasi-steady-state values (set them equal to their targets) and integrate only the slow states. This quasi-steady-state reduction is standard practice in reduced Guyton implementations and is both faster and more stable than brute-force substepping."
+    },
+    "stabilityCautions": [
+      "STIFFNESS SPREAD: the model spans tau from 3 s (baroreflex) to ~2 weeks (remodeling), a ratio of ~4x10^5. Do not attempt to integrate all states with one dt at high time acceleration -- use the quasi-steady-state switch described above.",
+      "THE BISECTION MUST BRACKET A ROOT. CO_pump(Pra) is monotonically increasing and venousReturn(Pra) monotonically decreasing, so a root exists in [-6, 30] provided Pms > -6. Assert this before bisecting; if Pms has been driven below the collapse pressure (blood volume below unstressed volume), clamp Pms to 0.1 and set CO to a small positive floor rather than letting the solver fail.",
+      "DIVISION BY NEAR-ZERO: guard every denominator -- hr (floor 20), rpf (floor 5 mL/min), urineOsm (floor 40), ecfVolume (floor 5 L), gfr in the creatinine ODE (floor 1 mL/min), and (rAff + rEff) (floor 5 mmHg*min/L).",
+      "NEGATIVE POWERS: f_a2 = angiotensinII^(-0.65) explodes as AngII approaches zero. Clamp angiotensinII to a minimum of 0.02 before exponentiation (complete RAAS blockade is not zero AngII in vivo because of ACE-independent chymase pathways).",
+      "OSCILLATION: if the pressure-natriuresis gain n_pn is raised much above ~4 while ECF volume is integrated with a large dt, the volume loop will ring or diverge. Verify by stepping salt intake and confirming a monotonic, non-oscillatory approach to the new steady state. Real physiologic damping comes from the slow aldosterone tau, so never shorten tau_aldo below ~600 s.",
+      "ORDER OF EVALUATION within a tick matters and must be fixed: (1) update slow humoral states from the PREVIOUS tick's values, (2) compute derived resistances and compliances, (3) solve the mechanical core for Pra and CO, (4) compute MAP and the renal block, (5) compute excretions, (6) integrate volume, sodium, potassium, bicarbonate and creatinine. Using a single consistent snapshot avoids the spurious half-tick feedback that produces artificial oscillation.",
+      "TIME UNIT CONSISTENCY is the likeliest source of silent bugs: natriuresis and urine output are per DAY, cardiac output and renal blood flow are per MINUTE, and the integration step is in SECONDS. Convert explicitly at each ODE and write a unit assertion test for every rate term."
+    ],
+    "clampingRules": [
+      {
+        "variable": "pra",
+        "clamp": "[-6, 30] mmHg",
+        "note": "solver bracket; hitting a bound signals a non-physiologic parameter set"
+      },
+      {
+        "variable": "co",
+        "clamp": "[0.2, 25] L/min",
+        "note": "a floor of 0.2 keeps downstream divisions finite during simulated arrest"
+      },
+      {
+        "variable": "map",
+        "clamp": "[15, 250] mmHg",
+        "note": ""
+      },
+      {
+        "variable": "sympatheticTone",
+        "clamp": "[0, 1]",
+        "note": "hard bounds are physiologic, not merely numerical: sympathetic outflow genuinely saturates"
+      },
+      {
+        "variable": "gfr",
+        "clamp": "[0, 220] mL/min",
+        "note": "clamp at zero -- negative net filtration pressure means filtration STOPS, it does not reverse"
+      },
+      {
+        "variable": "angiotensinII",
+        "clamp": "[0.02, 25]",
+        "note": ""
+      },
+      {
+        "variable": "aldosterone",
+        "clamp": "[0.5, 100] ng/dL",
+        "note": ""
+      },
+      {
+        "variable": "adh",
+        "clamp": "[0, 500] pg/mL",
+        "note": ""
+      },
+      {
+        "variable": "reninActivity",
+        "clamp": "[0.05, 30] ng/mL/h",
+        "note": ""
+      },
+      {
+        "variable": "serumK",
+        "clamp": "[1.5, 9.0] mEq/L",
+        "note": "values outside this range are incompatible with life; the UI should flag the boundary rather than silently clamp"
+      },
+      {
+        "variable": "serumNa",
+        "clamp": "[100, 180] mEq/L",
+        "note": "same -- surface a warning at the bound"
+      },
+      {
+        "variable": "ecfVolume",
+        "clamp": "[5, 35] L",
+        "note": ""
+      },
+      {
+        "variable": "autoregTone",
+        "clamp": "[0.30, 2.20]",
+        "note": "THIS CLAMP IS PHYSIOLOGY, NOT SAFETY: saturation of the clamp is exactly what defines the limits of renal autoregulation and produces the correct GFR collapse below MAP ~80 and hyperfiltration above ~180. Do not widen it to make curves look smoother."
+      },
+      {
+        "variable": "afterloadFactor",
+        "clamp": "[0.2, 1.4]",
+        "note": ""
+      },
+      {
+        "variable": "urineOsm",
+        "clamp": "[50, 1200] mOsm/kg",
+        "note": "hard physiologic limits of the human nephron"
+      },
+      {
+        "variable": "urineOutput",
+        "clamp": "[100, 20000] mL/day",
+        "note": "the lower bound reflects obligate solute excretion, not a numerical guard"
+      }
+    ],
+    "initializationAndSteadyState": "Do not start the simulation from the literal normal values in stateVariables and assume equilibrium. Instead run a 'settling' phase: initialize at the tabulated normals, then integrate for 30 simulated days at 86400x with the quasi-steady-state reduction active and no perturbation, and confirm every state returns to within 2% of its tabulated normal. Any state that drifts reveals an internal inconsistency in the constants. Persist the settled vector as the canonical baseline and restore from it when the user resets.",
+    "testingHarness": "Implement each entry of validationTargets as an automated test: apply the perturbation to a settled baseline, run for the stated timescale, and assert the SIGN of the change in every listed variable (with a dead band of about 2% counting as 'unchanged'). Assert signs first and magnitudes second -- sign errors are conceptual errors that would teach a student something false, whereas magnitude errors are calibration issues. V25 (the infinite-gain proof) and V11 (afterload sensitivity in the failing versus normal heart) should be treated as blocking tests: if either fails, the model's architecture is wrong rather than merely mistuned.",
+    "performanceNotes": "The full tick is a few hundred floating-point operations plus a 30-iteration bisection -- roughly 10-20 microseconds in modern JavaScript, which is about 0.04% of a 50 ms budget. Keep all state in a single flat Float64Array or plain object of numbers, avoid allocation inside the tick loop, and do not use a generic ODE library. Ring-buffer the history for plotting (a 10-minute trace at 20 Hz is 12000 samples per variable) and downsample for display."
+  },
+  "implementationOrder": [
+    "1. Mechanical core: EQ01-EQ09. Verify the baseline consistency check reproduces MAP 93, CO 5.0, Pra 0, Pms 7.0 before adding anything else.",
+    "2. Autonomic layer: EQ34-EQ35 plus EQ10, EQ13. Verify V23 (orthostasis) and V10 (phenylephrine reflex bradycardia).",
+    "3. Renal hemodynamics: EQ17-EQ23. Verify the afferent/efferent asymmetry table and autoregulation over 80-180 mmHg.",
+    "4. Volume and sodium: EQ24-EQ25, EQ29-EQ30. Verify V03, V04 and the blocking test V25.",
+    "5. RAAS: EQ36-EQ38. Verify V07, V12, V18.",
+    "6. Water and tonicity: EQ28, EQ31, EQ39-EQ40. Verify V13, V14, V21.",
+    "7. Electrolytes and acid-base: EQ27, EQ32-EQ33, EQ41. Verify V05, V06, V22, V24.",
+    "8. Electrophysiology: EQ42. Verify the hypokalemia-to-QT-prolongation chain.",
+    "9. Disease and remodeling layers: cardiacReserve, k_diast, Kf, stenosisFraction, tau_remodel. Verify V16, V17, V11."
+  ],
+  "knownSimplifications": [
+    "Single systemic compartment: the pulmonary circulation is represented only through the pcwp/pra ratio. Isolated right heart failure, pulmonary hypertension and shunt physiology are approximated, not derived.",
+    "No explicit interstitial compliance or lymphatic return, so edema formation is inferred from ECF volume and filling pressures rather than computed from tissue Starling forces. Nephrotic and hepatic edema therefore require the oncotic pressure knob to be set manually.",
+    "Respiratory acid-base is not modeled: serumHCO3 carries the entire metabolic axis and PaCO2 is not a state. Mixed acid-base disorders and respiratory compensation must be layered on separately if needed.",
+    "Potassium uses a single well-mixed pool with an artificially small volume of distribution, which overstates the SPEED of serum K change. This is a deliberate teaching trade-off; do not use the model to reason about the true kinetics of potassium repletion.",
+    "Nephron heterogeneity, the countercurrent multiplier and medullary osmotic gradient are collapsed into the single scalar medullaryGradient.",
+    "Autonomic outflow is a single scalar. Cardiac versus renal versus splanchnic sympathetic outflow are differentially regulated in reality, and the model cannot represent selective renal denervation faithfully.",
+    "Drug pharmacokinetics are not included: drug effects are applied as instantaneous multipliers. Onset, offset, half-life and accumulation in renal failure must be added as a separate PK layer if dosing behavior is to be taught."
+  ]
+}

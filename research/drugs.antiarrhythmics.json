@@ -1,0 +1,1159 @@
+{
+  "domain": "antiarrhythmics",
+  "drugs": [
+    {
+      "id": "quinidine",
+      "name": "Quinidine",
+      "aka": ["quinidine gluconate", "quinidine sulfate"],
+      "class": "Class IA antiarrhythmic (Na+ channel blocker, intermediate kinetics)",
+      "classId": "class-ia",
+      "target": "Voltage-gated cardiac Na+ channel (Nav1.5) in the open/activated state, with additional block of the rapid delayed rectifier K+ current (IKr), the transient outward K+ current (Ito), alpha-1 adrenergic receptors, and muscarinic (M2) receptors",
+      "site": "Atrial and ventricular myocardium and His-Purkinje system (fast-response tissue); vascular alpha-1 receptors; AV node indirectly via vagolysis",
+      "moa": "Blocks open-state cardiac Na+ channels with intermediate dissociation kinetics, slowing phase 0 upstroke velocity and conduction (widened QRS). Concurrent IKr blockade prolongs phase 3 repolarization, increasing action potential duration, effective refractory period, and QT. Alpha-1 blockade causes vasodilation and reflex tachycardia, while muscarinic blockade is vagolytic and can paradoxically speed AV nodal conduction.",
+      "effects": {
+        "qrsDuration": 2,
+        "qtInterval": 2,
+        "apd": 2,
+        "automaticity": -2,
+        "conductionAV": 1,
+        "hr": 1,
+        "contractility": -1,
+        "svr": -1,
+        "map": -1
+      },
+      "effectNotes": "Slows conduction in atrial/ventricular tissue while its vagolytic and alpha-blocking actions raise heart rate and drop blood pressure; in atrial flutter it can slow the flutter rate enough that the AV node conducts 1:1, paradoxically accelerating the ventricular response, so an AV nodal blocker must be given first.",
+      "uses": [
+        "Conversion/maintenance of sinus rhythm in atrial fibrillation and atrial flutter (largely historical)",
+        "Ventricular tachyarrhythmias",
+        "Brugada syndrome and short QT syndrome (Ito blockade) — specialist use",
+        "Historically: severe/complicated Plasmodium falciparum malaria (quinidine gluconate)"
+      ],
+      "adverse": [
+        "Cinchonism — buzzword: tinnitus, hearing loss, blurred vision, headache, dizziness, GI upset",
+        "Torsades de pointes from QT prolongation (can occur at therapeutic or subtherapeutic levels)",
+        "Immune-mediated thrombocytopenia (drug-dependent anti-GPIb/IX antibodies)",
+        "Hypotension and reflex tachycardia (alpha-1 blockade)",
+        "Diarrhea (most common reason for discontinuation)",
+        "1:1 AV conduction in atrial flutter (vagolytic effect)",
+        "Rarely: hemolysis in G6PD deficiency"
+      ],
+      "contra": [
+        "Baseline QT prolongation or congenital long QT syndrome",
+        "Concurrent other QT-prolonging drugs, hypokalemia, or hypomagnesemia",
+        "Structural heart disease / prior MI (excess mortality with class I agents)",
+        "Complete heart block without pacing",
+        "Hyperkalemia (potentiates Na+ channel blockade toxicity of all class I drugs)"
+      ],
+      "pearls": [
+        "Class IA mnemonic: 'The Queen Proclaims Diso's Pyramid' — Quinidine, Procainamide, Disopyramide",
+        "Class IA is the only class I subgroup that increases BOTH QRS and QT",
+        "Quinidine roughly doubles serum digoxin levels (displaces digoxin from tissue binding sites and inhibits P-glycoprotein-mediated renal/biliary clearance) — classic vignette of digoxin toxicity after adding quinidine",
+        "Vignette clue: patient started on an antiarrhythmic develops ringing in the ears and blurred vision = cinchonism",
+        "Quinidine syncope = torsades occurring at normal drug levels"
+      ],
+      "electrolytes": "No direct electrolyte effect, but hypokalemia and hypomagnesemia markedly increase torsades risk, and hyperkalemia potentiates Na+ channel block toxicity.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics)",
+        "Katzung Basic & Clinical Pharmacology, Agents Used in Cardiac Arrhythmias",
+        "https://www.ncbi.nlm.nih.gov/books/NBK559319/",
+        "https://www.sciencedirect.com/topics/medicine-and-dentistry/quinidine"
+      ]
+    },
+    {
+      "id": "procainamide",
+      "name": "Procainamide",
+      "aka": ["Pronestyl"],
+      "class": "Class IA antiarrhythmic (Na+ channel blocker, intermediate kinetics)",
+      "classId": "class-ia",
+      "target": "Voltage-gated cardiac Na+ channel (Nav1.5), open-state block; active metabolite N-acetylprocainamide (NAPA) blocks IKr (pure class III action)",
+      "site": "Atrial and ventricular myocardium, His-Purkinje system, and accessory (bypass) pathways",
+      "moa": "Blocks open cardiac Na+ channels with intermediate kinetics, depressing phase 0 and slowing conduction (QRS widening). Its hepatic N-acetylated metabolite NAPA blocks the rapid delayed rectifier K+ current, prolonging repolarization and QT. Unlike quinidine it has minimal alpha-blocking and only weak antimuscarinic activity, but IV administration causes hypotension via ganglionic blockade and vasodilation.",
+      "effects": {
+        "qrsDuration": 2,
+        "qtInterval": 2,
+        "apd": 2,
+        "automaticity": -2,
+        "conductionAV": -1,
+        "contractility": -1,
+        "map": -1
+      },
+      "effectNotes": "Slows conduction throughout atrium, ventricle, and accessory pathways while prolonging refractoriness; rapid IV infusion produces dose-limiting hypotension, and the infusion is stopped when QRS widens >50% or hypotension develops.",
+      "uses": [
+        "Stable wide-complex tachycardia of uncertain origin",
+        "Atrial fibrillation with pre-excitation (WPW) — preferred agent because it blocks the accessory pathway",
+        "Ventricular tachycardia",
+        "Provocative testing to unmask Brugada syndrome"
+      ],
+      "adverse": [
+        "Drug-induced lupus — buzzword: arthralgias, fever, serositis, positive ANA and anti-histone antibodies; more common in slow acetylators; kidneys and CNS typically spared",
+        "Agranulocytosis / bone marrow suppression (mechanistically distinct from the lupus syndrome; usually within the first 3 months)",
+        "Torsades de pointes (via NAPA-mediated QT prolongation), especially in renal failure where NAPA accumulates",
+        "Hypotension with rapid IV infusion",
+        "QRS widening / conduction block"
+      ],
+      "contra": [
+        "Pre-existing QT prolongation or torsades",
+        "Second- or third-degree AV block without a pacemaker",
+        "Systemic lupus erythematosus",
+        "Renal impairment (NAPA accumulation) — dose reduce",
+        "Structural heart disease / post-MI for chronic suppression"
+      ],
+      "pearls": [
+        "Drug-induced lupus mnemonic: 'it's not HIPP to have lupus' — Hydralazine, Isoniazid, Procainamide, Phenytoin (also minocycline, TNF-alpha inhibitors)",
+        "Anti-histone antibodies are the classic serologic marker of drug-induced lupus",
+        "Slow acetylators (NAT2) develop the lupus syndrome sooner and more often",
+        "Procainamide is the class IA drug with the greatest class III (NAPA) contribution — check both QRS and QT",
+        "In AF with WPW, AV nodal blockers (adenosine, verapamil, diltiazem, beta blockers, digoxin) are contraindicated — use procainamide or synchronized cardioversion"
+      ],
+      "electrolytes": "No direct electrolyte effect; hypokalemia/hypomagnesemia amplify NAPA-related torsades risk and hyperkalemia amplifies Na+ channel block.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics)",
+        "https://www.ncbi.nlm.nih.gov/books/NBK557788/",
+        "Katzung Basic & Clinical Pharmacology, Agents Used in Cardiac Arrhythmias"
+      ]
+    },
+    {
+      "id": "disopyramide",
+      "name": "Disopyramide",
+      "aka": ["Norpace"],
+      "class": "Class IA antiarrhythmic (Na+ channel blocker, intermediate kinetics)",
+      "classId": "class-ia",
+      "target": "Voltage-gated cardiac Na+ channel (Nav1.5) plus IKr blockade; potent muscarinic (M2/M3) receptor antagonist",
+      "site": "Atrial and ventricular myocardium, His-Purkinje system; peripheral muscarinic receptors",
+      "moa": "Open-state Na+ channel blockade slows phase 0 and conduction while IKr blockade prolongs repolarization and QT. It is the most negatively inotropic of all class I agents (an effect only partly explained by Na+ channel block), and it has the strongest antimuscarinic activity of the class.",
+      "effects": {
+        "qrsDuration": 2,
+        "qtInterval": 2,
+        "apd": 2,
+        "contractility": -3,
+        "co": -1,
+        "hr": 1,
+        "conductionAV": 1,
+        "automaticity": -1
+      },
+      "effectNotes": "Marked negative inotropy plus antimuscarinic tachycardia — the negative inotropy is a liability in heart failure but is exploited therapeutically in obstructive hypertrophic cardiomyopathy, where reducing contractility widens the LV outflow tract and lowers the gradient.",
+      "uses": [
+        "Symptomatic obstructive hypertrophic cardiomyopathy refractory to beta blockers or verapamil (negative inotropy reduces the LVOT gradient)",
+        "Ventricular arrhythmias",
+        "Maintenance of sinus rhythm in vagally mediated atrial fibrillation"
+      ],
+      "adverse": [
+        "Antimuscarinic toxicity — buzzword: dry mouth, blurred vision, constipation, urinary retention (especially men with BPH)",
+        "Precipitation of acute angle-closure glaucoma",
+        "Heart failure exacerbation / cardiogenic shock (most negatively inotropic class I drug)",
+        "Torsades de pointes from QT prolongation",
+        "Hypoglycemia (uncommon but reported)"
+      ],
+      "contra": [
+        "Heart failure with reduced ejection fraction / cardiogenic shock",
+        "Benign prostatic hyperplasia with obstructive symptoms; narrow-angle glaucoma; myasthenia gravis",
+        "Baseline QT prolongation",
+        "High-grade AV block without pacing"
+      ],
+      "pearls": [
+        "'Anticholinergic antiarrhythmic' — think disopyramide when a vignette pairs an arrhythmia drug with dry mouth and urinary retention",
+        "Uniquely used to reduce the outflow gradient in obstructive HCM, where every other antiarrhythmic's negative inotropy would be a side effect",
+        "Combine with an AV nodal blocker in atrial flutter — the vagolytic effect can permit 1:1 conduction, as with quinidine"
+      ],
+      "electrolytes": "No direct electrolyte effect; torsades risk rises with hypokalemia/hypomagnesemia.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6592455/",
+        "https://www.jacc.org/doi/10.1016/j.jacbts.2019.06.004"
+      ]
+    },
+    {
+      "id": "lidocaine",
+      "name": "Lidocaine",
+      "aka": ["lignocaine", "Xylocaine"],
+      "class": "Class IB antiarrhythmic (Na+ channel blocker, fast kinetics)",
+      "classId": "class-ib",
+      "target": "Voltage-gated cardiac Na+ channel (Nav1.5), preferentially the inactivated (and open) state, with rapid dissociation during diastole",
+      "site": "Ventricular myocardium and His-Purkinje system, especially ischemic/depolarized tissue; ineffective in atrium",
+      "moa": "Binds inactivated Na+ channels and dissociates rapidly during diastole, so in normally polarized tissue at normal rates it produces almost no block. In ischemic or depolarized tissue the membrane never fully repolarizes, channels dwell in the inactivated state, and drug remains bound — giving selective conduction slowing and suppression of ectopic ventricular automaticity where the arrhythmia lives. It also shortens phase 3 by blocking the small late/window Na+ current, decreasing action potential duration.",
+      "effects": {
+        "apd": -2,
+        "qtInterval": -1,
+        "automaticity": -2,
+        "qrsDuration": 0
+      },
+      "effectNotes": "Essentially no hemodynamic or ECG effect on healthy myocardium at therapeutic levels — its action is unmasked by ischemia and by fast rates (use-dependence), which is why it is the classic agent for post-MI ventricular arrhythmias but useless for atrial fibrillation.",
+      "uses": [
+        "Acute ventricular tachycardia and ventricular fibrillation (alternative to amiodarone in ACLS)",
+        "Ventricular arrhythmias complicating acute ischemia/MI or cardiac surgery",
+        "Digoxin-induced ventricular arrhythmias",
+        "(Non-cardiac) local/regional anesthesia"
+      ],
+      "adverse": [
+        "CNS toxicity — buzzword: perioral numbness, tinnitus, lightheadedness, tremor, agitation progressing to seizures",
+        "Confusion and slurred speech in the elderly or with hepatic impairment/low cardiac output (reduced clearance)",
+        "High-dose cardiovascular depression, sinus arrest, and hypotension",
+        "Least cardiotoxic of the class I agents overall"
+      ],
+      "contra": [
+        "Severe hepatic dysfunction or low cardiac output (accumulation) — reduce dose",
+        "High-grade AV block without a pacemaker",
+        "Not useful for supraventricular arrhythmias"
+      ],
+      "pearls": [
+        "Class IB mnemonic: 'I'd Buy Lidy's Mexican Tacos' — Lidocaine, Mexiletine, (Tocainide); phenytoin behaves like IB",
+        "'IB is Best post-MI' — class IB preferentially targets ischemic/depolarized ventricular tissue",
+        "IV only — extensive first-pass hepatic metabolism makes oral lidocaine useless (mexiletine is the oral analog)",
+        "Class IB is the only class I subgroup that DECREASES action potential duration",
+        "Effect is state-dependent: strongest in ischemic, depolarized, or rapidly firing tissue — the pharmacologic definition of 'targeting the arrhythmogenic substrate'"
+      ],
+      "electrolytes": "No direct electrolyte effect; hyperkalemia depolarizes myocytes and markedly potentiates lidocaine's Na+ channel block.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics)",
+        "Katzung Basic & Clinical Pharmacology, Agents Used in Cardiac Arrhythmias (modulated receptor hypothesis, Hondeghem & Katzung)",
+        "https://ascpt.onlinelibrary.wiley.com/doi/full/10.1111/cts.13650"
+      ]
+    },
+    {
+      "id": "mexiletine",
+      "name": "Mexiletine",
+      "aka": ["Mexitil"],
+      "class": "Class IB antiarrhythmic (Na+ channel blocker, fast kinetics)",
+      "classId": "class-ib",
+      "target": "Voltage-gated Na+ channel (Nav1.5 in heart; also skeletal muscle Nav1.4 and neuronal channels), inactivated-state block with rapid dissociation",
+      "site": "Ventricular myocardium and His-Purkinje system; skeletal muscle and peripheral nerve for non-cardiac uses",
+      "moa": "Orally bioavailable structural analog of lidocaine with the same inactivated-state, fast-off Na+ channel kinetics. Suppresses ventricular ectopy and shortens action potential duration, with negligible effect on normal atrial or nodal tissue.",
+      "effects": {
+        "apd": -2,
+        "qtInterval": -1,
+        "automaticity": -2
+      },
+      "effectNotes": "Behaves like oral lidocaine — minimal hemodynamic impact and minimal QRS change, with APD/QT shortening that is therapeutically useful in the sodium-channel form of long QT syndrome (LQT3).",
+      "uses": [
+        "Chronic suppression of ventricular arrhythmias (often adjunct to amiodarone or an ICD)",
+        "Long QT syndrome type 3 (gain-of-function SCN5A) — shortens QT",
+        "Myotonia (myotonic dystrophy, non-dystrophic myotonias)",
+        "Neuropathic pain (off-label)"
+      ],
+      "adverse": [
+        "GI intolerance — nausea, vomiting, dyspepsia (dose-limiting; take with food)",
+        "Tremor, dizziness, ataxia, blurred vision (CNS, like lidocaine)",
+        "Rarely: hepatitis, blood dyscrasias, drug rash with eosinophilia"
+      ],
+      "contra": [
+        "Cardiogenic shock; high-grade AV block without pacing",
+        "Post-MI routine suppression of asymptomatic PVCs (class I mortality signal)"
+      ],
+      "pearls": [
+        "Think mexiletine when a vignette has an oral drug for ventricular arrhythmias plus GI upset and tremor",
+        "The LQT3 connection is high yield: LQT3 = persistent late Na+ current, so a Na+ channel blocker shortens the QT",
+        "Same class IB electrophysiology as lidocaine but orally active (lidocaine has near-complete first-pass metabolism)"
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics)",
+        "Katzung Basic & Clinical Pharmacology, Agents Used in Cardiac Arrhythmias"
+      ]
+    },
+    {
+      "id": "phenytoin-antiarrhythmic",
+      "name": "Phenytoin (antiarrhythmic use)",
+      "aka": ["diphenylhydantoin"],
+      "class": "Class IB-like antiarrhythmic (Na+ channel blocker, fast kinetics)",
+      "classId": "class-ib",
+      "target": "Voltage-gated Na+ channel, inactivated-state block with rapid dissociation",
+      "site": "Ventricular myocardium and His-Purkinje system; also suppresses digoxin-enhanced ventricular automaticity",
+      "moa": "Blocks inactivated Na+ channels with class IB kinetics, suppressing ectopic ventricular automaticity and delayed afterdepolarizations without markedly slowing conduction.",
+      "effects": {
+        "apd": -1,
+        "automaticity": -2
+      },
+      "effectNotes": "Suppresses triggered ventricular ectopy — historically favored for digoxin-toxic arrhythmias because it suppresses ventricular automaticity without further depressing AV conduction.",
+      "uses": [
+        "Digoxin-induced ventricular arrhythmias (historical/adjunct; digoxin immune Fab is definitive therapy)",
+        "(Primary use) seizure disorders"
+      ],
+      "adverse": [
+        "Hypotension and bradyasystole with rapid IV infusion (propylene glycol diluent) — use fosphenytoin",
+        "Nystagmus, ataxia, diplopia (dose-related CNS)",
+        "Gingival hyperplasia, hirsutism, megaloblastic anemia (folate), SJS/TEN, teratogenicity (fetal hydantoin syndrome)",
+        "CYP450 inducer — many drug interactions"
+      ],
+      "contra": [
+        "Sinus bradycardia, sinoatrial block, or second/third-degree AV block (IV formulation)",
+        "Zero-order kinetics at therapeutic doses — small dose increases can cause toxicity"
+      ],
+      "pearls": [
+        "The classic Step 1 association is phenytoin (or lidocaine) for digoxin-induced ventricular arrhythmias",
+        "Grouped with class IB because it shares inactivated-state, fast-dissociation Na+ channel kinetics"
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular and Neurology Pharmacology",
+        "Katzung Basic & Clinical Pharmacology, Agents Used in Cardiac Arrhythmias"
+      ]
+    },
+    {
+      "id": "flecainide",
+      "name": "Flecainide",
+      "aka": ["Tambocor"],
+      "class": "Class IC antiarrhythmic (Na+ channel blocker, slow kinetics)",
+      "classId": "class-ic",
+      "target": "Voltage-gated cardiac Na+ channel (Nav1.5), open-state block with very slow dissociation kinetics; also blocks the cardiac ryanodine receptor (RyR2) and IKr weakly",
+      "site": "Atrial and ventricular myocardium, His-Purkinje system, accessory pathways",
+      "moa": "Binds open Na+ channels and dissociates very slowly, so block accumulates beat-to-beat and becomes progressively more profound at faster heart rates (marked use/frequency dependence). This produces the greatest depression of phase 0 upstroke velocity of any class I drug — dramatic QRS widening and conduction slowing — with essentially no effect on action potential duration.",
+      "effects": {
+        "qrsDuration": 3,
+        "prInterval": 1,
+        "conductionAV": -1,
+        "automaticity": -2,
+        "contractility": -1,
+        "apd": 0
+      },
+      "effectNotes": "Profound, rate-dependent conduction slowing with no repolarization change — safe in structurally normal hearts, but in scarred or ischemic myocardium the same slowing creates unidirectional block and reentrant circuits, converting a suppressed PVC into lethal ventricular tachycardia.",
+      "uses": [
+        "Maintenance of sinus rhythm in paroxysmal atrial fibrillation/flutter in patients with STRUCTURALLY NORMAL hearts",
+        "'Pill-in-the-pocket' cardioversion of paroxysmal AF (always with an AV nodal blocker on board)",
+        "SVT including AVNRT and AVRT",
+        "Catecholaminergic polymorphic VT (RyR2 stabilization) — specialist use"
+      ],
+      "adverse": [
+        "PROARRHYTHMIA — incessant, drug-refractory ventricular tachycardia in structural heart disease (the CAST lesson)",
+        "Conversion of atrial fibrillation to slow atrial flutter with 1:1 AV conduction and a wide QRS — can look like VT",
+        "Excessive QRS widening, bradycardia, sinus node dysfunction",
+        "Dizziness, visual disturbance/blurred vision, headache (flecainide's CNS-visual profile; the metallic/bitter taste buzzword belongs to PROPAFENONE)",
+        "Negative inotropy — may precipitate heart failure"
+      ],
+      "contra": [
+        "Prior myocardial infarction, coronary artery disease, or any structural heart disease (ABSOLUTE)",
+        "Heart failure or reduced ejection fraction",
+        "Atrial flutter without concomitant AV nodal blockade",
+        "Brugada syndrome (flecainide unmasks/provokes it)",
+        "Pre-existing bundle branch block or bifascicular block"
+      ],
+      "pearls": [
+        "Class IC mnemonic: 'Can I have Fries, Please' — Flecainide, Propafenone",
+        "CAST trial (Cardiac Arrhythmia Suppression Trial): encainide/flecainide suppressed PVCs after MI but roughly doubled to tripled mortality vs placebo — the landmark example of a surrogate endpoint (PVC suppression) diverging from a mortality endpoint",
+        "Class IC = most QRS widening, no QT/APD effect; class IA = QRS and QT; class IB = neither (shortens APD)",
+        "Use-dependence is greatest for IC (slow off-rate) > IA (intermediate) > IB (fast off-rate) — the mnemonic is that IC block 'stays put'",
+        "Flecainide/procainamide challenge unmasks the type 1 Brugada ECG pattern"
+      ],
+      "electrolytes": "No direct electrolyte effect; hyperkalemia potentiates Na+ channel block and can precipitate marked QRS widening.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics)",
+        "CAST — Echt DS et al., NEJM 1991 (mortality with flecainide/encainide post-MI)",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11815794/"
+      ]
+    },
+    {
+      "id": "propafenone",
+      "name": "Propafenone",
+      "aka": ["Rythmol"],
+      "class": "Class IC antiarrhythmic (Na+ channel blocker, slow kinetics) with beta-blocking activity",
+      "classId": "class-ic",
+      "target": "Voltage-gated cardiac Na+ channel (Nav1.5), open-state block with slow dissociation; additional weak beta-1/beta-2 adrenergic and L-type Ca2+ channel blockade",
+      "site": "Atrial and ventricular myocardium, His-Purkinje system, accessory pathways; beta receptors",
+      "moa": "Same slow-off, use-dependent Na+ channel blockade as flecainide, producing marked conduction slowing and QRS widening, plus intrinsic beta-adrenergic blockade that adds rate slowing and negative inotropy.",
+      "effects": {
+        "qrsDuration": 2,
+        "prInterval": 1,
+        "conductionAV": -1,
+        "hr": -1,
+        "contractility": -1,
+        "automaticity": -2
+      },
+      "effectNotes": "Behaves like flecainide plus a beta blocker — slightly more bradycardia and bronchospasm risk, with the same structural-heart-disease proarrhythmia prohibition.",
+      "uses": [
+        "Maintenance of sinus rhythm in atrial fibrillation/flutter in structurally normal hearts",
+        "'Pill-in-the-pocket' AF cardioversion (with an AV nodal blocker)",
+        "Supraventricular tachycardias including AVRT"
+      ],
+      "adverse": [
+        "Metallic or bitter taste — buzzword distinguishing propafenone from flecainide",
+        "Bronchospasm (beta-blocking activity) — caution in asthma",
+        "Proarrhythmia / incessant VT in structural heart disease",
+        "Bradycardia, AV block, heart failure exacerbation",
+        "Dizziness, constipation, nausea"
+      ],
+      "contra": [
+        "Structural heart disease, prior MI, coronary artery disease, heart failure (ABSOLUTE)",
+        "Asthma / reactive airway disease (beta blockade)",
+        "Sinus node dysfunction or high-grade AV block without pacing",
+        "Brugada syndrome"
+      ],
+      "pearls": [
+        "Propafenone = flecainide + beta blockade; the metallic taste and bronchospasm are the discriminating clues",
+        "Both IC agents are safe only in a structurally normal heart — a vignette mentioning prior MI, low EF, or LVH should push you away from IC drugs",
+        "Metabolized by CYP2D6 — poor metabolizers get exaggerated effects"
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics)",
+        "Katzung Basic & Clinical Pharmacology, Agents Used in Cardiac Arrhythmias"
+      ]
+    },
+    {
+      "id": "beta-blockers-class-ii",
+      "name": "Beta blockers (class II antiarrhythmics)",
+      "aka": ["metoprolol", "atenolol", "propranolol", "bisoprolol", "carvedilol", "nadolol"],
+      "class": "Class II antiarrhythmic (beta-adrenergic receptor antagonists)",
+      "classId": "class-ii",
+      "target": "Beta-1 adrenergic receptors (Gs-coupled) on SA node, AV node, and myocardium; nonselective agents also block beta-2",
+      "site": "SA node and AV node primarily (slow-response tissue); ventricular myocardium; juxtaglomerular cells",
+      "moa": "Blockade of beta-1 receptors reduces Gs-mediated cAMP and PKA activity, decreasing the funny current (If) and L-type Ca2+ current in nodal cells. This slows phase 4 spontaneous depolarization in the SA node (lower rate) and slows phase 0 upstroke and prolongs refractoriness in the AV node (longer PR), while reducing contractility and myocardial oxygen demand.",
+      "effects": {
+        "hr": -2,
+        "conductionAV": -2,
+        "prInterval": 2,
+        "automaticity": -2,
+        "contractility": -2,
+        "co": -1,
+        "map": -1,
+        "myocardialO2Demand": -2,
+        "reninActivity": -2,
+        "serumK": 1
+      },
+      "effectNotes": "The AV node is the main antiarrhythmic target — beta blockade controls the ventricular rate in AF/flutter and terminates AV-nodal-dependent SVT, while chronically reducing sudden cardiac death after MI and in HFrEF; nonselective agents also impair beta-2-mediated cellular K+ uptake, mildly raising serum K+.",
+      "uses": [
+        "Rate control in atrial fibrillation and atrial flutter",
+        "Termination and prevention of AV-nodal-dependent SVT (AVNRT, AVRT)",
+        "Post-MI secondary prevention and HFrEF (metoprolol succinate, carvedilol, bisoprolol) — reduce sudden cardiac death",
+        "Ventricular arrhythmias driven by catecholamines; long QT syndrome types 1 and 2; catecholaminergic polymorphic VT",
+        "Rate control in thyroid storm (propranolol also blocks peripheral T4-to-T3 conversion)"
+      ],
+      "adverse": [
+        "Bradycardia, AV block, hypotension",
+        "Bronchospasm (nonselective agents in asthma/COPD)",
+        "Fatigue, sexual dysfunction, sleep disturbance/nightmares (lipophilic agents such as propranolol)",
+        "Masking of hypoglycemia symptoms except sweating; impaired glycogenolysis in diabetics",
+        "Rebound tachycardia/hypertension and angina with abrupt withdrawal (receptor upregulation)",
+        "May worsen decompensated heart failure if started or up-titrated acutely"
+      ],
+      "contra": [
+        "Decompensated heart failure, cardiogenic shock",
+        "Second/third-degree AV block or severe sinus bradycardia without pacing",
+        "Severe reactive airway disease (nonselective agents)",
+        "Cocaine-associated chest pain (classic teaching: risk of unopposed alpha vasoconstriction)",
+        "Pheochromocytoma before adequate alpha blockade — unopposed alpha-1 vasoconstriction precipitates hypertensive crisis ('alpha Ahead, beta Behind')",
+        "Atrial fibrillation with WPW pre-excitation (may accelerate accessory pathway conduction)",
+        "Combination with IV verapamil/diltiazem (profound bradycardia and AV block)"
+      ],
+      "pearls": [
+        "Class II drugs work on SLOW-response tissue — the effect is on phase 4 (SA node) and phase 0/refractoriness (AV node), not on the ventricular phase 0",
+        "Beta blockers are the only antiarrhythmic class with a clear ALL-CAUSE mortality benefit post-MI; amiodarone reduced arrhythmic/sudden death post-MI without an all-cause mortality benefit (EMIAT, CAMIAT) and was completely NEUTRAL versus placebo — including for sudden death — in heart failure (SCD-HeFT, where only the ICD reduced mortality); class I agents increase mortality (CAST)",
+        "Beta blocker overdose: bradycardia, hypotension, hypoglycemia — treat with glucagon (bypasses the beta receptor to raise cAMP)",
+        "Esmolol is the ultra-short-acting IV option; sotalol is technically a class III drug that is also a nonselective beta blocker",
+        "'Beta blockers are the first-line rate-control drug in AF' — for a patient with reactive airway disease, use diltiazem instead"
+      ],
+      "electrolytes": "Nonselective beta blockade impairs beta-2-mediated Na+/K+-ATPase-driven K+ uptake into cells, mildly raising serum K+; also blunts renin release, lowering aldosterone and mildly favoring K+ retention.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics, beta blockers)",
+        "Costanzo Physiology — Cardiac Electrophysiology",
+        "Katzung Basic & Clinical Pharmacology, Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "esmolol",
+      "name": "Esmolol",
+      "aka": ["Brevibloc"],
+      "class": "Class II antiarrhythmic (ultra-short-acting cardioselective beta-1 blocker)",
+      "classId": "class-ii",
+      "target": "Beta-1 adrenergic receptor (selective)",
+      "site": "SA node and AV node; ventricular myocardium",
+      "moa": "Selective beta-1 blockade with an ester linkage that is hydrolyzed by red blood cell esterases, giving an elimination half-life of roughly 9 minutes and offset within minutes of stopping the infusion.",
+      "effects": {
+        "hr": -2,
+        "conductionAV": -2,
+        "prInterval": 2,
+        "contractility": -2,
+        "map": -1,
+        "myocardialO2Demand": -2,
+        "automaticity": -2
+      },
+      "effectNotes": "Identical electrophysiology to other beta blockers but fully titratable — used when beta blockade is desired in a patient in whom it may not be tolerated, since effects dissipate within minutes of stopping the drip.",
+      "uses": [
+        "Acute rate control of atrial fibrillation/flutter and SVT in unstable or perioperative patients",
+        "Intraoperative and periprocedural tachycardia/hypertension",
+        "Aortic dissection (with a vasodilator, after beta blockade)",
+        "Thyroid storm"
+      ],
+      "adverse": [
+        "Hypotension (most common — dose-related)",
+        "Bradycardia and AV block",
+        "Bronchospasm at high doses (beta-1 selectivity is lost as dose increases)",
+        "Infusion-site reactions"
+      ],
+      "contra": [
+        "Decompensated heart failure, cardiogenic shock",
+        "Severe bradycardia or high-grade AV block",
+        "AF with WPW pre-excitation"
+      ],
+      "pearls": [
+        "Metabolized by RBC esterases (not liver or kidney) — safe in hepatic and renal failure",
+        "Half-life about 9 minutes: the 'test-dose' beta blocker for patients with borderline hemodynamics or reactive airway disease"
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology",
+        "Katzung Basic & Clinical Pharmacology, Adrenoceptor Antagonist Drugs"
+      ]
+    },
+    {
+      "id": "amiodarone",
+      "name": "Amiodarone",
+      "aka": ["Cordarone", "Nexterone", "Pacerone"],
+      "class": "Class III antiarrhythmic (K+ channel blocker) with class I, II, and IV activity",
+      "classId": "class-iii",
+      "target": "Rapid delayed rectifier K+ channel (IKr/hERG) and other K+ currents; also inactivated-state Na+ channels, L-type Ca2+ channels, and non-competitive alpha- and beta-adrenergic receptor antagonism",
+      "site": "Atrial, ventricular, and nodal tissue; accessory pathways; vascular smooth muscle",
+      "moa": "Blocks K+ channels to prolong phase 3 repolarization, action potential duration, and effective refractory period in all cardiac tissue (class III). It simultaneously blocks Na+ channels (class I), beta receptors non-competitively (class II), and L-type Ca2+ channels (class IV), making it the only agent with all four Vaughan-Williams actions. Because repolarization is prolonged relatively uniformly across the myocardium, the QT lengthens substantially yet torsades is uncommon (<1%).",
+      "effects": {
+        "apd": 3,
+        "qtInterval": 3,
+        "hr": -2,
+        "conductionAV": -2,
+        "prInterval": 2,
+        "qrsDuration": 1,
+        "automaticity": -2,
+        "contractility": -1,
+        "svr": -1,
+        "map": -1
+      },
+      "effectNotes": "Broadly suppressive across all tissue with marked QT prolongation but low torsades risk; IV loading causes hypotension and bradycardia (alpha blockade, negative inotropy, and the polysorbate 80 vehicle), while chronic oral therapy takes weeks to load and washes out over months given a half-life of roughly 40-60 days.",
+      "uses": [
+        "Ventricular tachycardia and ventricular fibrillation — first-line antiarrhythmic in ACLS for shock-refractory VF/pulseless VT",
+        "Maintenance of sinus rhythm in atrial fibrillation, including in patients with heart failure or structural heart disease (the safest choice there)",
+        "Rate control in AF when other agents fail",
+        "Prevention of recurrent VT in patients with an ICD"
+      ],
+      "adverse": [
+        "PULMONARY: interstitial pneumonitis progressing to pulmonary fibrosis — the most feared toxicity",
+        "THYROID: hypothyroidism (most common) or amiodarone-induced thyrotoxicosis — the molecule is roughly 37% iodine by weight and also inhibits peripheral 5'-deiodinase (T4-to-T3 conversion)",
+        "HEPATIC: transaminase elevation in up to a quarter of patients; rarely hepatitis and cirrhosis",
+        "OCULAR: corneal microdeposits in a whorl/vortex pattern (near-universal, usually asymptomatic, halos around lights); rare optic neuropathy",
+        "DERMATOLOGIC: blue-gray skin discoloration in sun-exposed areas ('blue man syndrome') and photosensitivity",
+        "NEUROLOGIC: peripheral neuropathy, ataxia, tremor",
+        "CARDIAC: sinus bradycardia, AV block, QT prolongation (torsades uncommon)",
+        "DRUG INTERACTIONS: CYP450 and P-glycoprotein inhibitor — raises warfarin (bleeding), digoxin (toxicity), and statin levels"
+      ],
+      "contra": [
+        "Severe sinus node dysfunction or second/third-degree AV block without a pacemaker",
+        "Atrial fibrillation with WPW pre-excitation — IV amiodarone is classified as potentially HARMFUL here (it can accelerate the ventricular response over the accessory pathway); use procainamide, ibutilide, or synchronized cardioversion",
+        "Iodine hypersensitivity; pre-existing severe pulmonary disease (relative)",
+        "Pregnancy (fetal thyroid dysfunction)",
+        "Caution with warfarin, digoxin, simvastatin, and other QT-prolonging agents"
+      ],
+      "pearls": [
+        "Class III mnemonic: 'AIDS' — Amiodarone, Ibutilide, Dofetilide, Sotalol",
+        "Amiodarone has ALL FOUR class effects (I, II, III, IV) — a classic single-best-answer stem",
+        "Required monitoring before and during therapy: PFTs with DLCO and chest X-ray (pulmonary), LFTs (hepatic), TSH/free T4 (thyroid), plus ECG and a baseline eye exam; LFTs and TFTs are typically rechecked about every 6 months",
+        "Extremely lipophilic with a huge volume of distribution and a half-life measured in weeks — toxicity and drug interactions persist for months after stopping",
+        "Long QT WITHOUT torsades is the amiodarone signature (homogeneous prolongation of repolarization plus concomitant Ca2+ and Na+ channel block)",
+        "Dronedarone is the de-iodinated analog with less organ toxicity but is CONTRAINDICATED in decompensated heart failure and permanent AF (increased mortality)",
+        "Vignette clue: patient on a heart-rhythm drug with new dyspnea and a restrictive pattern on PFTs, or a slate-gray face"
+      ],
+      "electrolytes": "No direct electrolyte effect, but correct hypokalemia and hypomagnesemia before use; thyroid dysfunction alters overall metabolic state.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics)",
+        "https://www.medsafe.govt.nz/profs/puarticles/December2013Amiodarone.htm",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8918574/",
+        "NASPE/HRS amiodarone monitoring guideline; Katzung Basic & Clinical Pharmacology"
+      ]
+    },
+    {
+      "id": "sotalol",
+      "name": "Sotalol",
+      "aka": ["Betapace", "Sotylize"],
+      "class": "Class III antiarrhythmic (K+ channel blocker) with nonselective beta-blocking activity",
+      "classId": "class-iii",
+      "target": "Rapid delayed rectifier K+ channel (IKr/hERG); nonselective beta-1 and beta-2 adrenergic receptors",
+      "site": "Atrial and ventricular myocardium (K+ blockade); SA and AV nodes (beta blockade)",
+      "moa": "The d,l-racemate blocks IKr, prolonging phase 3 repolarization, action potential duration, refractory period, and QT, while nonselective beta blockade slows sinus rate and AV nodal conduction. Its class III effect shows reverse use-dependence — repolarization is prolonged MORE at slow heart rates, which is exactly when torsades is most likely.",
+      "effects": {
+        "apd": 2,
+        "qtInterval": 3,
+        "hr": -2,
+        "conductionAV": -2,
+        "prInterval": 1,
+        "automaticity": -2,
+        "contractility": -1,
+        "map": -1
+      },
+      "effectNotes": "Combines rate control and rhythm control in one drug, but QT prolongation is dose- and level-dependent, so it must be started in hospital with ECG monitoring and dose-adjusted for renal function.",
+      "uses": [
+        "Maintenance of sinus rhythm in atrial fibrillation/flutter",
+        "Ventricular tachycardia, including recurrent VT in ICD patients",
+        "Supraventricular tachycardia"
+      ],
+      "adverse": [
+        "Torsades de pointes — dose-dependent and the reason for mandatory inpatient initiation with QT monitoring",
+        "Bradycardia and AV block",
+        "Beta-blocker effects: fatigue, bronchospasm, hypotension, masked hypoglycemia",
+        "Heart failure exacerbation"
+      ],
+      "contra": [
+        "Baseline QTc >450 ms, congenital long QT, or prior torsades",
+        "Creatinine clearance below about 40 mL/min (renally cleared — accumulates)",
+        "Hypokalemia or hypomagnesemia (correct first)",
+        "Severe asthma; decompensated heart failure; sick sinus syndrome or high-grade AV block without pacing"
+      ],
+      "pearls": [
+        "Sotalol is the class III drug that is also a beta blocker (and it is the l-isomer that carries most of the beta blockade)",
+        "Renally eliminated — a rise in creatinine is a classic setup for sotalol-induced torsades",
+        "Reverse use-dependence explains why bradycardia and pauses precipitate torsades with class III agents, whereas class IC agents get MORE potent with tachycardia",
+        "Compare: amiodarone prolongs QT but rarely causes torsades; sotalol and dofetilide prolong QT and commonly do"
+      ],
+      "electrolytes": "No direct electrolyte effect; hypokalemia and hypomagnesemia sharply increase torsades risk and must be corrected before and during therapy.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (antiarrhythmics)",
+        "Katzung Basic & Clinical Pharmacology, Agents Used in Cardiac Arrhythmias"
+      ]
+    },
+    {
+      "id": "ibutilide",
+      "name": "Ibutilide",
+      "aka": ["Corvert"],
+      "class": "Class III antiarrhythmic (K+ channel blocker; IV only)",
+      "classId": "class-iii",
+      "target": "Rapid delayed rectifier K+ channel (IKr/hERG) blockade; also activates a slow inward Na+ current during repolarization",
+      "site": "Atrial myocardium primarily; ventricular myocardium (QT effect)",
+      "moa": "A methanesulfonanilide that potently blocks IKr and additionally enhances a slow inward sodium current active during plateau/early repolarization. Both actions prolong action potential duration and refractoriness, terminating atrial reentry.",
+      "effects": {
+        "apd": 2,
+        "qtInterval": 3,
+        "automaticity": -1
+      },
+      "effectNotes": "Given as a short IV infusion purely for acute chemical cardioversion of atrial fibrillation/flutter — minimal hemodynamic effect, but QT prolongation peaks early and patients require continuous ECG monitoring for at least 4 hours afterward.",
+      "uses": [
+        "Acute pharmacologic conversion of recent-onset atrial fibrillation or atrial flutter to sinus rhythm (more effective for flutter)",
+        "Facilitation of electrical cardioversion when initial shocks fail"
+      ],
+      "adverse": [
+        "Torsades de pointes / polymorphic VT in roughly 3-8% of patients — the defining risk",
+        "Sustained and nonsustained monomorphic VT",
+        "Hypotension, bradycardia, AV block (less prominent than the proarrhythmia)",
+        "Headache, nausea"
+      ],
+      "contra": [
+        "Baseline QTc prolongation, prior torsades, or concurrent QT-prolonging drugs",
+        "Hypokalemia or hypomagnesemia (correct before administration)",
+        "Severe LV dysfunction (higher proarrhythmia risk)",
+        "No oral formulation exists"
+      ],
+      "pearls": [
+        "Ibutilide's dual mechanism — IKr blockade PLUS augmentation of a slow inward Na+ current — is thought to account for its comparatively high torsades rate",
+        "Mandatory: continuous telemetry with defibrillator availability for at least 4 hours after the infusion, or until QTc returns to baseline",
+        "Contrast with dofetilide, which is a pure oral IKr blocker with no Na+ current effect"
+      ],
+      "electrolytes": "No direct electrolyte effect; K+ and Mg2+ must be normalized before dosing to reduce torsades risk.",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK526021/",
+        "https://www.ahajournals.org/doi/10.1161/01.cir.91.6.1799",
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology"
+      ]
+    },
+    {
+      "id": "dofetilide",
+      "name": "Dofetilide",
+      "aka": ["Tikosyn"],
+      "class": "Class III antiarrhythmic (pure/selective K+ channel blocker)",
+      "classId": "class-iii",
+      "target": "Rapid delayed rectifier K+ channel (IKr/hERG) — selective, with no effect on Na+ or Ca2+ currents or adrenergic receptors",
+      "site": "Atrial and ventricular myocardium",
+      "moa": "Selectively blocks IKr, prolonging phase 3 repolarization, action potential duration, and effective refractory period without slowing conduction. Because there is no Na+ channel, Ca2+ channel, or beta-blocking action, the QRS and heart rate are unchanged and only the QT lengthens.",
+      "effects": {
+        "apd": 2,
+        "qtInterval": 3
+      },
+      "effectNotes": "The 'purest' class III agent — no negative inotropy or rate slowing, which makes it usable in heart failure, but the entire safety burden falls on QT monitoring and renal dosing.",
+      "uses": [
+        "Conversion and maintenance of sinus rhythm in atrial fibrillation and atrial flutter",
+        "Rhythm control in patients with heart failure or reduced ejection fraction (no negative inotropy)"
+      ],
+      "adverse": [
+        "Torsades de pointes — dose- and concentration-dependent",
+        "Headache, dizziness, chest pain",
+        "No hemodynamic depression (a relative advantage)"
+      ],
+      "contra": [
+        "Baseline QTc >440 ms (or >500 ms with a conduction abnormality)",
+        "Creatinine clearance below 20 mL/min (renally eliminated)",
+        "Hypokalemia or hypomagnesemia",
+        "Concurrent cimetidine, verapamil, ketoconazole, trimethoprim, hydrochlorothiazide, prochlorperazine, or megestrol (raise dofetilide levels)"
+      ],
+      "pearls": [
+        "Mandatory 3-day inpatient initiation with continuous ECG monitoring and dose adjustment by CrCl and QTc — one of the few drugs with an FDA-restricted in-hospital start requirement",
+        "'Pure' IKr blocker: no effect on heart rate, QRS, blood pressure, or contractility — only the QT changes",
+        "Amiodarone and dofetilide are the rhythm-control options that are acceptable in HFrEF"
+      ],
+      "electrolytes": "No direct electrolyte effect; hypokalemia and hypomagnesemia must be corrected because they synergize with IKr blockade to cause torsades.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology",
+        "https://www.sciencedirect.com/science/article/pii/S0002870300532499",
+        "Katzung Basic & Clinical Pharmacology, Agents Used in Cardiac Arrhythmias"
+      ]
+    },
+    {
+      "id": "verapamil",
+      "name": "Verapamil",
+      "aka": ["Calan", "Isoptin"],
+      "class": "Class IV antiarrhythmic (non-dihydropyridine L-type Ca2+ channel blocker, phenylalkylamine)",
+      "classId": "class-iv",
+      "target": "L-type voltage-gated Ca2+ channel (Cav1.2), preferentially in the open/inactivated state (use-dependent block); cardiac-selective relative to vascular smooth muscle",
+      "site": "SA node and AV node (slow-response tissue), ventricular myocardium, vascular smooth muscle",
+      "moa": "Blocks L-type Ca2+ channels that carry the phase 0 upstroke of SA and AV nodal action potentials, slowing nodal conduction velocity and markedly prolonging AV nodal refractoriness (PR prolongation). Reduced Ca2+ entry into working myocardium decreases contractility, and vascular smooth muscle blockade reduces systemic vascular resistance.",
+      "effects": {
+        "conductionAV": -3,
+        "prInterval": 2,
+        "hr": -1,
+        "automaticity": -2,
+        "contractility": -2,
+        "co": -1,
+        "svr": -2,
+        "map": -2,
+        "myocardialO2Demand": -2
+      },
+      "effectNotes": "The strongest AV nodal blocker of the calcium channel blockers — it terminates AV-nodal-dependent SVT and controls the ventricular rate in AF, at the cost of the most negative inotropy and the most AV block of the class.",
+      "uses": [
+        "Termination of AVNRT/AVRT and rate control in atrial fibrillation/flutter",
+        "Hypertension and stable/vasospastic angina",
+        "Obstructive hypertrophic cardiomyopathy (rate and gradient control)",
+        "Cluster headache prophylaxis"
+      ],
+      "adverse": [
+        "Constipation — buzzword, most characteristic of verapamil (smooth muscle relaxation in the gut)",
+        "Bradycardia and AV block, especially combined with beta blockers or digoxin",
+        "Heart failure exacerbation from negative inotropy",
+        "Peripheral edema, flushing, dizziness, headache",
+        "Gingival hyperplasia",
+        "Raises serum digoxin levels (P-glycoprotein inhibition)"
+      ],
+      "contra": [
+        "Heart failure with reduced ejection fraction (ABSOLUTE — negative inotropy)",
+        "Second/third-degree AV block or sick sinus syndrome without a pacemaker",
+        "Atrial fibrillation with WPW pre-excitation — AV nodal blockade shunts conduction down the accessory pathway and can cause ventricular fibrillation",
+        "Concurrent IV beta blockade (profound bradycardia/asystole)",
+        "Wide-complex tachycardia of unknown origin (may be VT — verapamil can cause hemodynamic collapse)"
+      ],
+      "pearls": [
+        "Non-dihydropyridines (verapamil, diltiazem) act on the HEART; dihydropyridines (amlodipine, nifedipine) act on VESSELS and have no antiarrhythmic role",
+        "Cardiac selectivity ranking: verapamil > diltiazem > dihydropyridines",
+        "Never give a CCB for a wide-complex tachycardia you have not identified — misdiagnosed VT treated with verapamil is a classic lethal error",
+        "Verapamil toxicity: hypotension, bradycardia, AV block, and HYPERGLYCEMIA (blocked pancreatic beta-cell Ca2+ channels impair insulin release) — treat with IV calcium, glucagon, and high-dose insulin/euglycemia therapy"
+      ],
+      "electrolytes": "No direct electrolyte effect; toxicity classically causes hyperglycemia (impaired insulin secretion) and is treated in part with IV calcium.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (calcium channel blockers, antiarrhythmics)",
+        "Costanzo Physiology — Cardiac Electrophysiology",
+        "Katzung Basic & Clinical Pharmacology, Vasodilators and Antiarrhythmics"
+      ]
+    },
+    {
+      "id": "diltiazem",
+      "name": "Diltiazem",
+      "aka": ["Cardizem", "Tiazac"],
+      "class": "Class IV antiarrhythmic (non-dihydropyridine L-type Ca2+ channel blocker, benzothiazepine)",
+      "classId": "class-iv",
+      "target": "L-type voltage-gated Ca2+ channel (Cav1.2), use-dependent block; intermediate cardiac/vascular selectivity",
+      "site": "AV node and SA node; ventricular myocardium; vascular smooth muscle",
+      "moa": "Blocks the L-type Ca2+ current that generates the nodal phase 0 upstroke, slowing AV nodal conduction and prolonging nodal refractoriness. Compared with verapamil it produces somewhat less negative inotropy and slightly less AV nodal depression, and it is relatively more vascular-selective (higher vascular-to-myocardial selectivity ratio) — but verapamil is still the more potent vasodilator in absolute terms and lowers blood pressure more.",
+      "effects": {
+        "conductionAV": -2,
+        "prInterval": 2,
+        "hr": -1,
+        "automaticity": -2,
+        "contractility": -1,
+        "svr": -1,
+        "map": -1,
+        "myocardialO2Demand": -2
+      },
+      "effectNotes": "Functionally interchangeable with verapamil for rate control but slightly better tolerated hemodynamically; still contraindicated in HFrEF and in pre-excited atrial fibrillation.",
+      "uses": [
+        "Rate control in atrial fibrillation/flutter (especially when a beta blocker is undesirable, e.g. asthma)",
+        "Termination of AVNRT/AVRT",
+        "Hypertension; stable and vasospastic (Prinzmetal) angina"
+      ],
+      "adverse": [
+        "Bradycardia and AV block",
+        "Peripheral edema, flushing, headache, dizziness",
+        "Heart failure exacerbation",
+        "Constipation (less than verapamil)",
+        "Gingival hyperplasia; CYP3A4 inhibition raising levels of statins and other substrates"
+      ],
+      "contra": [
+        "Heart failure with reduced ejection fraction",
+        "High-grade AV block or sick sinus syndrome without pacing",
+        "Atrial fibrillation with WPW pre-excitation",
+        "Combination with IV beta blockade",
+        "Hypotension / cardiogenic shock"
+      ],
+      "pearls": [
+        "Diltiazem is the preferred rate-control agent in AF for a patient with asthma or COPD who cannot take a beta blocker",
+        "Non-dihydropyridine CCBs are the class IV antiarrhythmics; dihydropyridines are not antiarrhythmic and can cause reflex tachycardia"
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology",
+        "Katzung Basic & Clinical Pharmacology, Vasodilators and Antiarrhythmics"
+      ]
+    },
+    {
+      "id": "adenosine",
+      "name": "Adenosine",
+      "aka": ["Adenocard", "Adenoscan"],
+      "class": "Miscellaneous antiarrhythmic (endogenous purine nucleoside; A1 receptor agonist)",
+      "classId": "other-antiarrhythmic",
+      "target": "A1 adenosine receptor (Gi-coupled) on SA and AV nodal cells, activating acetylcholine/adenosine-sensitive inward-rectifier K+ channels (GIRK/Kir3, carrying IKACh-IKAdo) and inhibiting adenylyl cyclase; A2A receptors mediate vasodilation",
+      "site": "AV node (primary), SA node and atrial myocardium; coronary and systemic vascular smooth muscle",
+      "moa": "A1 receptor activation liberates Gi beta-gamma subunits that open GIRK channels, producing a large outward K+ current that hyperpolarizes nodal cells and shortens the atrial action potential. Inhibition of adenylyl cyclase lowers cAMP, reducing the funny current and L-type Ca2+ current. The result is transient, profound slowing of AV nodal conduction — often with several seconds of complete AV block — which terminates any reentrant circuit that uses the AV node.",
+      "effects": {
+        "conductionAV": -3,
+        "prInterval": 3,
+        "hr": -2,
+        "automaticity": -2,
+        "svr": -1,
+        "map": -1
+      },
+      "effectNotes": "Effects are extreme but last only seconds: half-life is under 10 seconds because adenosine is taken up by erythrocytes and endothelium, so a brief period of sinus arrest/AV block is followed by rapid recovery and often reflex sinus tachycardia from the vasodilation-induced blood pressure drop.",
+      "uses": [
+        "Drug of choice to terminate paroxysmal SVT that uses the AV node (AVNRT, orthodromic AVRT) — 6 mg rapid IV push, then 12 mg if needed, each followed by a saline flush through a proximal large-bore vein",
+        "Diagnostic unmasking of atrial flutter or atrial tachycardia by transiently blocking the AV node to reveal the atrial rhythm",
+        "Pharmacologic coronary vasodilator stress testing (A2A-mediated)"
+      ],
+      "adverse": [
+        "Flushing — the most common effect (vasodilation)",
+        "Chest burning/pressure and a sense of impending doom, transient and alarming to patients",
+        "Dyspnea and bronchospasm (A1/A3-mediated) — dangerous in asthma",
+        "Transient sinus arrest, high-grade AV block, and a few seconds of 'flatline' on the monitor",
+        "Transient atrial fibrillation or ventricular ectopy after conversion",
+        "Headache, hypotension, metallic taste"
+      ],
+      "contra": [
+        "Asthma or bronchospastic lung disease (contraindicated for stress-testing use; use caution for arrhythmia use)",
+        "Second- or third-degree AV block or sick sinus syndrome without a pacemaker",
+        "Atrial fibrillation with WPW pre-excitation (may accelerate accessory pathway conduction)",
+        "Use of dipyridamole or carbamazepine (potentiation — reduce the dose)",
+        "Ineffective for atrial fibrillation/flutter as a treatment (only diagnostic)"
+      ],
+      "pearls": [
+        "Antagonized competitively by METHYLXANTHINES (theophylline, caffeine) — a coffee drinker or a patient on theophylline may need a higher dose or may not respond",
+        "Potentiated by DIPYRIDAMOLE, which blocks the equilibrative nucleoside transporter and prevents adenosine reuptake — reduce the dose",
+        "Half-life under 10 seconds: must be given as a rapid push into a proximal vein with an immediate saline flush, or it is metabolized before it reaches the heart",
+        "The transient asystole is expected — warn the patient about the flush and chest discomfort",
+        "Same receptor pathway as vagal stimulation (both open GIRK/IKACh channels), which is why carotid sinus massage and adenosine work on the same arrhythmias"
+      ],
+      "electrolytes": "No electrolyte effect; the mechanism is a transient K+ conductance increase in nodal tissue, not a change in serum electrolytes.",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK519049/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9687155/",
+        "https://www.accessdata.fda.gov/drugsatfda_docs/label/2011/019937s026lbl.pdf",
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology"
+      ]
+    },
+    {
+      "id": "magnesium-sulfate-antiarrhythmic",
+      "name": "Magnesium sulfate (IV)",
+      "aka": ["MgSO4"],
+      "class": "Miscellaneous antiarrhythmic (physiologic cation / endogenous calcium channel antagonist)",
+      "classId": "other-antiarrhythmic",
+      "target": "L-type Ca2+ channels (physiologic antagonist of Ca2+ entry) and multiple K+ channels; Na+/K+-ATPase is modulated by Mg2+ as an obligate cofactor (not blocked by it); also NMDA receptor antagonism outside the heart",
+      "site": "Ventricular myocardium (afterdepolarization suppression), AV node, vascular smooth muscle, neuromuscular junction",
+      "moa": "Acts as a physiologic calcium channel blocker, damping the L-type Ca2+ current that drives early afterdepolarizations during a prolonged plateau. Suppressing EADs prevents the triggered beats that initiate torsades de pointes, which is why magnesium terminates torsades even when the serum magnesium level is normal and even though it does not shorten the QT interval.",
+      "effects": {
+        "serumMg": 3,
+        "automaticity": -2,
+        "conductionAV": -1,
+        "svr": -1,
+        "map": -1
+      },
+      "effectNotes": "Abolishes the triggered activity that initiates torsades without shortening the QT — so it stops the arrhythmia but does not correct the underlying repolarization abnormality, which still requires removing the offending drug, repleting K+, and often overdrive pacing or isoproterenol.",
+      "uses": [
+        "FIRST-LINE treatment for torsades de pointes (with or without hypomagnesemia)",
+        "Refractory ventricular fibrillation/tachycardia associated with hypomagnesemia",
+        "Digoxin-toxic arrhythmias (adjunct, especially with hypomagnesemia)",
+        "Severe/refractory asthma exacerbation; eclampsia seizure prophylaxis and treatment"
+      ],
+      "adverse": [
+        "Hypermagnesemia: loss of deep tendon reflexes (earliest sign), then respiratory depression, then cardiac arrest as levels rise",
+        "Flushing, warmth, hypotension with rapid infusion",
+        "Bradycardia and AV block at high levels",
+        "Nausea, somnolence, diplopia"
+      ],
+      "contra": [
+        "Significant renal failure (magnesium is renally cleared — accumulates)",
+        "Myasthenia gravis (worsens neuromuscular blockade)",
+        "High-grade AV block or severe bradycardia",
+        "Monitor deep tendon reflexes during infusion; antidote is IV calcium gluconate"
+      ],
+      "pearls": [
+        "Torsades algorithm: IV magnesium first, correct K+ and Mg2+, stop the offending QT-prolonging drug, then increase heart rate (overdrive pacing or isoproterenol) because class III proarrhythmia is bradycardia-dependent (reverse use-dependence)",
+        "Magnesium works in torsades even when the serum Mg2+ is normal",
+        "Loss of deep tendon reflexes is the classic first sign of magnesium toxicity — reverse with calcium gluconate"
+      ],
+      "electrolytes": "Raises serum Mg2+; magnesium repletion is also required for effective potassium repletion (hypomagnesemia causes renal K+ wasting via unblocked ROMK channels), and prolonged infusions can lower serum Ca2+.",
+      "sources": [
+        "AHA ACLS 2020 guidelines — torsades de pointes management",
+        "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10948600/",
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology"
+      ]
+    },
+    {
+      "id": "atropine",
+      "name": "Atropine",
+      "aka": ["atropine sulfate"],
+      "class": "Miscellaneous antiarrhythmic (antimuscarinic / vagolytic)",
+      "classId": "other-antiarrhythmic",
+      "target": "Muscarinic acetylcholine receptors — cardiac effects via M2 (Gi-coupled) receptors on SA and AV nodal cells",
+      "site": "SA node and AV node (both densely vagally innervated); AV nodal conduction is vagally modulated, the infranodal His-Purkinje system is not",
+      "moa": "Competitively antagonizes acetylcholine at M2 receptors, removing vagal Gi-mediated inhibition. Loss of GIRK/IKACh activation and restoration of cAMP increase the funny current and L-type Ca2+ current, steepening phase 4 depolarization in the SA node (faster rate) and speeding AV nodal conduction (shorter PR).",
+      "effects": {
+        "hr": 3,
+        "conductionAV": 2,
+        "prInterval": -2,
+        "automaticity": 2,
+        "co": 1,
+        "map": 1,
+        "myocardialO2Demand": 2
+      },
+      "effectNotes": "Purely a vagolytic — it can only raise the rate as far as removing parasympathetic tone allows, and it works only where the vagus reaches, so it is effective for sinus bradycardia and AV nodal (Mobitz I) block but not for infranodal block.",
+      "uses": [
+        "Symptomatic sinus bradycardia — first-line drug (2020 AHA ACLS: 1 mg IV bolus, repeat every 3-5 minutes to a maximum of 3 mg; the older 0.5 mg first dose was raised to 1 mg in the 2020 guidelines)",
+        "AV block at the level of the AV node (first-degree, Mobitz type I)",
+        "Organophosphate/muscarinic poisoning (with pralidoxime)",
+        "Bradycardia during inferior MI (high vagal tone from the Bezold-Jarisch reflex)"
+      ],
+      "adverse": [
+        "Antimuscarinic toxidrome — buzzword: 'hot as a hare, dry as a bone, red as a beet, blind as a bat, mad as a hatter' (hyperthermia, dry skin, flushing, mydriasis/cycloplegia, delirium)",
+        "Urinary retention, constipation, tachycardia",
+        "Acute angle-closure glaucoma precipitation",
+        "Increased myocardial oxygen demand — can worsen ischemia in acute MI",
+        "Paradoxical bradycardia at low doses (presynaptic M1 blockade increases ACh release)"
+      ],
+      "contra": [
+        "Mobitz type II second-degree AV block and third-degree AV block with a wide QRS — the block is INFRANODAL and not vagally mediated; atropine is ineffective and can paradoxically worsen the block by increasing the atrial rate; use transcutaneous pacing, dopamine, or epinephrine",
+        "Narrow-angle glaucoma; benign prostatic hyperplasia with obstruction",
+        "Bradycardia in a heart transplant recipient (denervated heart — no vagal tone to block)",
+        "Myasthenia gravis (may mask cholinergic crisis)"
+      ],
+      "pearls": [
+        "Atropine's antiarrhythmic ceiling is set by existing vagal tone — it cannot make a sinus node beat faster than full sympathetic drive would",
+        "The Mobitz II / complete heart block exclusion is a favorite exam point: no atropine, go to pacing",
+        "Never give less than 0.5 mg — subtherapeutic doses can produce paradoxical bradycardia (current ACLS dosing is 1 mg per dose, max 3 mg)",
+        "Mirror image of adenosine and digoxin, which INCREASE outward GIRK/IKACh current at the AV node — digoxin via vagal M2 receptors, adenosine via A1 receptors (both Gi-coupled, but they are different receptors converging on the same channel)"
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Autonomic and Cardiovascular Pharmacology",
+        "AHA ACLS 2020 guidelines — bradycardia algorithm",
+        "Costanzo Physiology — Autonomic control of heart rate"
+      ]
+    },
+    {
+      "id": "digoxin-antiarrhythmic",
+      "name": "Digoxin (antiarrhythmic role)",
+      "aka": ["digitalis", "Lanoxin"],
+      "class": "Cardiac glycoside — indirect AV nodal blocker (rate control) and positive inotrope",
+      "classId": "other-antiarrhythmic",
+      "target": "Na+/K+-ATPase (binds the extracellular K+-binding site of the alpha subunit); antiarrhythmic effect is largely INDIRECT via increased vagal (parasympathetic) tone at the AV node",
+      "site": "AV node (vagally mediated rate control); ventricular and atrial myocardium (inotropy); also renal tubular Na+/K+-ATPase",
+      "moa": "Inhibition of Na+/K+-ATPase raises intracellular Na+, reducing the gradient that drives the Na+/Ca2+ exchanger, so intracellular and sarcoplasmic reticulum Ca2+ rise and contractility increases. Its rate-controlling action, however, is mostly neural: digoxin sensitizes carotid baroreceptors and stimulates central vagal outflow, and the resulting M2/GIRK activation slows AV nodal conduction and prolongs AV nodal refractoriness.",
+      "effects": {
+        "conductionAV": -3,
+        "prInterval": 2,
+        "hr": -2,
+        "contractility": 2,
+        "co": 1,
+        "automaticity": 2,
+        "apd": -1,
+        "qtInterval": -1,
+        "sympatheticTone": -1,
+        "natriuresis": 1,
+        "serumK": 1
+      },
+      "effectNotes": "Slows the ventricular rate in atrial fibrillation only through vagal tone, so it fails during exercise or high sympathetic drive (fever, sepsis, exertion) — but unlike beta blockers and calcium channel blockers it does not depress contractility, making it useful for rate control in decompensated HFrEF; the serumK increase applies to acute toxicity/overdose (Na+/K+-ATPase blockade shifts K+ out of cells), not to therapeutic dosing.",
+      "uses": [
+        "Rate control in atrial fibrillation, particularly with concomitant HFrEF or hypotension where beta blockers/CCBs are poorly tolerated",
+        "Adjunctive rate control when a beta blocker alone is insufficient",
+        "Symptom (not mortality) benefit in HFrEF — reduces hospitalizations"
+      ],
+      "adverse": [
+        "GI: anorexia, nausea, vomiting, abdominal pain — often the earliest toxicity",
+        "Visual: blurry yellow-green vision / halos (xanthopsia) — the classic 'Van Gogh' buzzword",
+        "Neuro: confusion, weakness, delirium (especially the elderly)",
+        "ECG at therapeutic levels: scooped/downsloping 'Salvador Dali mustache' ST depression, T-wave flattening, shortened QT, PR prolongation — these indicate drug effect, NOT toxicity",
+        "Toxic arrhythmias: atrial tachycardia with AV block (nearly pathognomonic) and BIDIRECTIONAL ventricular tachycardia; also PVCs, junctional rhythms, and any bradyarrhythmia",
+        "Acute overdose causes HYPERKALEMIA, which correlates with mortality",
+        "Gynecomastia (chronic use)"
+      ],
+      "contra": [
+        "Atrial fibrillation with WPW pre-excitation (blocks the AV node and favors accessory pathway conduction)",
+        "Second/third-degree AV block without pacing; ventricular fibrillation",
+        "Renal failure — digoxin is renally cleared, so dose must be reduced",
+        "Do NOT give IV calcium in digoxin toxicity with hyperkalemia (classic teaching: risk of 'stone heart')",
+        "Avoid electrical cardioversion in digoxin toxicity if possible (may precipitate refractory VF)"
+      ],
+      "pearls": [
+        "Predisposers to toxicity: renal failure, HYPOKALEMIA (less competition at the K+ site so more drug binds), hypomagnesemia, hypercalcemia, and drugs that raise levels — quinidine, verapamil, amiodarone, propafenone, spironolactone, macrolides",
+        "Antidote: digoxin immune Fab (digoxin-specific antibody fragments); also correct K+ and Mg2+, and use atropine or pacing for bradyarrhythmias, lidocaine or phenytoin for ventricular ectopy",
+        "Bidirectional ventricular tachycardia — think digoxin toxicity (and catecholaminergic polymorphic VT / aconite)",
+        "Digoxin controls the RESTING ventricular rate only; the rate climbs with activity because its mechanism is vagal, not direct",
+        "Digoxin effect (ST scooping, short QT) is expected at therapeutic levels and does not mean toxicity — total serum level correlates poorly with toxicity"
+      ],
+      "electrolytes": "Acute toxicity/overdose causes hyperkalemia from Na+/K+-ATPase inhibition; conversely, hypokalemia, hypomagnesemia, and hypercalcemia all predispose to digoxin toxicity. Mild natriuresis occurs from inhibition of renal tubular Na+/K+-ATPase.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology (cardiac glycosides)",
+        "Costanzo Physiology — Cardiac muscle excitation-contraction coupling",
+        "Katzung Basic & Clinical Pharmacology, Drugs Used in Heart Failure"
+      ]
+    },
+    {
+      "id": "ivabradine",
+      "name": "Ivabradine",
+      "aka": ["Corlanor", "Procoralan"],
+      "class": "Miscellaneous rate-lowering agent (selective funny current / HCN channel blocker)",
+      "classId": "other-antiarrhythmic",
+      "target": "HCN (hyperpolarization-activated cyclic nucleotide-gated) channels carrying the funny current (If) in SA nodal cells — open-channel block from the intracellular side",
+      "site": "SA node exclusively (pacemaker cells)",
+      "moa": "Selectively inhibits If, the mixed Na+/K+ inward current that drives phase 4 spontaneous diastolic depolarization in SA nodal cells. Reducing the slope of phase 4 delays the time to reach threshold, slowing the sinus rate without affecting contractility, blood pressure, AV conduction, or repolarization.",
+      "effects": {
+        "hr": -2,
+        "automaticity": -2,
+        "myocardialO2Demand": -2,
+        "co": -1
+      },
+      "effectNotes": "Pure heart-rate reduction with no negative inotropy and no blood pressure effect — it lengthens diastole, improving coronary filling and lowering oxygen demand, but it works only in sinus rhythm (no benefit in atrial fibrillation).",
+      "uses": [
+        "HFrEF (EF <=35%) in sinus rhythm with heart rate >=70 bpm despite maximally tolerated beta blockade — reduces heart failure hospitalizations",
+        "Chronic stable angina when beta blockers are inadequate or not tolerated"
+      ],
+      "adverse": [
+        "Luminous phenomena / phosphenes — buzzword: transient enhanced brightness in the visual field, from HCN channel blockade in the retina",
+        "Bradycardia",
+        "Atrial fibrillation (increased incidence)",
+        "Hypertension",
+        "Fetal toxicity — contraindicated in pregnancy"
+      ],
+      "contra": [
+        "Acute decompensated heart failure; severe hepatic impairment",
+        "Resting heart rate below 60 bpm before treatment; sick sinus syndrome, sinoatrial block, or third-degree AV block without a pacemaker",
+        "Pacemaker-dependent rhythm; atrial fibrillation (ineffective)",
+        "Strong CYP3A4 inhibitors (clarithromycin, azole antifungals, ritonavir, nefazodone); also avoid verapamil and diltiazem, which are moderate CYP3A4 inhibitors that additionally lower heart rate",
+        "Pregnancy"
+      ],
+      "pearls": [
+        "The cleanest illustration of the funny current: block If and only the sinus rate falls — no change in contractility, BP, PR, QRS, or QT",
+        "Phosphenes are the discriminating adverse effect on exam questions",
+        "Contrast with beta blockers, which lower If indirectly (via reduced cAMP) but also depress contractility and AV conduction"
+      ],
+      "electrolytes": null,
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Cardiovascular Pharmacology",
+        "SHIFT trial (Swedberg K et al., Lancet 2010)",
+        "Costanzo Physiology — SA node pacemaker potential"
+      ]
+    }
+  ],
+  "cardiacActionPotential": [
+    {
+      "phase": "Phase 0 — rapid upstroke (depolarization)",
+      "tissue": "ventricular",
+      "ions": "Large, rapid inward Na+ current (INa) through voltage-gated Nav1.5 channels, which open when the membrane reaches about -70 mV and then inactivate within milliseconds",
+      "description": "The fast-response upstroke of atrial myocytes, ventricular myocytes, and His-Purkinje fibers. Upstroke velocity (dV/dt max) determines conduction velocity, so drugs that block INa slow conduction and widen the QRS. Class I agents bind preferentially to open (IA, IC) or inactivated (IB) channels, giving use/state dependence: class IC dissociates most slowly and produces the greatest QRS widening, class IB dissociates fastest and barely affects normal tissue.",
+      "drugsActingHere": [
+        "quinidine",
+        "procainamide",
+        "disopyramide",
+        "lidocaine",
+        "mexiletine",
+        "phenytoin-antiarrhythmic",
+        "flecainide",
+        "propafenone",
+        "amiodarone"
+      ]
+    },
+    {
+      "phase": "Phase 1 — initial rapid repolarization (notch)",
+      "tissue": "ventricular",
+      "ions": "Inactivation of Na+ channels plus a transient outward K+ current (Ito, largely Kv4.3)",
+      "description": "A brief notch after the upstroke, most prominent in epicardium and Purkinje fibers. Regional differences in Ito underlie the transmural repolarization gradient and the ECG J wave; loss of the epicardial action potential dome from unopposed Ito is the leading (repolarization) hypothesis for the Brugada phenotype — it competes with a depolarization/RVOT conduction-delay hypothesis and is not settled — and it is the rationale for using the Ito-blocking drug quinidine there.",
+      "drugsActingHere": ["quinidine"]
+    },
+    {
+      "phase": "Phase 2 — plateau",
+      "tissue": "ventricular",
+      "ions": "Inward Ca2+ current through L-type (Cav1.2) channels balanced against outward K+ currents (IKs, residual Ito); this Ca2+ triggers Ca2+-induced Ca2+ release from the ryanodine receptor (RyR2) of the sarcoplasmic reticulum",
+      "description": "The long plateau unique to cardiac muscle. It couples excitation to contraction and keeps the myocyte refractory long enough to prevent tetany and reentry. L-type Ca2+ channel blockers act here but have little antiarrhythmic effect on ventricular myocardium (their antiarrhythmic action is nodal); early afterdepolarizations arise from reactivation of L-type Ca2+ current when the plateau is pathologically prolonged, which is the substrate for torsades.",
+      "drugsActingHere": ["verapamil", "diltiazem", "amiodarone", "magnesium-sulfate-antiarrhythmic"]
+    },
+    {
+      "phase": "Phase 3 — rapid repolarization",
+      "tissue": "ventricular",
+      "ions": "Ca2+ channels close while outward K+ efflux dominates through the rapid (IKr, hERG/Kv11.1) and slow (IKs, KCNQ1/KCNE1) delayed rectifier channels",
+      "description": "Determines action potential duration, effective refractory period, and the QT interval on the surface ECG. Blocking IKr prolongs repolarization and refractoriness — the class III mechanism — but excessive prolongation permits early afterdepolarizations and torsades de pointes. Class III block shows reverse use-dependence (greater prolongation at slow rates), so bradycardia and pauses precipitate torsades. Class IA agents also block IKr, which is why they prolong QT in addition to widening QRS.",
+      "drugsActingHere": [
+        "amiodarone",
+        "sotalol",
+        "ibutilide",
+        "dofetilide",
+        "quinidine",
+        "procainamide",
+        "disopyramide"
+      ]
+    },
+    {
+      "phase": "Phase 4 — resting membrane potential (electrical diastole)",
+      "tissue": "ventricular",
+      "ions": "High resting K+ conductance through the inward rectifier IK1 (Kir2.1) holds the membrane near the K+ equilibrium potential (about -85 to -90 mV); the Na+/K+-ATPase and the Na+/Ca2+ exchanger restore ionic gradients",
+      "description": "Working myocardium is electrically quiescent in phase 4 and has no normal automaticity. Na+/K+-ATPase inhibition by digoxin raises intracellular Na+ and Ca2+, and Ca2+ overload can generate delayed afterdepolarizations that trigger the ectopy of digoxin toxicity (bidirectional VT). Hyperkalemia depolarizes phase 4 toward threshold, inactivating Na+ channels and potentiating class I drug toxicity.",
+      "drugsActingHere": ["digoxin-antiarrhythmic"]
+    },
+    {
+      "phase": "Phase 0 — slow upstroke (depolarization)",
+      "tissue": "nodal",
+      "ions": "Inward Ca2+ current through L-type (Cav1.2) channels — NOT Na+ current",
+      "description": "In SA and AV nodal cells the maximum diastolic potential is only about -60 mV, so fast Na+ channels are largely inactivated and the upstroke is carried by the much slower L-type Ca2+ current. This gives a slow upstroke, slow conduction (the physiologic basis of AV nodal delay and the PR interval), and explains why class IV calcium channel blockers — and anything that lowers cAMP, such as beta blockers, adenosine, and vagal tone — depress nodal conduction, whereas class I sodium channel blockers do not.",
+      "drugsActingHere": [
+        "verapamil",
+        "diltiazem",
+        "amiodarone",
+        "adenosine",
+        "digoxin-antiarrhythmic",
+        "beta-blockers-class-ii",
+        "esmolol"
+      ]
+    },
+    {
+      "phase": "Phase 1 — absent",
+      "tissue": "nodal",
+      "ions": "Not applicable — no distinct Ito notch",
+      "description": "Slow-response nodal cells have no phase 1. Because the upstroke is calcium-driven and there is no large Na+ current to inactivate, the action potential passes directly from phase 0 toward repolarization with no notch.",
+      "drugsActingHere": []
+    },
+    {
+      "phase": "Phase 2 — absent (no distinct plateau)",
+      "tissue": "nodal",
+      "ions": "Not applicable — no sustained plateau current balance",
+      "description": "Nodal action potentials lack a true plateau; depolarization merges directly into repolarization. This is one reason nodal tissue contributes essentially nothing to the surface QRS or T wave.",
+      "drugsActingHere": []
+    },
+    {
+      "phase": "Phase 3 — repolarization",
+      "tissue": "nodal",
+      "ions": "Inactivation of L-type Ca2+ channels plus outward K+ efflux through the delayed rectifiers (IKr, IKs); vagal or adenosine stimulation adds outward current through GIRK/Kir3 channels (IKACh / IKAdo)",
+      "description": "Repolarization returns the nodal cell toward its maximum diastolic potential and sets nodal refractoriness. Acetylcholine (M2) and adenosine (A1) both act through Gi beta-gamma subunits to open GIRK channels, hyperpolarizing the cell and shortening the atrial action potential — the shared final pathway of vagal maneuvers and adenosine, and the reason digoxin's vagotonic effect slows the AV node.",
+      "drugsActingHere": ["adenosine", "digoxin-antiarrhythmic", "sotalol", "amiodarone", "atropine"]
+    },
+    {
+      "phase": "Phase 4 — spontaneous slow diastolic depolarization (pacemaker potential)",
+      "tissue": "nodal",
+      "ions": "The FUNNY CURRENT (If) — a mixed inward Na+/K+ current through HCN channels activated by hyperpolarization and directly facilitated by cAMP — is the principal driver, joined later in diastole by T-type (Cav3) and then L-type Ca2+ currents as threshold is approached; decaying K+ conductance contributes",
+      "description": "This is the phase that sets heart rate and the phase that automaticity drugs target. The slope of phase 4 determines how quickly threshold is reached: sympathetic beta-1 stimulation raises cAMP and steepens the slope (positive chronotropy), while vagal M2 stimulation and adenosine lower cAMP and open GIRK channels, flattening the slope and hyperpolarizing the cell. Beta blockers slow phase 4 by removing cAMP-mediated facilitation of If; ivabradine blocks If directly and selectively; atropine steepens phase 4 by removing vagal inhibition. The SA node has the steepest phase 4 and is therefore the dominant pacemaker (about 60-100/min), with the AV node (about 40-60/min) and His-Purkinje system (about 25-40/min) serving as slower escape pacemakers.",
+      "drugsActingHere": [
+        "ivabradine",
+        "beta-blockers-class-ii",
+        "esmolol",
+        "adenosine",
+        "atropine",
+        "digoxin-antiarrhythmic",
+        "verapamil",
+        "diltiazem",
+        "amiodarone"
+      ]
+    }
+  ]
+}

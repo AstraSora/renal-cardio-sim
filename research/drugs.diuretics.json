@@ -1,0 +1,1109 @@
+{
+  "domain": "diuretics",
+  "drugs": [
+    {
+      "id": "acetazolamide",
+      "name": "Acetazolamide",
+      "aka": ["Diamox"],
+      "class": "Carbonic anhydrase inhibitor",
+      "classId": "carbonic-anhydrase-inhibitor",
+      "target": "Carbonic anhydrase (cytosolic CA-II and luminal brush-border CA-IV), proximal convoluted tubule",
+      "site": "Proximal convoluted tubule (also ciliary body, choroid plexus, RBC, eye)",
+      "moa": "Inhibits carbonic anhydrase in the PCT brush border and cytoplasm, so filtered HCO3- cannot be converted to CO2 for reabsorption and luminal H+ cannot be regenerated for the Na+/H+ exchanger (NHE3). The result is bicarbonaturia with obligate Na+ and water loss. Self-limiting: as plasma HCO3- falls, filtered HCO3- load falls and the diuretic effect wanes within days.",
+      "effects": {
+        "natriuresis": 1,
+        "kaliuresis": 2,
+        "urineOutput": 1,
+        "serumK": -1,
+        "serumHCO3": -2,
+        "bloodVolume": -1,
+        "gfr": -1
+      },
+      "effectNotes": "Weak diuretic that produces an alkaline urine and a hyperchloremic (normal anion gap) metabolic acidosis; distal delivery of Na+ with a non-reabsorbable anion (HCO3-) drives K+ wasting, and the natriuresis is self-limited once plasma HCO3- is depleted (tolerance in 2-3 days).",
+      "uses": [
+        "Glaucoma (reduces aqueous humor production by ciliary body CA)",
+        "Acute mountain sickness prophylaxis and treatment (induces metabolic acidosis that stimulates ventilation and counters hypoxic respiratory alkalosis)",
+        "Idiopathic intracranial hypertension / pseudotumor cerebri (reduces CSF production by choroid plexus)",
+        "Metabolic alkalosis, particularly diuretic-induced or post-hypercapnic (as an adjunct)",
+        "Urinary alkalinization to enhance excretion of weak acids such as uric acid and cystine — NOT for salicylate overdose, where sodium bicarbonate is used and acetazolamide is harmful",
+        "Epilepsy (adjunct, limited role)"
+      ],
+      "adverse": [
+        "Hyperchloremic normal anion gap metabolic acidosis (type 2 / proximal RTA-like picture)",
+        "Hypokalemia",
+        "Paresthesias (classically perioral tingling)",
+        "Calcium phosphate kidney stones (alkaline urine + phosphaturia)",
+        "NH3 toxicity / precipitation of hepatic encephalopathy in cirrhosis (alkaline urine traps less NH4+, more NH3 absorbed)",
+        "Sulfonamide hypersensitivity (acetazolamide IS a sulfonamide)",
+        "Somnolence, metallic/altered taste with carbonated drinks"
+      ],
+      "contra": [
+        "Cirrhosis / hepatic encephalopathy risk",
+        "Pre-existing metabolic acidosis or hyperchloremic acidosis",
+        "Severe COPD with CO2 retention (limits renal compensation for respiratory acidosis)",
+        "Documented sulfonamide allergy",
+        "Severe hypokalemia or hyponatremia",
+        "Salicylate poisoning or high-dose chronic salicylate therapy — the induced metabolic acidosis raises the non-ionized salicylate fraction and drives it into the CNS"
+      ],
+      "pearls": [
+        "Mnemonic: 'ACID-azolamide' causes acidosis.",
+        "Classic vignette: climber at altitude on prophylaxis with tingling fingers and an alkaline urine.",
+        "Only diuretic that causes a metabolic ACIDOSIS by directly wasting bicarbonate; K-sparing agents cause acidosis by a different (distal H+/K+) mechanism.",
+        "Its ventilatory stimulation at altitude is an intended systemic acidosis, not a side effect.",
+        "Also used to alkalinize urine in tumor lysis / uric acid stone prevention, but risks calcium phosphate stone formation."
+      ],
+      "electrolytes": "Hypokalemia, hyperchloremic normal anion gap metabolic acidosis, mild hyponatremia; phosphaturia with alkaline urine.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology (diuretics)",
+        "Costanzo Physiology 7e ch.6 (Renal Physiology)",
+        "Katzung Basic & Clinical Pharmacology ch.15 (Diuretic Agents)",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders"
+      ]
+    },
+    {
+      "id": "mannitol",
+      "name": "Mannitol",
+      "aka": ["Osmitrol"],
+      "class": "Osmotic diuretic",
+      "classId": "osmotic-diuretic",
+      "target": "No molecular receptor — freely filtered, poorly reabsorbed solute that raises tubular fluid osmolarity",
+      "site": "Entire nephron, but osmotic effect is greatest where water permeability is high: proximal tubule and thin descending limb of Henle",
+      "moa": "A six-carbon sugar alcohol that is freely filtered at the glomerulus and essentially not reabsorbed, so it holds water osmotically within the tubular lumen and obligates water excretion. Given IV it first raises plasma osmolarity, pulling water out of cells and the interstitium into the vascular space before diuresis occurs.",
+      "effects": {
+        "urineOutput": 3,
+        "natriuresis": 1,
+        "bloodVolume": 1,
+        "preload": 1,
+        "gfr": 1,
+        "rbf": 1,
+        "serumNa": -1
+      },
+      "effectNotes": "Biphasic: an acute intravascular volume expansion (with dilutional/translocational hyponatremia and a rise in preload that can precipitate pulmonary edema in heart failure) is followed by a brisk osmotic diuresis of relatively hypotonic urine, leading to net volume depletion and, later, hypernatremia if free water losses are not replaced.",
+      "uses": [
+        "Elevated intracranial pressure (cerebral edema)",
+        "Elevated intraocular pressure (acute angle-closure glaucoma)",
+        "Drug overdose — forced diuresis to promote renal elimination of a filtered toxin"
+      ],
+      "adverse": [
+        "Pulmonary edema / acute volume overload (from the initial plasma expansion) — classic in heart failure",
+        "Dehydration and hypernatremia after the diuretic phase",
+        "Acute dilutional hyponatremia with an osmolar gap early after infusion",
+        "Hyperkalemia (water shift out of cells drags K+ with it; translocational)",
+        "Osmotic nephrosis / acute kidney injury with high cumulative doses",
+        "Crystallization of the drug in the vial or IV tubing at low temperature"
+      ],
+      "contra": [
+        "Anuria / established severe renal failure (drug is not excreted and accumulates)",
+        "Decompensated heart failure and pulmonary edema",
+        "Intracranial hemorrhage with a disrupted blood-brain barrier (can worsen edema)",
+        "Severe dehydration"
+      ],
+      "pearls": [
+        "Contraindicated in anuria and in HF/pulmonary edema — the two classic 'do not give mannitol' vignettes.",
+        "Creates an osmolar gap (measured minus calculated serum osmolality) — a Step-1 lab clue.",
+        "Hyperglycemia in DKA causes an identical endogenous osmotic diuresis; think of glucose as 'natural mannitol.'",
+        "Because it acts osmotically and not on a transporter, no sulfa cross-reactivity and no direct effect on urine K+ handling beyond flow.",
+        "Distinguish from acetazolamide: mannitol RAISES tubular fluid osmolarity throughout the nephron and increases RBF/GFR acutely."
+      ],
+      "electrolytes": "Early hyponatremia (dilutional, with an osmolar gap) then hypernatremia from free water loss; can raise serum K+ acutely via transcellular water shift.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology (mannitol)",
+        "Katzung Basic & Clinical Pharmacology ch.15",
+        "Boron & Boulpaep Medical Physiology 3e ch.35"
+      ]
+    },
+    {
+      "id": "furosemide",
+      "name": "Furosemide",
+      "aka": ["Lasix", "frusemide"],
+      "class": "Loop diuretic (sulfonamide-derived)",
+      "classId": "loop-diuretic",
+      "target": "Na+-K+-2Cl- cotransporter (NKCC2 / SLC12A1), apical membrane of the thick ascending limb",
+      "site": "Thick ascending limb of the loop of Henle (medullary and cortical)",
+      "moa": "Secreted into the tubular lumen by the proximal organic anion transporter and binds the Cl- site of NKCC2, abolishing NaCl reabsorption in the thick ascending limb. Loss of NKCC2 activity also collapses the lumen-positive transepithelial potential (normally generated by K+ recycling through ROMK), which removes the driving force for paracellular Ca2+ and Mg2+ reabsorption, and destroys the corticomedullary osmotic gradient so the kidney can neither concentrate nor maximally dilute urine.",
+      "effects": {
+        "natriuresis": 3,
+        "kaliuresis": 2,
+        "urineOutput": 3,
+        "bloodVolume": -2,
+        "preload": -3,
+        "venousTone": -1,
+        "map": -1,
+        "co": -1,
+        "gfr": -1,
+        "rbf": -1,
+        "filtrationFraction": 1,
+        "reninActivity": 2,
+        "angiotensinII": 2,
+        "aldosterone": 2,
+        "adh": 1,
+        "sympatheticTone": 1,
+        "serumK": -2,
+        "serumMg": -1,
+        "serumCa": -1,
+        "serumNa": -1,
+        "serumHCO3": 2,
+        "uricAcid": 2,
+        "serumCr": 1
+      },
+      "effectNotes": "The most efficacious ('high-ceiling') diuretic — up to ~25% of filtered Na+ can be excreted; preload falls within minutes of IV dosing partly from prostaglandin-mediated venodilation that precedes the diuresis, while chronic use triggers neurohormonal activation (renin-angiotensin-aldosterone and sympathetic) plus distal nephron hypertrophy that blunts the response (braking phenomenon).",
+      "uses": [
+        "Acute decompensated heart failure and pulmonary edema",
+        "Chronic edematous states: HF, nephrotic syndrome, cirrhosis with ascites",
+        "Hypercalcemia (with adequate saline hydration — 'loops lose calcium')",
+        "Hyperkalemia (adjunct)",
+        "Hypertension in patients with CKD or volume overload",
+        "Acute pulmonary edema of any cause"
+      ],
+      "adverse": [
+        "Ototoxicity — tinnitus and hearing loss, dose- and infusion-rate-related, worse with aminoglycosides (NKCC1 in the stria vascularis)",
+        "Hypokalemia and hypomagnesemia",
+        "Dehydration / prerenal azotemia and hypotension",
+        "Sulfonamide allergy (furosemide contains a sulfonamide group)",
+        "Interstitial nephritis (allergic)",
+        "Gout / hyperuricemia (volume contraction increases proximal urate reabsorption; also competes at the organic anion transporter)",
+        "Hypocalcemia and hypercalciuria (can promote stones and, in neonates, nephrocalcinosis)",
+        "Metabolic alkalosis (contraction alkalosis plus aldosterone-driven H+ and K+ secretion)"
+      ],
+      "contra": [
+        "Sulfa allergy (use ethacrynic acid instead)",
+        "Severe hypovolemia or hypotension",
+        "Severe electrolyte depletion (hypokalemia, hyponatremia) until corrected",
+        "Anuria",
+        "Caution with digoxin (hypokalemia potentiates toxicity), lithium, aminoglycosides, and cisplatin"
+      ],
+      "pearls": [
+        "Mnemonic OH DANG: Ototoxicity, Hypokalemia/Hypomagnesemia, Dehydration, Allergy (sulfa), Nephritis (interstitial), Gout.",
+        "Loops LOSE calcium; thiazides TAKE UP (retain) calcium.",
+        "Pharmacologically mimics Bartter syndrome (defect in NKCC2/ROMK/ClC-Kb): hypokalemic metabolic alkalosis with hypercalciuria and normal-to-low blood pressure.",
+        "Hyponatremia risk is LOWER than with thiazides because loops destroy the medullary gradient and impair urinary concentration.",
+        "Must be secreted into the lumen to work — high blood levels are ineffective if proximal secretion is blocked (e.g. by probenecid) or if albumin binds the drug in nephrotic urine.",
+        "Stimulates renal prostaglandin synthesis; NSAIDs blunt both the venodilator and diuretic response."
+      ],
+      "electrolytes": "Hypokalemia, hypomagnesemia, hypocalcemia with hypercalciuria, hypochloremic metabolic alkalosis; mild hyponatremia.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology (loop diuretics)",
+        "Costanzo Physiology 7e ch.6",
+        "Katzung Basic & Clinical Pharmacology ch.15",
+        "https://www.tandfonline.com/doi/full/10.2147/IJNRD.S154000"
+      ]
+    },
+    {
+      "id": "bumetanide",
+      "name": "Bumetanide",
+      "aka": ["Bumex"],
+      "class": "Loop diuretic (sulfonamide-derived)",
+      "classId": "loop-diuretic",
+      "target": "Na+-K+-2Cl- cotransporter (NKCC2), apical thick ascending limb",
+      "site": "Thick ascending limb of the loop of Henle",
+      "moa": "Identical mechanism to furosemide — competitive blockade of the Cl- binding site on NKCC2 in the thick ascending limb — but roughly 40-fold more potent on a milligram basis with more consistent oral bioavailability.",
+      "effects": {
+        "natriuresis": 3,
+        "kaliuresis": 2,
+        "urineOutput": 3,
+        "bloodVolume": -2,
+        "preload": -3,
+        "map": -1,
+        "co": -1,
+        "gfr": -1,
+        "filtrationFraction": 1,
+        "reninActivity": 2,
+        "angiotensinII": 2,
+        "aldosterone": 2,
+        "serumK": -2,
+        "serumMg": -1,
+        "serumCa": -1,
+        "serumHCO3": 2,
+        "uricAcid": 2,
+        "serumCr": 1
+      },
+      "effectNotes": "Same physiologic profile as furosemide; used when gut edema makes oral furosemide absorption erratic because bumetanide's oral bioavailability is high and predictable.",
+      "uses": [
+        "Edema of heart failure, cirrhosis, and nephrotic syndrome",
+        "Alternative loop when oral furosemide absorption is unreliable"
+      ],
+      "adverse": [
+        "Hypokalemia, hypomagnesemia, hypocalcemia",
+        "Ototoxicity (reported to be less than furosemide but still present)",
+        "Sulfa allergy — bumetanide contains a sulfonamide group",
+        "Hyperuricemia / gout",
+        "Metabolic alkalosis, dehydration, prerenal azotemia",
+        "Myalgias (more characteristic of bumetanide)"
+      ],
+      "contra": [
+        "Sulfa allergy",
+        "Anuria, severe hypovolemia, severe electrolyte depletion"
+      ],
+      "pearls": [
+        "Approximate oral equivalence: bumetanide 1 mg ~ torsemide 20 mg ~ furosemide 40 mg.",
+        "A sulfonamide — does NOT solve the sulfa-allergy problem; only ethacrynic acid does.",
+        "Same OH DANG toxicity profile as furosemide."
+      ],
+      "electrolytes": "Hypokalemia, hypomagnesemia, hypocalcemia with hypercalciuria, hypochloremic metabolic alkalosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "Katzung Basic & Clinical Pharmacology ch.15"
+      ]
+    },
+    {
+      "id": "torsemide",
+      "name": "Torsemide",
+      "aka": ["Demadex", "torasemide"],
+      "class": "Loop diuretic (sulfonamide-derived)",
+      "classId": "loop-diuretic",
+      "target": "Na+-K+-2Cl- cotransporter (NKCC2), apical thick ascending limb",
+      "site": "Thick ascending limb of the loop of Henle",
+      "moa": "Blocks NKCC2 in the thick ascending limb like furosemide, with near-complete and reliable oral bioavailability and a longer duration of action.",
+      "effects": {
+        "natriuresis": 3,
+        "kaliuresis": 2,
+        "urineOutput": 3,
+        "bloodVolume": -2,
+        "preload": -3,
+        "map": -1,
+        "gfr": -1,
+        "filtrationFraction": 1,
+        "reninActivity": 2,
+        "aldosterone": 2,
+        "serumK": -2,
+        "serumMg": -1,
+        "serumCa": -1,
+        "serumHCO3": 2,
+        "uricAcid": 2,
+        "serumCr": 1
+      },
+      "effectNotes": "Longer-acting loop with smoother natriuresis and less post-dose rebound Na+ retention than furosemide; oral bioavailability ~80-100% versus furosemide's highly variable ~10-100%.",
+      "uses": [
+        "Chronic heart failure edema",
+        "Hypertension",
+        "Edema of renal or hepatic disease"
+      ],
+      "adverse": [
+        "Hypokalemia, hypomagnesemia",
+        "Hyperuricemia / gout",
+        "Metabolic alkalosis, volume depletion",
+        "Sulfa allergy — torsemide contains a sulfonamide group",
+        "Ototoxicity (least among the loops, but not zero)"
+      ],
+      "contra": [
+        "Sulfa allergy",
+        "Anuria, severe hypovolemia"
+      ],
+      "pearls": [
+        "Longest-acting oral loop diuretic; favored when adherence or absorption is a problem.",
+        "Still a sulfonamide despite the different name/structure family.",
+        "Has weak anti-aldosterone / antifibrotic properties described in heart failure, but this is beyond Step 1 core."
+      ],
+      "electrolytes": "Hypokalemia, hypomagnesemia, hypocalcemia with hypercalciuria, hypochloremic metabolic alkalosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "Katzung Basic & Clinical Pharmacology ch.15"
+      ]
+    },
+    {
+      "id": "ethacrynic-acid",
+      "name": "Ethacrynic acid",
+      "aka": ["Edecrin", "etacrynic acid"],
+      "class": "Loop diuretic (phenoxyacetic acid derivative — NOT a sulfonamide)",
+      "classId": "loop-diuretic",
+      "target": "Na+-K+-2Cl- cotransporter (NKCC2), apical thick ascending limb",
+      "site": "Thick ascending limb of the loop of Henle",
+      "moa": "A phenoxyacetic acid derivative that inhibits NKCC2 in the thick ascending limb, producing the same high-ceiling natriuresis as furosemide. It contains no sulfonamide moiety, so it does not cross-react in sulfa-allergic patients.",
+      "effects": {
+        "natriuresis": 3,
+        "kaliuresis": 2,
+        "urineOutput": 3,
+        "bloodVolume": -2,
+        "preload": -3,
+        "map": -1,
+        "gfr": -1,
+        "filtrationFraction": 1,
+        "reninActivity": 2,
+        "aldosterone": 2,
+        "serumK": -2,
+        "serumMg": -1,
+        "serumCa": -1,
+        "serumHCO3": 2,
+        "uricAcid": 2,
+        "serumCr": 1
+      },
+      "effectNotes": "Physiologically equivalent to furosemide; reserved for patients with true sulfonamide hypersensitivity because its ototoxicity and GI toxicity are more prominent.",
+      "uses": [
+        "Diuresis in a patient with a documented sulfa allergy who needs a loop diuretic",
+        "Edema of heart failure, cirrhosis, nephrotic syndrome when other loops are contraindicated"
+      ],
+      "adverse": [
+        "Ototoxicity — the loop diuretic MOST associated with permanent hearing loss",
+        "Hypokalemia, hypomagnesemia, hypocalcemia",
+        "Hyperuricemia and acute gout (it still causes gout — the classic trap answer that it does not)",
+        "GI intolerance, severe diarrhea",
+        "Dehydration, metabolic alkalosis"
+      ],
+      "contra": [
+        "Anuria",
+        "Concurrent aminoglycosides or cisplatin (additive ototoxicity)",
+        "Severe hypovolemia or electrolyte depletion"
+      ],
+      "pearls": [
+        "The ONLY loop diuretic that is not a sulfonamide — the answer when the vignette says Stevens-Johnson syndrome after TMP-SMX and now needs a loop diuretic.",
+        "Being sulfa-free does NOT spare the patient from hyperuricemia/gout — that toxicity is mechanistic (volume contraction and OAT competition), not allergic.",
+        "Highest ototoxicity risk of the loop class — think profound hearing loss in a renal-failure patient.",
+        "Acetazolamide, all thiazides and thiazide-likes, furosemide, bumetanide, and torsemide are sulfonamides; ethacrynic acid, mannitol, amiloride, triamterene, spironolactone, and eplerenone are not."
+      ],
+      "electrolytes": "Hypokalemia, hypomagnesemia, hypocalcemia with hypercalciuria, hypochloremic metabolic alkalosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "https://www.ncbi.nlm.nih.gov/books/NBK558988/",
+        "Katzung Basic & Clinical Pharmacology ch.15"
+      ]
+    },
+    {
+      "id": "hydrochlorothiazide",
+      "name": "Hydrochlorothiazide",
+      "aka": ["HCTZ", "Microzide"],
+      "class": "Thiazide diuretic (benzothiadiazine sulfonamide)",
+      "classId": "thiazide-diuretic",
+      "target": "Na+-Cl- cotransporter (NCC / SLC12A3), apical membrane of the early distal convoluted tubule",
+      "site": "Early distal convoluted tubule (cortical diluting segment)",
+      "moa": "Secreted into the lumen by the organic anion transporter and blocks the apical Na+-Cl- cotransporter in the early DCT, the nephron's cortical diluting segment. Because the DCT reabsorbs only ~5% of filtered Na+, the natriuresis is modest, but blocking NCC hyperpolarizes the cell and lowers intracellular Na+, which enhances basolateral Na+/Ca2+ exchange and apical TRPV5 Ca2+ entry — hence increased calcium reabsorption and hypocalciuria.",
+      "effects": {
+        "natriuresis": 2,
+        "kaliuresis": 2,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "map": -2,
+        "svr": -1,
+        "preload": -1,
+        "reninActivity": 1,
+        "aldosterone": 1,
+        "serumK": -2,
+        "serumNa": -2,
+        "serumCa": 1,
+        "serumMg": -1,
+        "serumHCO3": 1,
+        "uricAcid": 2,
+        "gfr": -1,
+        "serumCr": 1
+      },
+      "effectNotes": "Acutely lowers blood pressure by volume depletion, but the sustained antihypertensive effect (weeks) comes from a fall in systemic vascular resistance while plasma volume partially normalizes; natriuretic potency falls off as GFR declines and the classic teaching (still the expected Step 1 answer) is that thiazides become ineffective below a GFR of roughly 30 mL/min — though this is now recognized as an overstatement, since chlorthalidone lowered blood pressure in stage 4 CKD in the CLICK trial.",
+      "uses": [
+        "Essential hypertension (first-line)",
+        "Mild heart failure edema",
+        "Idiopathic hypercalciuria and recurrent calcium oxalate nephrolithiasis (reduces urine Ca2+)",
+        "Nephrogenic diabetes insipidus (paradoxical antidiuresis via volume contraction and increased proximal reabsorption)",
+        "Osteoporosis (modest benefit from calcium retention)"
+      ],
+      "adverse": [
+        "Hyponatremia — the diuretic most associated with clinically significant hyponatremia, classically an elderly woman started on HCTZ",
+        "Hypokalemic metabolic alkalosis",
+        "Hyperglycemia (impaired insulin release, partly K+-dependent)",
+        "Hyperlipidemia (modest rise in LDL/triglycerides)",
+        "Hyperuricemia / gout",
+        "Hypercalcemia (unmasks primary hyperparathyroidism)",
+        "Hypomagnesemia",
+        "Sulfonamide hypersensitivity, including photosensitivity dermatitis",
+        "Erectile dysfunction",
+        "Increased risk of non-melanoma skin cancer with long-term use"
+      ],
+      "contra": [
+        "Sulfa allergy",
+        "Hypercalcemia or known primary hyperparathyroidism",
+        "Refractory hypokalemia or hyponatremia",
+        "Gout (relative)",
+        "GFR < ~30 mL/min (classically taught as ineffective — switch to a loop or metolazone; in practice thiazide-likes retain antihypertensive effect in advanced CKD)",
+        "Caution with lithium — thiazides reduce lithium clearance and cause toxicity"
+      ],
+      "pearls": [
+        "Mnemonic 'hyperGLUC': hyperGlycemia, hyperLipidemia, hyperUricemia, hyperCalcemia — plus the hypos: hypokalemia, hyponatremia, hypomagnesemia.",
+        "Thiazides cause MORE hyponatremia than loops: they impair urinary dilution in the cortex while leaving the medullary concentrating gradient (and thus ADH-driven water reabsorption) intact.",
+        "Pharmacologically mimics Gitelman syndrome (NCC loss of function): hypokalemic metabolic alkalosis with HYPOcalciuria and hypomagnesemia.",
+        "Loops lose calcium, thiazides take it up — the single most tested Ca2+ discriminator in diuretic pharmacology.",
+        "Thiazide + loop (sequential nephron blockade) is synergistic because the thiazide blocks the hypertrophied DCT that mediates loop-diuretic braking."
+      ],
+      "electrolytes": "Hyponatremia, hypokalemia, hypomagnesemia, HYPERcalcemia with hypocalciuria, mild hypochloremic metabolic alkalosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology (thiazides)",
+        "Costanzo Physiology 7e ch.6",
+        "https://www.ncbi.nlm.nih.gov/books/NBK532918/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1090474/"
+      ]
+    },
+    {
+      "id": "chlorthalidone",
+      "name": "Chlorthalidone",
+      "aka": ["Thalitone", "Hygroton"],
+      "class": "Thiazide-like diuretic (phthalimidine sulfonamide)",
+      "classId": "thiazide-diuretic",
+      "target": "Na+-Cl- cotransporter (NCC), apical early distal convoluted tubule (also inhibits carbonic anhydrase, notably CA-II in red cells)",
+      "site": "Early distal convoluted tubule",
+      "moa": "Blocks the apical NCC in the early DCT like hydrochlorothiazide, but with a far longer elimination half-life (roughly 40-60 hours) because it partitions into erythrocytes bound to carbonic anhydrase, giving a prolonged and more potent antihypertensive effect.",
+      "effects": {
+        "natriuresis": 2,
+        "kaliuresis": 2,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "map": -2,
+        "svr": -1,
+        "preload": -1,
+        "reninActivity": 1,
+        "aldosterone": 1,
+        "serumK": -2,
+        "serumNa": -2,
+        "serumCa": 1,
+        "serumMg": -1,
+        "serumHCO3": 1,
+        "uricAcid": 2,
+        "serumCr": 1
+      },
+      "effectNotes": "Longer-acting and roughly 1.5-2x more potent per milligram than hydrochlorothiazide with better 24-hour and nocturnal blood pressure control, at the cost of more hypokalemia and hyponatremia.",
+      "uses": [
+        "Essential hypertension (preferred thiazide-like agent in several guidelines; used in ALLHAT and SHEP)",
+        "Resistant hypertension",
+        "Edema, calcium nephrolithiasis prevention"
+      ],
+      "adverse": [
+        "Hypokalemia (more than HCTZ at equipotent doses)",
+        "Hyponatremia",
+        "Hyperuricemia / gout, hyperglycemia, hyperlipidemia",
+        "Hypercalcemia",
+        "Sulfonamide hypersensitivity, photosensitivity"
+      ],
+      "contra": [
+        "Sulfa allergy",
+        "Severe hypokalemia or hyponatremia",
+        "Anuria",
+        "Caution with lithium"
+      ],
+      "pearls": [
+        "'Thiazide-like': lacks the benzothiadiazine ring of true thiazides but retains an unsubstituted sulfonamide group — so sulfa cross-reactivity concerns still apply.",
+        "Longest-acting of the commonly used thiazide-type agents; the outcome-trial workhorse (ALLHAT, SHEP).",
+        "Same electrolyte signature as HCTZ, just more of it."
+      ],
+      "electrolytes": "Hyponatremia, hypokalemia, hypomagnesemia, hypercalcemia with hypocalciuria, metabolic alkalosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "https://academic.oup.com/ajh/article/35/7/573/6566542",
+        "https://en.wikipedia.org/wiki/Thiazide-like_diuretic"
+      ]
+    },
+    {
+      "id": "metolazone",
+      "name": "Metolazone",
+      "aka": ["Zaroxolyn"],
+      "class": "Thiazide-like diuretic (quinazoline sulfonamide)",
+      "classId": "thiazide-diuretic",
+      "target": "Na+-Cl- cotransporter (NCC), apical early distal convoluted tubule (with some proximal tubule action)",
+      "site": "Early distal convoluted tubule, plus a minor proximal tubule effect",
+      "moa": "Inhibits the DCT Na+-Cl- cotransporter like other thiazide-type agents, but retains natriuretic efficacy at low GFR and has an additional proximal tubular action, which is why it is added to a loop diuretic to break diuretic resistance.",
+      "effects": {
+        "natriuresis": 2,
+        "kaliuresis": 2,
+        "urineOutput": 2,
+        "bloodVolume": -2,
+        "map": -2,
+        "svr": -1,
+        "preload": -2,
+        "reninActivity": 1,
+        "aldosterone": 1,
+        "serumK": -2,
+        "serumNa": -2,
+        "serumCa": 1,
+        "serumMg": -1,
+        "serumHCO3": 1,
+        "uricAcid": 2,
+        "serumCr": 1
+      },
+      "effectNotes": "Used with a loop diuretic for sequential nephron blockade in diuretic-resistant heart failure; the combination can produce a massive diuresis with severe hypokalemia and volume depletion, so it requires close monitoring.",
+      "uses": [
+        "Diuretic-resistant heart failure (added to a loop diuretic)",
+        "Edema with impaired renal function",
+        "Hypertension"
+      ],
+      "adverse": [
+        "Profound hypokalemia and volume depletion when combined with a loop diuretic",
+        "Hyponatremia",
+        "Hyperuricemia, hyperglycemia, hyperlipidemia",
+        "Hypercalcemia",
+        "Sulfonamide hypersensitivity"
+      ],
+      "contra": [
+        "Sulfa allergy",
+        "Anuria, hepatic coma",
+        "Severe electrolyte depletion",
+        "Caution with lithium — like all thiazide-type agents, metolazone reduces lithium clearance and can precipitate lithium toxicity"
+      ],
+      "pearls": [
+        "The thiazide-type agent that still works when GFR is low — 'the thiazide for the failing kidney.'",
+        "Sequential nephron blockade: a loop causes DCT hypertrophy and increased NCC-mediated Na+ reabsorption (braking), which metolazone then blocks.",
+        "Dose it BEFORE the loop diuretic for maximal synergy (clinical practice point)."
+      ],
+      "electrolytes": "Marked hypokalemia, hyponatremia, hypomagnesemia, hypercalcemia with hypocalciuria, metabolic alkalosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "Katzung Basic & Clinical Pharmacology ch.15",
+        "https://en.wikipedia.org/wiki/Thiazide-like_diuretic"
+      ]
+    },
+    {
+      "id": "indapamide",
+      "name": "Indapamide",
+      "aka": ["Lozol"],
+      "class": "Thiazide-like diuretic (indoline/benzamide sulfonamide)",
+      "classId": "thiazide-diuretic",
+      "target": "Na+-Cl- cotransporter (NCC), apical early distal convoluted tubule; additional direct vascular smooth muscle effect",
+      "site": "Early distal convoluted tubule (plus vascular smooth muscle)",
+      "moa": "Inhibits the DCT Na+-Cl- cotransporter, with an additional direct vasodilator action on vascular smooth muscle that contributes to blood pressure lowering at doses producing relatively little diuresis.",
+      "effects": {
+        "natriuresis": 1,
+        "kaliuresis": 2,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "map": -2,
+        "svr": -2,
+        "reninActivity": 1,
+        "aldosterone": 1,
+        "serumK": -2,
+        "serumNa": -2,
+        "serumCa": 1,
+        "serumMg": -1,
+        "serumHCO3": 1,
+        "uricAcid": 1,
+        "qtInterval": 1
+      },
+      "effectNotes": "Behaves more as a vasodilating antihypertensive than a diuretic at usual doses, and is relatively lipid-neutral compared with hydrochlorothiazide.",
+      "uses": [
+        "Hypertension (including in the elderly; used in HYVET and PROGRESS)",
+        "Heart failure edema (less common)"
+      ],
+      "adverse": [
+        "Hyponatremia (notably high risk, particularly in the elderly)",
+        "Hypokalemia",
+        "QT prolongation / torsades risk when hypokalemia is severe",
+        "Hyperuricemia, hypercalcemia",
+        "Sulfonamide hypersensitivity, photosensitivity"
+      ],
+      "contra": [
+        "Sulfa allergy",
+        "Baseline QT prolongation or concurrent QT-prolonging drugs",
+        "Severe hyponatremia or hypokalemia",
+        "Anuria, severe hepatic impairment",
+        "Caution with lithium — like all thiazide-type agents, indapamide reduces lithium clearance and can precipitate lithium toxicity"
+      ],
+      "pearls": [
+        "Thiazide-like: has a sulfonamide group but no benzothiadiazine ring.",
+        "More vasodilatory and less metabolically adverse (lipid-neutral) than HCTZ.",
+        "Strong hyponatremia signal in elderly patients, comparable to chlorthalidone and hydrochlorothiazide — head-to-head data do not establish any one thiazide-type agent as the clear worst offender."
+      ],
+      "electrolytes": "Hyponatremia, hypokalemia, hypomagnesemia, hypercalcemia with hypocalciuria, metabolic alkalosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "https://academic.oup.com/ajh/article/35/7/573/6566542",
+        "Katzung Basic & Clinical Pharmacology ch.15"
+      ]
+    },
+    {
+      "id": "spironolactone",
+      "name": "Spironolactone",
+      "aka": ["Aldactone", "MRA", "aldosterone antagonist"],
+      "class": "Potassium-sparing diuretic — mineralocorticoid receptor antagonist",
+      "classId": "k-sparing-mra",
+      "target": "Cytosolic mineralocorticoid (aldosterone) receptor in the cortical collecting duct principal cell; also binds androgen and progesterone receptors",
+      "site": "Cortical collecting duct (principal cell), late distal tubule",
+      "moa": "A competitive antagonist at the intracellular mineralocorticoid receptor, preventing aldosterone-driven transcription of ENaC, ROMK, Na+/K+-ATPase, and serum/glucocorticoid-regulated kinase 1. Fewer open Na+ channels means less Na+ reabsorption, a less lumen-negative potential, and therefore less K+ and H+ secretion. Its onset is delayed by hours to days because the effect requires turnover of aldosterone-induced proteins.",
+      "effects": {
+        "natriuresis": 1,
+        "kaliuresis": -2,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "map": -1,
+        "preload": -1,
+        "serumK": 2,
+        "serumMg": 1,
+        "serumHCO3": -1,
+        "reninActivity": 1,
+        "serumCr": 1
+      },
+      "effectNotes": "A weak natriuretic on its own (the collecting duct handles only ~3% of filtered Na+) but a powerful K+-sparer and, in heart failure and primary aldosteronism, an antifibrotic agent with a proven mortality benefit that is independent of its diuretic effect; note that circulating aldosterone levels RISE while receptor signaling is blocked.",
+      "uses": [
+        "Heart failure with reduced ejection fraction (mortality benefit — RALES)",
+        "Primary hyperaldosteronism (Conn syndrome) — diagnostic and medical therapy",
+        "Cirrhosis with ascites (secondary hyperaldosteronism; the diuretic of choice, usually with furosemide in a 100:40 ratio)",
+        "Resistant hypertension (fourth-line add-on)",
+        "Hirsutism, acne, and PCOS; gender-affirming feminizing therapy (antiandrogen effect)",
+        "Prevention of loop/thiazide-induced hypokalemia"
+      ],
+      "adverse": [
+        "Hyperkalemia — the dose-limiting and potentially fatal toxicity",
+        "Hyperkalemic (type 4-like) normal anion gap metabolic acidosis",
+        "Gynecomastia, breast tenderness, decreased libido, impotence (antiandrogen)",
+        "Menstrual irregularity, amenorrhea (progesterone receptor effect)",
+        "Rising creatinine / prerenal azotemia",
+        "Rarely, drug-induced hepatitis"
+      ],
+      "contra": [
+        "Hyperkalemia or serum K+ > ~5.0-5.5 mEq/L",
+        "Severe renal impairment (GFR < ~30 mL/min) or anuria",
+        "Concurrent ACE inhibitor/ARB, K+ supplements, or NSAIDs without close K+ monitoring",
+        "Addison disease",
+        "Pregnancy (antiandrogen — risk of feminization of a male fetus)"
+      ],
+      "pearls": [
+        "Classic vignette: cirrhotic with ascites develops tender breast enlargement — spironolactone-induced gynecomastia; switch to eplerenone.",
+        "Endogenous mirror image: pharmacologic Conn syndrome reversal; blocking the MR reproduces the electrolyte picture of hypoaldosteronism (hyperkalemia + non-anion-gap acidosis).",
+        "K-sparing agents are the only diuretics that cause ACIDOSIS along with HYPERkalemia; loops and thiazides cause ALKALOSIS with HYPOkalemia.",
+        "Onset is slow (days) because the mechanism is genomic — do not expect an immediate diuresis.",
+        "Canrenone is its active metabolite; the drug is not a sulfonamide, so sulfa allergy is irrelevant.",
+        "Spironolactone is a competitive antagonist — its effect is surmountable by very high aldosterone levels."
+      ],
+      "electrolytes": "Hyperkalemia with a hyperkalemic normal anion gap metabolic acidosis; magnesium-sparing; may cause mild hyponatremia in cirrhosis.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology (K+-sparing diuretics)",
+        "Costanzo Physiology 7e ch.6",
+        "Katzung Basic & Clinical Pharmacology ch.15",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders"
+      ]
+    },
+    {
+      "id": "eplerenone",
+      "name": "Eplerenone",
+      "aka": ["Inspra"],
+      "class": "Potassium-sparing diuretic — selective mineralocorticoid receptor antagonist",
+      "classId": "k-sparing-mra",
+      "target": "Mineralocorticoid receptor (selective; minimal androgen/progesterone receptor affinity), cortical collecting duct principal cell",
+      "site": "Cortical collecting duct (principal cell)",
+      "moa": "A selective competitive antagonist of the mineralocorticoid receptor with roughly 100- to 500-fold lower affinity for androgen and progesterone receptors than spironolactone, so it blocks aldosterone-driven ENaC/ROMK/Na+-K+-ATPase expression without antiandrogen effects.",
+      "effects": {
+        "natriuresis": 1,
+        "kaliuresis": -2,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "map": -1,
+        "preload": -1,
+        "serumK": 2,
+        "serumMg": 1,
+        "serumHCO3": -1,
+        "reninActivity": 1,
+        "serumCr": 1
+      },
+      "effectNotes": "Same renal and hemodynamic profile as spironolactone with equivalent hyperkalemia risk but essentially no gynecomastia — the reason to choose it.",
+      "uses": [
+        "Heart failure with reduced ejection fraction, especially post-MI with LV dysfunction (EPHESUS, EMPHASIS-HF)",
+        "Hypertension",
+        "Primary hyperaldosteronism when spironolactone is not tolerated"
+      ],
+      "adverse": [
+        "Hyperkalemia (same risk as spironolactone)",
+        "Hyperkalemic normal anion gap metabolic acidosis",
+        "Rising creatinine",
+        "Hypertriglyceridemia (uncommon)"
+      ],
+      "contra": [
+        "Hyperkalemia, GFR < ~30 mL/min, anuria",
+        "Strong CYP3A4 inhibitors (ketoconazole, clarithromycin) — eplerenone is a CYP3A4 substrate",
+        "Type 2 diabetes with microalbuminuria (labeled caution in hypertension)"
+      ],
+      "pearls": [
+        "Pick eplerenone over spironolactone when the vignette emphasizes gynecomastia or sexual side effects.",
+        "Selectivity buys you a better endocrine profile but NOT protection from hyperkalemia.",
+        "CYP3A4 substrate — an interaction spironolactone does not share."
+      ],
+      "electrolytes": "Hyperkalemia with a hyperkalemic normal anion gap metabolic acidosis; magnesium-sparing.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "Katzung Basic & Clinical Pharmacology ch.15"
+      ]
+    },
+    {
+      "id": "amiloride",
+      "name": "Amiloride",
+      "aka": ["Midamor"],
+      "class": "Potassium-sparing diuretic — epithelial Na+ channel (ENaC) blocker",
+      "classId": "k-sparing-enac",
+      "target": "Epithelial sodium channel (ENaC), apical membrane of the collecting duct principal cell",
+      "site": "Late distal tubule and cortical collecting duct (principal cell)",
+      "moa": "Directly plugs the apical ENaC pore in principal cells, blocking Na+ entry independently of aldosterone. Because ENaC-mediated Na+ entry is what makes the lumen electronegative, blocking it removes the electrical driving force for K+ secretion through ROMK and for H+ secretion by the adjacent alpha-intercalated cell H+-ATPase.",
+      "effects": {
+        "natriuresis": 1,
+        "kaliuresis": -2,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "map": -1,
+        "serumK": 2,
+        "serumMg": 1,
+        "serumHCO3": -1
+      },
+      "effectNotes": "Very weak natriuretic used mainly for its K+- and Mg2+-sparing effect; because it acts on the channel rather than the receptor, it works even when aldosterone signaling is absent or constitutively activated (Liddle syndrome).",
+      "uses": [
+        "Prevention of hypokalemia caused by loop or thiazide diuretics",
+        "Liddle syndrome (gain-of-function ENaC) — the drug of choice, since spironolactone does not work",
+        "Lithium-induced nephrogenic diabetes insipidus (blocks lithium entry into principal cells through ENaC)",
+        "Adjunct in hypertension and in heart failure",
+        "Cystic fibrosis (investigational airway use — not core Step 1)"
+      ],
+      "adverse": [
+        "Hyperkalemia — potentially fatal, worse with ACE inhibitors/ARBs, NSAIDs, or renal impairment",
+        "Hyperkalemic normal anion gap metabolic acidosis (type 4-like)",
+        "Nausea, headache",
+        "Rarely gynecomastia (much less than spironolactone)"
+      ],
+      "contra": [
+        "Hyperkalemia, GFR < ~30 mL/min, anuria",
+        "Concurrent K+ supplements or other K+-sparing agents",
+        "Diabetic nephropathy with hyporeninemic hypoaldosteronism"
+      ],
+      "pearls": [
+        "Liddle syndrome (constitutively open ENaC → hypertension, hypokalemia, metabolic alkalosis, LOW renin and LOW aldosterone) responds to amiloride/triamterene but NOT to spironolactone.",
+        "Amiloride blocks the same ENaC that lithium uses to enter the principal cell — hence its role in lithium-induced nephrogenic DI.",
+        "Not a sulfonamide; also blocks the Na+/H+ exchanger at high concentrations (a pharmacology-lab fact, not a clinical one).",
+        "Amiloride and triamterene reduce urinary Mg2+ loss — useful with a loop diuretic."
+      ],
+      "electrolytes": "Hyperkalemia with a hyperkalemic normal anion gap metabolic acidosis; spares Mg2+ and modestly reduces urinary Ca2+ excretion.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "Costanzo Physiology 7e ch.6",
+        "https://www.sciencedirect.com/science/article/pii/S0085253815538453"
+      ]
+    },
+    {
+      "id": "triamterene",
+      "name": "Triamterene",
+      "aka": ["Dyrenium", "component of Dyazide/Maxzide with HCTZ"],
+      "class": "Potassium-sparing diuretic — epithelial Na+ channel (ENaC) blocker",
+      "classId": "k-sparing-enac",
+      "target": "Epithelial sodium channel (ENaC), apical membrane of the collecting duct principal cell",
+      "site": "Late distal tubule and cortical collecting duct (principal cell)",
+      "moa": "A pteridine derivative that blocks the apical ENaC pore in principal cells, the same aldosterone-independent mechanism as amiloride, reducing Na+ entry and abolishing the lumen-negative potential that drives K+ and H+ secretion. It is somewhat less potent and shorter-acting than amiloride.",
+      "effects": {
+        "natriuresis": 1,
+        "kaliuresis": -2,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "map": -1,
+        "serumK": 2,
+        "serumMg": 1,
+        "serumHCO3": -1
+      },
+      "effectNotes": "Weak natriuretic used almost exclusively in fixed-dose combination with hydrochlorothiazide to offset thiazide-induced kaliuresis.",
+      "uses": [
+        "Combined with hydrochlorothiazide to prevent hypokalemia in hypertension",
+        "Edema with a tendency to hypokalemia",
+        "Liddle syndrome (alternative to amiloride)"
+      ],
+      "adverse": [
+        "Hyperkalemia and hyperkalemic normal anion gap metabolic acidosis",
+        "Triamterene kidney stones — the drug is poorly soluble and precipitates in urine (crystalluria, cylinduria); a distinguishing toxicity versus amiloride",
+        "Acute interstitial nephritis",
+        "Megaloblastic anemia risk (weak dihydrofolate reductase inhibitor) in cirrhosis",
+        "Photosensitivity",
+        "Nausea, leg cramps, dizziness"
+      ],
+      "contra": [
+        "Hyperkalemia, severe renal impairment, anuria",
+        "History of nephrolithiasis (relative)",
+        "Concurrent K+ supplements or other K+-sparing agents"
+      ],
+      "pearls": [
+        "The K+-sparing agent that causes kidney stones — 'triamterene = triangular crystals in the urine.'",
+        "Same mechanism as amiloride but with more renal toxicity (stones, interstitial nephritis).",
+        "Not a sulfonamide; produces hyperkalemia with acidosis just like amiloride and the MRAs."
+      ],
+      "electrolytes": "Hyperkalemia with a hyperkalemic normal anion gap metabolic acidosis; magnesium-sparing.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "Katzung Basic & Clinical Pharmacology ch.15",
+        "https://www.sciencedirect.com/topics/neuroscience/triamterene"
+      ]
+    },
+    {
+      "id": "conivaptan",
+      "name": "Conivaptan",
+      "aka": ["Vaprisol"],
+      "class": "Vasopressin receptor antagonist (aquaretic) — nonselective V1a/V2",
+      "classId": "vaptan",
+      "target": "Vasopressin V2 receptor (collecting duct basolateral membrane) and V1a receptor (vascular smooth muscle)",
+      "site": "Collecting duct principal cell (V2) and systemic vasculature (V1a)",
+      "moa": "Competitively blocks the Gs-coupled V2 receptor on the basolateral membrane of collecting duct principal cells, preventing cAMP-driven insertion of aquaporin-2 water channels into the apical membrane. The result is excretion of electrolyte-free water (aquaresis) and a rise in serum Na+. Simultaneous V1a blockade produces vasodilation and reduced afterload.",
+      "effects": {
+        "urineOutput": 2,
+        "serumNa": 2,
+        "bloodVolume": -1,
+        "svr": -1,
+        "map": -1,
+        "afterload": -1
+      },
+      "effectNotes": "Produces a pure aquaresis — dilute urine with little sodium loss — which distinguishes it from every classic diuretic; the added V1a blockade lowers vascular resistance, an advantage in heart failure but a hazard in cirrhosis where splanchnic vasodilation can raise portal pressure and variceal bleeding risk.",
+      "uses": [
+        "Euvolemic hyponatremia, including SIADH, in hospitalized patients",
+        "Hypervolemic hyponatremia (heart failure)"
+      ],
+      "adverse": [
+        "Infusion-site phlebitis — must be given through a large or central vein",
+        "Overly rapid correction of hyponatremia → osmotic demyelination syndrome (central pontine myelinolysis)",
+        "Hypotension (V1a blockade)",
+        "Hypernatremia and volume depletion with excessive aquaresis",
+        "Thirst, polyuria, headache",
+        "Potent CYP3A4 inhibitor — many drug interactions"
+      ],
+      "contra": [
+        "Hypovolemic hyponatremia",
+        "Cirrhosis with portal hypertension / variceal bleeding risk (V1a blockade)",
+        "Concurrent strong CYP3A4 inhibitors",
+        "Anuria"
+      ],
+      "pearls": [
+        "IV only, and only conivaptan blocks V1a as well as V2 — tolvaptan is V2-selective and oral.",
+        "'Aquaretic': loses free water without much sodium, the mechanistic opposite of a loop diuretic.",
+        "Correct serum Na+ by no more than roughly 8-10 mEq/L in 24 hours to avoid osmotic demyelination.",
+        "Do NOT use for hypovolemic hyponatremia — the patient needs volume, not more water loss."
+      ],
+      "electrolytes": "Raises serum Na+ by excreting electrolyte-free water; risk of hypernatremia; minimal effect on K+ or acid-base.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology (ADH antagonists)",
+        "https://pubmed.ncbi.nlm.nih.gov/20926941/",
+        "Katzung Basic & Clinical Pharmacology ch.15"
+      ]
+    },
+    {
+      "id": "tolvaptan",
+      "name": "Tolvaptan",
+      "aka": ["Samsca", "Jynarque"],
+      "class": "Vasopressin receptor antagonist (aquaretic) — selective V2",
+      "classId": "vaptan",
+      "target": "Vasopressin V2 receptor, basolateral membrane of the collecting duct principal cell",
+      "site": "Collecting duct principal cell",
+      "moa": "A selective oral competitive antagonist of the V2 receptor. Blocking V2 prevents Gs/adenylyl cyclase/cAMP signaling and thereby prevents aquaporin-2 trafficking to the apical membrane, so the collecting duct becomes water-impermeable and electrolyte-free water is excreted.",
+      "effects": {
+        "urineOutput": 2,
+        "serumNa": 2,
+        "bloodVolume": -1
+      },
+      "effectNotes": "A pure aquaretic with no vascular effect (unlike conivaptan) — urine volume rises and urine osmolality falls sharply while urinary Na+ excretion is largely unchanged.",
+      "uses": [
+        "Euvolemic and hypervolemic hyponatremia (SIADH, heart failure)",
+        "Autosomal dominant polycystic kidney disease — slows cyst growth and eGFR decline (TEMPO 3:4, REPRISE)"
+      ],
+      "adverse": [
+        "Hepatotoxicity — idiosyncratic liver injury, prominent at ADPKD doses (REMS program with LFT monitoring)",
+        "Osmotic demyelination syndrome from overly rapid sodium correction",
+        "Polyuria, intense thirst, dry mouth",
+        "Hypernatremia and dehydration",
+        "CYP3A4 substrate — levels rise with ketoconazole, clarithromycin, grapefruit juice"
+      ],
+      "contra": [
+        "Hypovolemic hyponatremia",
+        "Inability to sense or respond to thirst",
+        "Underlying liver disease (especially for the ADPKD indication)",
+        "Concurrent strong CYP3A4 inhibitors",
+        "Anuria; urgent need to raise serum Na+ acutely (use hypertonic saline instead)"
+      ],
+      "pearls": [
+        "Oral, V2-selective; conivaptan is IV and V1a/V2 nonselective.",
+        "The vaptan associated with hepatotoxicity — a REMS drug in ADPKD.",
+        "Pharmacologically induces nephrogenic diabetes insipidus on purpose.",
+        "Contrast with demeclocycline, which blocks V2 signaling downstream and takes days to work."
+      ],
+      "electrolytes": "Raises serum Na+ via electrolyte-free water excretion; risk of hypernatremia; minimal K+ or acid-base effect.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology",
+        "https://www.nejm.org/doi/full/10.1056/NEJMoa065181",
+        "Katzung Basic & Clinical Pharmacology ch.15"
+      ]
+    },
+    {
+      "id": "demeclocycline",
+      "name": "Demeclocycline",
+      "aka": ["Declomycin", "demethylchlortetracycline"],
+      "class": "Tetracycline antibiotic used as an ADH antagonist",
+      "classId": "adh-antagonist-other",
+      "target": "Inhibits vasopressin-stimulated cAMP signaling and aquaporin-2 expression in the collecting duct principal cell (post-receptor)",
+      "site": "Collecting duct principal cell",
+      "moa": "A tetracycline that interferes with V2-receptor-stimulated adenylyl cyclase/cAMP signaling and downregulates aquaporin-2, producing a drug-induced nephrogenic diabetes insipidus with excretion of dilute urine and correction of hyponatremia. Onset takes several days.",
+      "effects": {
+        "urineOutput": 2,
+        "serumNa": 1,
+        "bloodVolume": -1,
+        "serumCr": 1
+      },
+      "effectNotes": "A slow, second-line way to treat chronic SIADH by making the collecting duct resistant to ADH; effect takes days and is accompanied by real antibiotic-class toxicity.",
+      "uses": [
+        "Chronic SIADH refractory to fluid restriction (second-line, largely superseded by vaptans)"
+      ],
+      "adverse": [
+        "Nephrotoxicity, particularly in cirrhosis (azotemia)",
+        "Photosensitivity (marked, characteristic of demeclocycline)",
+        "Teeth discoloration and enamel hypoplasia in children; inhibition of bone growth",
+        "GI upset, esophagitis",
+        "Nephrogenic diabetes insipidus (the therapeutic effect, but a toxicity when unwanted)"
+      ],
+      "contra": [
+        "Pregnancy and children under 8 years",
+        "Cirrhosis / hepatic impairment (nephrotoxicity risk)",
+        "Renal impairment"
+      ],
+      "pearls": [
+        "The classic Step-1 answer for 'drug causing nephrogenic DI' alongside lithium.",
+        "It is a tetracycline — expect photosensitivity and the pediatric tooth/bone warnings.",
+        "Mechanism is post-receptor, distinguishing it from the vaptans, which block the V2 receptor itself.",
+        "Divalent cations (milk, antacids, iron) chelate tetracyclines and impair absorption."
+      ],
+      "electrolytes": "Raises serum Na+ by inducing free water loss; can cause azotemia and hypernatremia.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Renal Pharmacology and Antimicrobials (tetracyclines)",
+        "Katzung Basic & Clinical Pharmacology ch.15 and ch.44"
+      ]
+    },
+    {
+      "id": "empagliflozin",
+      "name": "Empagliflozin (SGLT2 inhibitor class)",
+      "aka": ["Jardiance", "dapagliflozin", "canagliflozin", "ertugliflozin", "gliflozins"],
+      "class": "SGLT2 inhibitor — proximal tubule osmotic natriuretic/glucosuric agent",
+      "classId": "sglt2-inhibitor",
+      "target": "Sodium-glucose cotransporter 2 (SGLT2 / SLC5A2), apical membrane of the S1-S2 proximal convoluted tubule",
+      "site": "Early proximal convoluted tubule (S1/S2 segments)",
+      "moa": "Blocks SGLT2, which normally reabsorbs roughly 90% of filtered glucose along with Na+ in the early proximal tubule. The result is glucosuria with an osmotic diuresis and increased Na+ delivery to the macula densa, which restores tubuloglomerular feedback: adenosine/ATP-mediated afferent arteriolar constriction lowers intraglomerular pressure and single-nephron hyperfiltration.",
+      "effects": {
+        "natriuresis": 1,
+        "urineOutput": 1,
+        "bloodVolume": -1,
+        "preload": -1,
+        "map": -1,
+        "afterload": -1,
+        "gfr": -1,
+        "filtrationFraction": -1,
+        "serumCr": 1,
+        "uricAcid": -1,
+        "serumMg": 1
+      },
+      "effectNotes": "Biphasic and outcome-defining: an acute, reversible eGFR 'dip' of roughly 3-6 mL/min/1.73 m2 within weeks (from afferent constriction via restored tubuloglomerular feedback, NOT from injury) is followed by long-term preservation of GFR, plus reduced heart failure hospitalization and cardiovascular death independent of glycemic control.",
+      "uses": [
+        "Type 2 diabetes mellitus",
+        "Heart failure (both reduced and preserved ejection fraction) — reduces HF hospitalization and CV death (EMPA-REG, DAPA-HF, EMPEROR)",
+        "Chronic kidney disease with albuminuria — slows progression (CREDENCE, DAPA-CKD), including in non-diabetics"
+      ],
+      "adverse": [
+        "Genital mycotic infections (vulvovaginal candidiasis, balanitis) from glucosuria",
+        "Urinary tract infections",
+        "Euglycemic diabetic ketoacidosis — anion gap acidosis with ketones and glucose < 250 mg/dL (glucosuria raises the glucagon/insulin ratio); hold before surgery",
+        "Volume depletion, orthostatic hypotension, and acute kidney injury, especially with a diuretic or ACE inhibitor",
+        "Fournier gangrene (necrotizing fasciitis of the perineum) — rare but classic",
+        "Increased LDL modestly; canagliflozin was linked to amputation and fracture signals in CANVAS"
+      ],
+      "contra": [
+        "Type 1 diabetes (DKA risk) — not approved",
+        "Very low eGFR (glucose-lowering efficacy is lost, though renal/CV benefit persists to lower thresholds)",
+        "Recurrent genitourinary infections or prior Fournier gangrene",
+        "Volume depletion or hypotension until corrected"
+      ],
+      "pearls": [
+        "The initial creatinine rise / eGFR dip is HEMODYNAMIC and expected — do not stop the drug for it.",
+        "Mechanistically the opposite of hyperfiltration: SGLT2 inhibition RESTORES tubuloglomerular feedback that diabetes had blunted, constricting the afferent arteriole and lowering filtration fraction (ACE inhibitors lower intraglomerular pressure by dilating the EFFERENT arteriole instead).",
+        "Familial renal glucosuria (SLC5A2 loss-of-function) is the benign genetic phenocopy: glucose in the urine with normal serum glucose.",
+        "Lowers serum uric acid (glucosuria drives urate excretion via GLUT9) — the opposite of loops and thiazides.",
+        "Raises hematocrit and serum magnesium modestly; does not cause hypokalemia.",
+        "Ketoacidosis can occur with a near-normal glucose — the classic missed diagnosis in a post-op diabetic on a gliflozin."
+      ],
+      "electrolytes": "Mild natriuresis with osmotic free-water loss (can raise serum Na+); raises serum Mg2+, lowers uric acid, K+-neutral to slightly K+-raising; risk of high anion gap ketoacidosis rather than a primary acid-base shift.",
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 — Endocrine and Renal Pharmacology",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11146657/",
+        "https://diabetesjournals.org/care/article/45/10/e148/147453/Activation-of-the-Tubulo-Glomerular-Feedback-by",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10380892/"
+      ]
+    }
+  ],
+  "nephronSegments": [
+    {
+      "id": "pct",
+      "name": "Proximal convoluted tubule",
+      "abbrev": "PCT",
+      "percentNaReabsorbed": 65,
+      "transporters": [
+        "Na+/H+ exchanger (NHE3), apical — coupled to carbonic anhydrase-mediated HCO3- reclamation",
+        "Na+-glucose cotransporters SGLT2 (S1/S2, high capacity) and SGLT1 (S3, high affinity), apical",
+        "Na+-amino acid, Na+-phosphate (NaPi-IIa, inhibited by PTH), and Na+-lactate cotransporters, apical",
+        "Carbonic anhydrase IV (luminal brush border) and carbonic anhydrase II (cytosolic)",
+        "Na+/K+-ATPase, basolateral",
+        "Organic anion transporters (OAT1/OAT3) that secrete diuretics, urate, and PAH into the lumen",
+        "Aquaporin-1 (highly water permeable)"
+      ],
+      "drugsActingHere": ["acetazolamide", "empagliflozin", "mannitol"],
+      "notes": "Reabsorbs about two-thirds of filtered Na+, essentially all filtered glucose and amino acids, and ~85-90% of filtered HCO3-. Isosmotic reabsorption: fluid leaving the PCT has an osmolarity equal to plasma (TF/P osmolarity = 1.0). Angiotensin II stimulates NHE3, which is why volume depletion increases proximal Na+ and HCO3- reabsorption (contraction alkalosis). Most diuretics act from the luminal side and must first be secreted here: the acidic drugs (acetazolamide, loop diuretics, thiazides/thiazide-likes) by the organic ANION transporters (OAT1/OAT3), while amiloride and triamterene are organic CATIONS secreted by OCT2/MATE. Mannitol needs no secretion — it is freely filtered — and spironolactone/eplerenone act from the blood side on a cytosolic receptor, so neither depends on proximal secretion."
+    },
+    {
+      "id": "thin-descending-limb",
+      "name": "Thin descending limb of the loop of Henle",
+      "abbrev": "tDLH",
+      "percentNaReabsorbed": 0,
+      "transporters": [
+        "Aquaporin-1 (high water permeability)",
+        "No significant active NaCl transport; effectively impermeable to solute"
+      ],
+      "drugsActingHere": ["mannitol"],
+      "notes": "Passively reabsorbs water down the medullary osmotic gradient and concentrates the tubular fluid (TF/P osmolarity rises to ~3 at the tip of the loop). Because it moves water and not solute, it is the segment where an osmotic agent such as mannitol has its greatest effect. Contrast with the thin ascending limb, which is water-impermeable and passively reabsorbs a small amount of NaCl."
+    },
+    {
+      "id": "thick-ascending-limb",
+      "name": "Thick ascending limb of the loop of Henle",
+      "abbrev": "TAL",
+      "percentNaReabsorbed": 25,
+      "transporters": [
+        "Na+-K+-2Cl- cotransporter (NKCC2), apical — the loop diuretic target",
+        "ROMK (Kir1.1) K+ channel, apical — recycles K+ back into the lumen",
+        "ClC-Kb chloride channel with barttin, basolateral",
+        "Na+/K+-ATPase, basolateral",
+        "Paracellular route via claudin-16/19 for Ca2+ and Mg2+",
+        "Calcium-sensing receptor (CaSR), basolateral — inhibits NKCC2 and ROMK when serum Ca2+ is high"
+      ],
+      "drugsActingHere": ["furosemide", "bumetanide", "torsemide", "ethacrynic-acid"],
+      "notes": "The 'diluting segment': actively reabsorbs NaCl but is impermeable to water, so tubular fluid becomes hypotonic (TF/P osmolarity ~1.0 falling toward 0.3) while the medullary interstitium becomes hypertonic. K+ recycling through ROMK makes the lumen ~+8 mV positive, and this lumen-positive potential is what drives paracellular reabsorption of Ca2+ and Mg2+ — which is why loop diuretics cause hypercalciuria and hypermagnesuria. Loss-of-function mutations in NKCC2, ROMK, or ClC-Kb cause Bartter syndrome, the genetic phenocopy of chronic loop diuretic use."
+    },
+    {
+      "id": "dct",
+      "name": "Distal convoluted tubule",
+      "abbrev": "DCT",
+      "percentNaReabsorbed": 5,
+      "transporters": [
+        "Na+-Cl- cotransporter (NCC), apical — the thiazide target",
+        "TRPV5 Ca2+ channel, apical (PTH-stimulated)",
+        "Na+/Ca2+ exchanger (NCX1) and plasma membrane Ca2+-ATPase, basolateral",
+        "TRPM6 Mg2+ channel, apical",
+        "Na+/K+-ATPase, basolateral",
+        "WNK1/WNK4-SPAK kinase cascade regulating NCC"
+      ],
+      "drugsActingHere": ["hydrochlorothiazide", "chlorthalidone", "metolazone", "indapamide"],
+      "notes": "Water-impermeable, so it continues to dilute the tubular fluid (the 'cortical diluting segment'). It is the principal site of PTH-regulated active transcellular Ca2+ reabsorption. Blocking NCC lowers intracellular Na+ and hyperpolarizes the cell, which enhances basolateral Na+/Ca2+ exchange and apical Ca2+ entry — the basis of thiazide-induced hypocalciuria and hypercalcemia. Loss-of-function NCC mutations cause Gitelman syndrome (hypokalemic metabolic alkalosis with hypocalciuria and hypomagnesemia). Chronic loop diuretic therapy induces DCT hypertrophy with increased NCC activity, the mechanism of diuretic braking that metolazone is added to overcome."
+    },
+    {
+      "id": "cd-principal-cell",
+      "name": "Collecting duct — principal cell",
+      "abbrev": "CD (principal)",
+      "percentNaReabsorbed": 3,
+      "transporters": [
+        "Epithelial Na+ channel (ENaC), apical — amiloride/triamterene target, upregulated by aldosterone",
+        "ROMK and BK (maxi-K) K+ channels, apical — K+ secretion",
+        "Na+/K+-ATPase, basolateral",
+        "Mineralocorticoid receptor, cytosolic — spironolactone/eplerenone target",
+        "Vasopressin V2 receptor (Gs/cAMP), basolateral — vaptan target",
+        "Aquaporin-2, apical (ADH-regulated trafficking); aquaporin-3 and -4, basolateral",
+        "Urea transporter UT-A1, inner medullary collecting duct (ADH-regulated)"
+      ],
+      "drugsActingHere": ["spironolactone", "eplerenone", "amiloride", "triamterene", "conivaptan", "tolvaptan", "demeclocycline"],
+      "notes": "The final site of Na+ reabsorption and the site of regulated K+ secretion. Aldosterone increases ENaC, ROMK, and Na+/K+-ATPase expression; ENaC-mediated Na+ entry makes the lumen electronegative, which is the driving force for both K+ secretion here and H+ secretion by the adjacent alpha-intercalated cell. This coupling explains why any drug or state that increases distal Na+ delivery (loops, thiazides, acetazolamide) causes K+ wasting, and why blocking ENaC or the mineralocorticoid receptor causes hyperkalemia WITH a normal anion gap metabolic acidosis. ADH acting on the basolateral V2 receptor inserts aquaporin-2 into the apical membrane, making this the segment that determines final urine osmolarity (50-1200 mOsm/L)."
+    },
+    {
+      "id": "cd-alpha-intercalated-cell",
+      "name": "Collecting duct — alpha (type A) intercalated cell",
+      "abbrev": "CD (alpha-IC)",
+      "percentNaReabsorbed": 0,
+      "transporters": [
+        "H+-ATPase (proton pump), apical — secretes H+, stimulated by aldosterone",
+        "H+/K+-ATPase, apical — secretes H+ in exchange for K+ reabsorption (activated in hypokalemia)",
+        "Cl-/HCO3- exchanger (AE1 / band 3), basolateral — returns new HCO3- to blood",
+        "Cytosolic carbonic anhydrase II",
+        "Urinary buffers: ammonia (NH3 → NH4+ trapping) and titratable acid (HPO4 2-)"
+      ],
+      "drugsActingHere": ["spironolactone", "eplerenone", "amiloride", "triamterene"],
+      "notes": "Does not reabsorb a meaningful fraction of filtered Na+; its job is net acid excretion and generation of new bicarbonate. H+ secretion depends on the lumen-negative voltage created by principal cell ENaC and on aldosterone stimulation of the H+-ATPase — so K+-sparing diuretics indirectly impair acidification and produce a hyperkalemic normal anion gap (type 4-like) metabolic acidosis, while loops and thiazides do the opposite (enhanced distal Na+ delivery plus secondary hyperaldosteronism → hypokalemic metabolic alkalosis). Defective H+-ATPase function here causes distal (type 1) renal tubular acidosis with a urine pH that cannot fall below 5.5. The beta (type B) intercalated cell is its mirror image, secreting HCO3- via pendrin during alkalosis."
+    }
+  ]
+}

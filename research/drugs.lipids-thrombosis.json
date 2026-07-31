@@ -1,0 +1,1142 @@
+{
+  "domain": "lipids-thrombosis",
+  "title": "Lipid-lowering, antithrombotic, and antianginal agents (USMLE Step 1)",
+  "scopeNote": "Step 1 high-yield agents only. Most drugs here have little or no direct effect on the simulator's hemodynamic/renal state variables; the pharmacology content (mechanism, monitoring, reversal, adverse effects) is the teaching value. Nitrates and beta blockers are the exceptions and carry full hemodynamic effect vectors.",
+  "lipidEffectTable": {
+    "note": "First-Aid-style summary. Arrow count = relative magnitude. Percentages are typical monotherapy ranges; exact numbers vary by agent and dose and are NOT usually tested — the DIRECTION and RELATIVE RANK are.",
+    "rankMnemonics": [
+      "Best LDL lowering: PCSK9 inhibitors > high-intensity statins > ezetimibe / bempedoic acid / resins",
+      "Best HDL raising: niacin > fibrates > statins",
+      "Best triglyceride lowering: fibrates > niacin ~ omega-3 (high dose) > statins",
+      "ONLY class that RAISES triglycerides: bile acid resins"
+    ],
+    "rows": [
+      {
+        "agent": "Statins (HMG-CoA reductase inhibitors)",
+        "ldl": "↓↓↓ (−30% to −55%)",
+        "hdl": "↑ (+5% to +10%)",
+        "tg": "↓ (−10% to −30%)",
+        "signatureAdverse": "Myopathy/rhabdomyolysis (worse with fibrates, especially gemfibrozil, and with niacin); hepatotoxicity (↑ transaminases)"
+      },
+      {
+        "agent": "Ezetimibe",
+        "ldl": "↓↓ (≈ −18% to −20%)",
+        "hdl": "↔ / slight ↑",
+        "tg": "↔ / slight ↓",
+        "signatureAdverse": "Rare ↑ LFTs; myopathy risk rises when combined with a statin; diarrhea"
+      },
+      {
+        "agent": "PCSK9 inhibitors (evolocumab, alirocumab)",
+        "ldl": "↓↓↓↓ (−50% to −70%)",
+        "hdl": "slight ↑",
+        "tg": "slight ↓",
+        "signatureAdverse": "Injection-site reaction, myalgia; neurocognitive complaints (\"delirium\") are listed in review books but the prospective EBBINGHAUS trial found NO excess vs placebo — treat as an unconfirmed signal, not established toxicity"
+      },
+      {
+        "agent": "Bempedoic acid",
+        "ldl": "↓↓ (−18% to −25% alone; ≈ −38% with ezetimibe)",
+        "hdl": "slight ↓",
+        "tg": "↔",
+        "signatureAdverse": "Hyperuricemia/gout, tendon rupture — but NO myopathy (liver-specific activation)"
+      },
+      {
+        "agent": "Fibrates (fenofibrate, gemfibrozil)",
+        "ldl": "↓ (−10% to −20%)",
+        "hdl": "↑↑ (+5% to +20%)",
+        "tg": "↓↓↓ (−40% to −50%) — best TG lowering",
+        "signatureAdverse": "Myopathy (↑↑ with statins), cholesterol GALLSTONES, ↑ LFTs, benign ↑ creatinine (fenofibrate)"
+      },
+      {
+        "agent": "Niacin (nicotinic acid)",
+        "ldl": "↓↓ (−10% to −25%)",
+        "hdl": "↑↑↑ (+15% to +35%) — best HDL raising",
+        "tg": "↓↓ (−20% to −40%)",
+        "signatureAdverse": "Cutaneous FLUSHING with warmth/pruritus (prostaglandin-mediated; blunted by aspirin pretreatment), hyperglycemia, hyperuricemia/gout, hepatotoxicity"
+      },
+      {
+        "agent": "Bile acid resins (cholestyramine, colestipol, colesevelam)",
+        "ldl": "↓↓ (−15% to −30%)",
+        "hdl": "slight ↑",
+        "tg": "↑ — the only class that raises TGs",
+        "signatureAdverse": "GI upset/bloating, ↓ absorption of fat-soluble vitamins (A, D, E, K) and other drugs, cholesterol GALLSTONES"
+      },
+      {
+        "agent": "Omega-3 fatty acids (icosapent ethyl = EPA; EPA/DHA)",
+        "ldl": "↔ (EPA-only) or ↑ (DHA-containing preparations)",
+        "hdl": "↔ / slight ↑",
+        "tg": "↓↓ (−20% to −45% at high dose)",
+        "signatureAdverse": "Fishy aftertaste/eructation, GI upset, ↑ bleeding tendency, ↑ atrial fibrillation (icosapent ethyl)"
+      }
+    ]
+  },
+  "antianginalTable": {
+    "note": "The classic First Aid antianginal table. All three columns share the same goal: reduce myocardial O2 consumption (MVO2) by reducing the determinants — wall tension (preload × afterload), heart rate, and contractility. Verapamil/diltiazem behave like beta blockers; nifedipine (dihydropyridine) behaves like nitrates.",
+    "columns": ["Nitrates (affect PRELOAD)", "Beta blockers (affect AFTERLOAD/HR/contractility)", "Nitrates + Beta blockers"],
+    "rows": [
+      {
+        "parameter": "End-diastolic volume (preload)",
+        "nitrates": "↓",
+        "betaBlockers": "↑",
+        "combined": "↔ or ↓ (First Aid answers this cell 'no effect or ↓' — the two oppose, and nitrate venodilation can win)"
+      },
+      {
+        "parameter": "Blood pressure",
+        "nitrates": "↓",
+        "betaBlockers": "↓",
+        "combined": "↓↓"
+      },
+      {
+        "parameter": "Contractility",
+        "nitrates": "↑ (reflex)",
+        "betaBlockers": "↓",
+        "combined": "↔ little/no effect — the β-blocker cancels the nitrate reflex ↑ inotropy (this is the First Aid answer for this cell; do NOT answer '↓')"
+      },
+      {
+        "parameter": "Heart rate",
+        "nitrates": "↑ (reflex)",
+        "betaBlockers": "↓",
+        "combined": "↓ (beta blocker wins)"
+      },
+      {
+        "parameter": "Ejection time",
+        "nitrates": "↓",
+        "betaBlockers": "↑",
+        "combined": "↔ (little/no effect)"
+      },
+      {
+        "parameter": "Myocardial O2 consumption (MVO2)",
+        "nitrates": "↓",
+        "betaBlockers": "↓",
+        "combined": "↓↓ (greatest reduction — why combination therapy is used)"
+      }
+    ],
+    "ranolazineNote": "Ranolazine does NOT fit this table: it inhibits the late inward Na+ current and reduces diastolic wall tension with essentially no clinically meaningful change in heart rate or blood pressure. Used as add-on for refractory angina.",
+    "highYieldTraps": [
+      "Nitrates are contraindicated in right ventricular infarction (preload-dependent) and in hypertrophic obstructive cardiomyopathy / severe aortic stenosis (↓ preload worsens obstruction / drops output).",
+      "Beta blockers are relatively contraindicated in vasospastic (Prinzmetal) angina and in cocaine-induced chest pain — unopposed alpha-mediated coronary vasoconstriction.",
+      "Reflex tachycardia from nitrates is prevented by adding a beta blocker — the pharmacologic rationale for combination therapy."
+    ]
+  },
+  "anticoagulationQuickTable": {
+    "note": "Monitoring test / reversal agent grid — one of the most frequently tested Step 1 tables.",
+    "rows": [
+      {"drug": "Aspirin", "monitor": "Bleeding time ↑ (PT and PTT normal)", "reversal": "None; platelet transfusion if life-threatening", "crossesPlacenta": "Yes"},
+      {"drug": "Clopidogrel / prasugrel / ticagrelor", "monitor": "None routine (bleeding time ↑)", "reversal": "None; platelet transfusion (less effective for ticagrelor)", "crossesPlacenta": "Yes"},
+      {"drug": "Unfractionated heparin", "monitor": "aPTT (PTT)", "reversal": "Protamine sulfate", "crossesPlacenta": "No — anticoagulant of choice in pregnancy"},
+      {"drug": "LMWH (enoxaparin)", "monitor": "None routine; anti-Xa level if needed (renal failure, pregnancy, obesity)", "reversal": "Protamine sulfate — only PARTIAL reversal", "crossesPlacenta": "No — safe in pregnancy"},
+      {"drug": "Fondaparinux", "monitor": "None routine; anti-Xa level", "reversal": "None effective (protamine does NOT work)", "crossesPlacenta": "No"},
+      {"drug": "Argatroban / bivalirudin", "monitor": "aPTT", "reversal": "None specific", "crossesPlacenta": "No"},
+      {"drug": "Warfarin", "monitor": "PT / INR (extrinsic pathway)", "reversal": "Vitamin K (slow, hours-days) + 4-factor PCC or FFP (immediate)", "crossesPlacenta": "YES — teratogenic"},
+      {"drug": "Apixaban / rivaroxaban / edoxaban", "monitor": "None routine", "reversal": "Andexanet alfa (decoy factor Xa); PCC as alternative", "crossesPlacenta": "Yes — avoid in pregnancy"},
+      {"drug": "Dabigatran", "monitor": "None routine", "reversal": "Idarucizumab (monoclonal antibody fragment); dialyzable", "crossesPlacenta": "Yes — avoid in pregnancy"},
+      {"drug": "Alteplase / tenecteplase / reteplase", "monitor": "PT ↑ and PTT ↑, platelet count unchanged", "reversal": "Aminocaproic acid or tranexamic acid; FFP / cryoprecipitate to replace fibrinogen", "crossesPlacenta": "No (large molecule) but relatively contraindicated"}
+    ]
+  },
+  "drugs": [
+    {
+      "id": "atorvastatin",
+      "name": "Atorvastatin",
+      "aka": ["rosuvastatin", "simvastatin", "pravastatin", "lovastatin", "statins", "HMG-CoA reductase inhibitors"],
+      "class": "HMG-CoA reductase inhibitor (statin)",
+      "classId": "statins",
+      "target": "HMG-CoA reductase (3-hydroxy-3-methylglutaryl-CoA reductase), the rate-limiting enzyme of the mevalonate pathway",
+      "site": "Hepatocyte smooth endoplasmic reticulum",
+      "moa": "Competitively inhibits HMG-CoA reductase, blocking conversion of HMG-CoA to mevalonate and thereby reducing de novo hepatic cholesterol synthesis. Depletion of intracellular cholesterol upregulates hepatocyte surface LDL receptors via SREBP-2, increasing clearance of LDL and its precursors from plasma. Additional pleiotropic effects include plaque stabilization and reduced vascular inflammation.",
+      "effects": {},
+      "effectNotes": "No direct hemodynamic or renal action; benefit is atherosclerotic risk reduction over months to years, and it is PROPORTIONAL to the absolute LDL-C reduction achieved (Cholesterol Treatment Trialists meta-analyses: roughly 22% fewer major vascular events and ~10% lower all-cause mortality per 1.0 mmol/L [≈39 mg/dL] LDL-C lowered). Pleiotropic effects exist but do not make the benefit independent of LDL lowering.",
+      "uses": [
+        "Primary and secondary prevention of atherosclerotic cardiovascular disease",
+        "Post-ACS / post-MI (high-intensity statin regardless of baseline LDL)",
+        "Familial hypercholesterolemia",
+        "Diabetes mellitus with elevated cardiovascular risk",
+        "Ischemic stroke / TIA of atherosclerotic origin"
+      ],
+      "adverse": [
+        "Myopathy — myalgias, myositis, rhabdomyolysis with ↑ CK and myoglobinuric acute kidney injury (buzzword: dark urine + muscle pain + ↑ CK)",
+        "Risk of myopathy markedly increased by fibrates (especially GEMFIBROZIL), niacin, and CYP3A4 inhibitors (macrolides, azoles, grapefruit juice, cyclosporine, protease inhibitors)",
+        "Hepatotoxicity — asymptomatic ↑ transaminases (dose-dependent)",
+        "Statin-associated autoimmune necrotizing myopathy (anti-HMGCR antibodies) — persists after drug is stopped",
+        "Modest ↑ in new-onset type 2 diabetes / HbA1c"
+      ],
+      "contra": [
+        "Pregnancy and breastfeeding (cholesterol needed for fetal steroid and membrane synthesis) — classically taught as contraindicated",
+        "Active liver disease / persistently elevated transaminases",
+        "Caution with concurrent gemfibrozil or strong CYP3A4 inhibitors"
+      ],
+      "pearls": [
+        "Statins are the single best LDL-lowering oral class and the only lipid drug class with consistently proven mortality benefit.",
+        "Lovastatin and simvastatin are PRODRUGS metabolized by CYP3A4 — highest interaction risk; pravastatin and rosuvastatin are minimally CYP3A4-dependent and are the classic 'safer with a macrolide' answers.",
+        "Vignette: patient started on simvastatin, then given clarithromycin or itraconazole → develops muscle pain and myoglobinuria.",
+        "Check baseline LFTs; routine CK monitoring is NOT recommended unless symptomatic.",
+        "Statins also modestly lower triglycerides and raise HDL, but are not first-line for either."
+      ],
+      "electrolytes": "No direct electrolyte effect; rhabdomyolysis causes hyperkalemia, hyperphosphatemia, hypocalcemia, and elevated creatinine from myoglobinuric AKI.",
+      "sources": ["First Aid Step 1 — Cardiovascular Pharmacology, lipid-lowering agents", "Katzung, Agents Used in Dyslipidemia", "https://www.ncbi.nlm.nih.gov/books/NBK541128/"]
+    },
+    {
+      "id": "ezetimibe",
+      "name": "Ezetimibe",
+      "aka": ["Zetia"],
+      "class": "Cholesterol absorption inhibitor",
+      "classId": "cholesterol-absorption-inhibitors",
+      "target": "Niemann-Pick C1-Like 1 (NPC1L1) sterol transporter",
+      "site": "Brush border of jejunal enterocytes (small intestine)",
+      "moa": "Blocks NPC1L1-mediated uptake of dietary and biliary cholesterol at the intestinal brush border. The resulting fall in cholesterol delivery to the liver upregulates hepatic LDL receptors and increases plasma LDL clearance.",
+      "effects": {},
+      "effectNotes": "No direct hemodynamic or renal effect; lowers LDL by roughly 18–20% as monotherapy and adds incremental LDL lowering and event reduction on top of a statin.",
+      "uses": [
+        "Add-on to a maximally tolerated statin when LDL goal is not met",
+        "Statin intolerance (as monotherapy or with bempedoic acid)",
+        "Familial hypercholesterolemia (adjunct)",
+        "Sitosterolemia (phytosterolemia)"
+      ],
+      "adverse": [
+        "Generally very well tolerated",
+        "Diarrhea, abdominal pain",
+        "Rare ↑ LFTs, especially when combined with a statin",
+        "Myalgia / myopathy risk is increased when combined with a statin"
+      ],
+      "contra": [
+        "Active liver disease when used in combination with a statin",
+        "Pregnancy (when used with a statin)"
+      ],
+      "pearls": [
+        "Ezetimibe is the classic answer for 'inhibits cholesterol absorption at the small intestine brush border / NPC1L1'.",
+        "IMPROVE-IT: adding ezetimibe to simvastatin after ACS reduced cardiovascular events — proof that non-statin LDL lowering also helps.",
+        "Sitosterolemia is caused by loss-of-function of ABCG5/ABCG8 (which normally pump plant sterols back into the gut lumen); ezetimibe is the treatment.",
+        "Does not meaningfully change HDL or triglycerides — an LDL-selective drug."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — lipid-lowering agents", "Katzung, Agents Used in Dyslipidemia", "https://www.ncbi.nlm.nih.gov/books/NBK541128/"]
+    },
+    {
+      "id": "evolocumab",
+      "name": "Evolocumab",
+      "aka": ["alirocumab", "PCSK9 inhibitors", "Repatha", "Praluent"],
+      "class": "PCSK9 inhibitor (monoclonal antibody)",
+      "classId": "pcsk9-inhibitors",
+      "target": "Proprotein convertase subtilisin/kexin type 9 (PCSK9), a secreted serine protease",
+      "site": "Plasma / hepatocyte cell surface (LDL receptor recycling pathway)",
+      "moa": "PCSK9 normally binds the hepatocyte LDL receptor and directs the receptor–LDL complex to lysosomal degradation rather than recycling. A monoclonal antibody against PCSK9 prevents this binding, so LDL receptors are recycled back to the cell surface; the resulting increase in surface LDL receptor density produces very large reductions in plasma LDL.",
+      "effects": {},
+      "effectNotes": "No direct hemodynamic or renal effect; produces the largest LDL reduction of any available class (−50% to −70%) on top of statin therapy.",
+      "uses": [
+        "Heterozygous and homozygous familial hypercholesterolemia",
+        "Atherosclerotic cardiovascular disease with LDL above goal on maximally tolerated statin plus ezetimibe",
+        "Documented statin intolerance"
+      ],
+      "adverse": [
+        "Injection-site reactions (given subcutaneously every 2–4 weeks)",
+        "Myalgia",
+        "Nasopharyngitis / flu-like symptoms",
+        "Neurocognitive complaints including delirium and confusion are listed by review books, but the prospectively designed EBBINGHAUS substudy of FOURIER found no difference from placebo in executive function, working memory, or psychomotor speed even at LDL <25 mg/dL — know it as the classic exam association while recognizing it is not an established drug effect"
+      ],
+      "contra": [
+        "Serious hypersensitivity to the antibody",
+        "Cost and parenteral administration limit routine use"
+      ],
+      "pearls": [
+        "GAIN-of-function mutations in PCSK9 cause autosomal dominant familial hypercholesterolemia; LOSS-of-function mutations cause lifelong low LDL with reduced coronary disease — the human genetics that validated the drug target.",
+        "Contrast with the other two causes of familial hypercholesterolemia: LDL receptor mutations (most common) and apoB-100 mutations (familial defective apoB).",
+        "Inclisiran is a small interfering RNA (siRNA) that silences hepatic PCSK9 mRNA — same pathway, dosed only twice yearly.",
+        "Homozygous familial hypercholesterolemia with complete absence of LDL receptors responds poorly, because the drug works by preserving receptors that must exist in the first place."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — lipid-lowering agents", "Katzung, Agents Used in Dyslipidemia", "https://www.ncbi.nlm.nih.gov/books/NBK541128/"]
+    },
+    {
+      "id": "bempedoic-acid",
+      "name": "Bempedoic acid",
+      "aka": ["Nexletol", "ETC-1002"],
+      "class": "ATP-citrate lyase inhibitor (oral, liver-selective prodrug)",
+      "classId": "atp-citrate-lyase-inhibitors",
+      "target": "ATP-citrate lyase (ACLY) — an enzyme UPSTREAM of HMG-CoA reductase in the cholesterol synthesis pathway (it supplies the cytosolic acetyl-CoA that feeds thiolase → HMG-CoA synthase → HMG-CoA reductase, so it is several steps above the statin target, not the immediately preceding enzyme)",
+      "site": "Hepatocyte cytosol (activation is liver-restricted)",
+      "moa": "A prodrug that must be conjugated to its active CoA thioester by very-long-chain acyl-CoA synthetase 1 (ACSVL1), an enzyme essentially confined to the liver. The active form inhibits ATP-citrate lyase, reducing the acetyl-CoA available for cholesterol synthesis; the resulting fall in hepatic cholesterol upregulates LDL receptors and increases LDL clearance.",
+      "effects": {
+        "uricAcid": 1
+      },
+      "effectNotes": "No hemodynamic effect; raises serum uric acid by roughly 0.6–0.9 mg/dL (competes with uric acid for renal OAT2 secretion), which can precipitate gout.",
+      "uses": [
+        "Statin-intolerant patients requiring LDL lowering",
+        "Add-on to maximally tolerated statin (often as a fixed-dose combination with ezetimibe)",
+        "Heterozygous familial hypercholesterolemia"
+      ],
+      "adverse": [
+        "Hyperuricemia and gout (buzzword: new podagra after starting a lipid drug)",
+        "Tendon rupture — higher risk over age 60, in renal impairment, and with concurrent corticosteroids or fluoroquinolones",
+        "↑ LFTs",
+        "Increased simvastatin/pravastatin levels (avoid high-dose simvastatin)"
+      ],
+      "contra": [
+        "Pregnancy and breastfeeding",
+        "Caution with a history of gout or tendon disorders"
+      ],
+      "pearls": [
+        "The single highest-yield fact: bempedoic acid does NOT cause myopathy, because skeletal muscle lacks ACSVL1 and cannot activate the prodrug — the drug is only 'turned on' in the liver.",
+        "Mechanistically it acts upstream of the statin target in the same pathway: ACLY makes the cytosolic acetyl-CoA that feeds HMG-CoA synthase and then HMG-CoA reductase.",
+        "Vignette: statin-intolerant patient with prior myalgias started on a new oral LDL-lowering pill who then develops an acutely painful, swollen first MTP joint.",
+        "CLEAR Outcomes showed cardiovascular event reduction in statin-intolerant patients."
+      ],
+      "electrolytes": "Raises serum uric acid; no direct Na/K/Ca/Mg or acid-base effect.",
+      "sources": ["https://www.aafp.org/pubs/afp/issues/2021/0315/p377.html", "https://www.ncbi.nlm.nih.gov/books/NBK594232/", "https://www.nature.com/articles/ncomms13457", "https://www.nejm.org/doi/full/10.1056/NEJMoa2215024"]
+    },
+    {
+      "id": "fenofibrate",
+      "name": "Fenofibrate",
+      "aka": ["gemfibrozil", "bezafibrate", "fibrates", "fibric acid derivatives"],
+      "class": "Fibrate (PPAR-alpha agonist)",
+      "classId": "fibrates",
+      "target": "Peroxisome proliferator-activated receptor alpha (PPAR-α), a nuclear transcription factor",
+      "site": "Hepatocyte nucleus (with downstream effects on capillary endothelial lipoprotein lipase)",
+      "moa": "Activates PPAR-α, which upregulates lipoprotein lipase (LPL) and downregulates apoC-III (an LPL inhibitor), markedly accelerating clearance of triglyceride-rich VLDL and chylomicrons. PPAR-α activation also induces apoA-I and apoA-II, raising HDL, and increases hepatic fatty acid oxidation, further reducing VLDL output.",
+      "effects": {
+        "serumCr": 1
+      },
+      "effectNotes": "No true hemodynamic effect; fenofibrate reversibly raises serum creatinine, most likely by increasing the metabolic PRODUCTION rate of creatinine, WITHOUT lowering true GFR — inulin and PAH clearances are unchanged, and tubular creatinine secretion is NOT impaired (Hottelart et al.). A classic 'pseudo-renal-failure' distractor.",
+      "uses": [
+        "Severe hypertriglyceridemia (>500 mg/dL) to prevent acute pancreatitis — the key indication",
+        "Familial dysbetalipoproteinemia (type III hyperlipidemia) — first-line",
+        "Mixed dyslipidemia with high triglycerides and low HDL",
+        "Familial hyperchylomicronemia (type I) — limited benefit since LPL itself may be absent"
+      ],
+      "adverse": [
+        "Myopathy / rhabdomyolysis — risk is greatly amplified when combined with a statin, especially GEMFIBROZIL",
+        "Cholesterol GALLSTONES — PPAR-α downregulates cholesterol 7α-hydroxylase, reducing bile acid synthesis and making bile lithogenic",
+        "↑ LFTs / hepatotoxicity",
+        "Reversible ↑ serum creatinine (fenofibrate)",
+        "GI upset"
+      ],
+      "contra": [
+        "Severe hepatic or renal impairment",
+        "Preexisting gallbladder disease",
+        "Combination of gemfibrozil with a statin should be avoided (fenofibrate is the safer partner)"
+      ],
+      "pearls": [
+        "Fibrates are the most effective triglyceride-lowering drug class (up to −50%).",
+        "Why gemfibrozil is the dangerous statin partner: it inhibits statin glucuronidation and OATP1B1-mediated hepatic uptake, raising statin exposure several-fold. Fenofibrate does not use that pathway.",
+        "Two lipid classes cause cholesterol gallstones — fibrates and bile acid resins.",
+        "Vignette: patient with triglycerides >1000 mg/dL, epigastric pain radiating to the back, and lipemic serum → hypertriglyceridemia-induced pancreatitis; treat the triglycerides with a fibrate.",
+        "Fenofibrate is mildly URICOSURIC (it can lower serum urate) — the opposite of niacin and bempedoic acid."
+      ],
+      "electrolytes": "No direct electrolyte effect; benign rise in serum creatinine with fenofibrate. Rhabdomyolysis, if it occurs, causes hyperkalemia and hyperphosphatemia.",
+      "sources": ["First Aid Step 1 — lipid-lowering agents", "https://pubmed.ncbi.nlm.nih.gov/11701475/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3329840/", "Katzung, Agents Used in Dyslipidemia"]
+    },
+    {
+      "id": "niacin",
+      "name": "Niacin",
+      "aka": ["nicotinic acid", "vitamin B3"],
+      "class": "Nicotinic acid derivative (lipid-lowering)",
+      "classId": "niacin",
+      "target": "GPR109A (HM74A / HCAR2), a Gi-coupled receptor on adipocytes; downstream inhibition of hormone-sensitive lipase",
+      "site": "Adipose tissue (primary), with secondary reduction of hepatic VLDL synthesis; EPIDERMAL Langerhans cells (and keratinocytes in the late phase) mediate flushing",
+      "moa": "Activation of adipocyte GPR109A lowers cAMP and inhibits hormone-sensitive lipase, reducing free fatty acid release into the portal circulation. Less substrate reaching the liver means less VLDL (and therefore less LDL) synthesis and secretion. Niacin also reduces hepatic clearance of apoA-I, which raises HDL more than any other agent.",
+      "effects": {
+        "uricAcid": 1,
+        "svr": -1
+      },
+      "effectNotes": "The vasodilation is cutaneous, prostaglandin-mediated, and transient (flushing within 15–30 minutes of a dose, tachyphylaxis over weeks); there is no sustained systemic hemodynamic effect. Hyperuricemia is persistent while on therapy.",
+      "uses": [
+        "Historically used to raise HDL and lower LDL/triglycerides",
+        "Hypertriglyceridemia and mixed dyslipidemia in statin-intolerant patients",
+        "Note: large outcome trials (AIM-HIGH, HPS2-THRIVE) failed to show added benefit on top of a statin, so clinical use has fallen sharply — but the pharmacology remains high-yield"
+      ],
+      "adverse": [
+        "Cutaneous FLUSHING with warmth and pruritus — mediated by GPR109A on epidermal Langerhans cells (early, COX-1/PGD2-PGE2) and keratinocytes (late, COX-2/PGE2); blunted by taking aspirin or an NSAID ~30 minutes before the dose, and by tolerance over time",
+        "HYPERGLYCEMIA (insulin resistance) — caution in diabetes",
+        "HYPERURICEMIA and precipitation of gout",
+        "Hepatotoxicity — worse with sustained-release preparations",
+        "Acanthosis nigricans, dry skin, GI upset"
+      ],
+      "contra": [
+        "Active liver disease",
+        "Active peptic ulcer disease",
+        "Caution in poorly controlled diabetes and in gout"
+      ],
+      "pearls": [
+        "Niacin raises HDL better than any other drug — the classic 'best HDL-raising agent' answer.",
+        "The aspirin-blocks-the-flush question is one of the most repeated pharmacology stems: the flush is PROSTAGLANDIN-mediated, not histamine-mediated, so antihistamines do not help.",
+        "Two lipid drugs raise uric acid and can trigger gout: niacin and bempedoic acid.",
+        "Deficiency of niacin causes pellagra (diarrhea, dermatitis, dementia) — do not confuse the vitamin deficiency with the pharmacologic dose used for lipids.",
+        "The lipid-lowering dose (1–3 g/day) is far above the nutritional requirement."
+      ],
+      "electrolytes": "Raises uric acid; causes hyperglycemia. No direct Na/K/Ca/Mg or acid-base effect.",
+      "sources": ["First Aid Step 1 — lipid-lowering agents", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2779993/", "https://pubmed.ncbi.nlm.nih.gov/17008871/", "https://www.ncbi.nlm.nih.gov/books/NBK548176/"]
+    },
+    {
+      "id": "cholestyramine",
+      "name": "Cholestyramine",
+      "aka": ["colestipol", "colesevelam", "bile acid resins", "bile acid sequestrants"],
+      "class": "Bile acid sequestrant (anion-exchange resin)",
+      "classId": "bile-acid-sequestrants",
+      "target": "Bile acids in the intestinal lumen (non-absorbable polymer binds them; prevents ASBT-mediated reuptake)",
+      "site": "Terminal ileum / intestinal lumen — interrupts enterohepatic circulation",
+      "moa": "A non-absorbed resin that binds bile acids in the gut and forces their fecal excretion, interrupting the enterohepatic circulation. The liver compensates by diverting cholesterol into new bile acid synthesis via cholesterol 7α-hydroxylase, depleting hepatic cholesterol and upregulating LDL receptors, which lowers plasma LDL.",
+      "effects": {
+        "serumHCO3": -1
+      },
+      "effectNotes": "No hemodynamic effect; the chloride-form resin exchanges Cl− for bile acids and can produce a hyperchloremic non-anion-gap metabolic acidosis, most often in children or in patients with renal impairment.",
+      "uses": [
+        "LDL lowering in statin-intolerant patients or as add-on therapy",
+        "Pruritus of cholestasis (binds the bile acids that cause itching)",
+        "Bile acid (secretory) diarrhea, e.g., after ileal resection or in Crohn disease",
+        "Colesevelam additionally lowers HbA1c in type 2 diabetes",
+        "Adjunct binder in Clostridioides difficile toxin-mediated disease (historical)"
+      ],
+      "adverse": [
+        "GI upset — bloating, constipation, bad taste, poor patient compliance",
+        "↓ absorption of FAT-SOLUBLE VITAMINS (A, D, E, K) — vitamin K malabsorption can prolong PT",
+        "Cholesterol GALLSTONES",
+        "RAISES triglycerides — the only lipid class that does so",
+        "Binds and reduces absorption of co-administered drugs: digoxin, warfarin, thiazides, levothyroxine, statins, fat-soluble vitamins",
+        "Hyperchloremic non-anion-gap metabolic acidosis (chloride-for-bile-acid exchange)"
+      ],
+      "contra": [
+        "Serum triglycerides >400–500 mg/dL (risk of worsening hypertriglyceridemia and pancreatitis)",
+        "Complete biliary obstruction (no bile acids in the lumen to bind)",
+        "Bowel obstruction; use caution with severe constipation"
+      ],
+      "pearls": [
+        "Give other drugs 1 hour before or 4 hours after the resin to avoid binding.",
+        "Colesevelam has the fewest GI side effects and the least drug binding — the 'better tolerated resin' answer.",
+        "Resins are safe in pregnancy because they are not systemically absorbed — a common answer for treating hyperlipidemia in a pregnant patient.",
+        "Bile acid loss removes FXR-mediated negative feedback on cholesterol 7α-hydroxylase, which is why bile acid synthesis goes UP while LDL goes DOWN.",
+        "Two lipid classes cause gallstones: resins and fibrates."
+      ],
+      "electrolytes": "Can cause hyperchloremic (normal anion gap) metabolic acidosis; vitamin K malabsorption prolongs PT; may reduce vitamin D absorption and thus calcium absorption over time.",
+      "sources": ["First Aid Step 1 — lipid-lowering agents", "Goldberg's Clinical Physiology of Acid-Base — causes of non-anion-gap metabolic acidosis", "Katzung, Agents Used in Dyslipidemia"]
+    },
+    {
+      "id": "omega-3-fatty-acids",
+      "name": "Omega-3 fatty acids",
+      "aka": ["icosapent ethyl", "EPA", "eicosapentaenoic acid", "DHA", "fish oil", "Vascepa", "Lovaza"],
+      "class": "Marine omega-3 fatty acid (triglyceride-lowering)",
+      "classId": "omega-3-fatty-acids",
+      "target": "Hepatic triglyceride and VLDL synthesis (reduced substrate availability, ↓ DGAT and ↑ fatty acid beta-oxidation)",
+      "site": "Liver",
+      "moa": "High-dose marine omega-3 fatty acids reduce hepatic triglyceride synthesis and VLDL/apoB secretion while increasing fatty acid beta-oxidation, lowering plasma triglycerides by 20–45%. Icosapent ethyl (purified EPA) additionally has plaque-stabilizing and anti-inflammatory effects.",
+      "effects": {},
+      "effectNotes": "No hemodynamic or renal effect; the lipid effect is triglyceride-selective, and DHA-containing preparations can paradoxically raise LDL while purified EPA does not.",
+      "uses": [
+        "Severe hypertriglyceridemia (>500 mg/dL) to reduce pancreatitis risk",
+        "Icosapent ethyl as add-on to a statin in patients with residual hypertriglyceridemia and high cardiovascular risk (REDUCE-IT)"
+      ],
+      "adverse": [
+        "Fishy aftertaste and eructation (belching), dyspepsia",
+        "Increased bleeding tendency (mild antiplatelet effect)",
+        "Atrial fibrillation / atrial flutter — a recognized signal with icosapent ethyl",
+        "DHA-containing preparations can raise LDL"
+      ],
+      "contra": [
+        "Known fish or shellfish hypersensitivity (relative)",
+        "Caution with concurrent anticoagulant or antiplatelet therapy"
+      ],
+      "pearls": [
+        "Triglyceride-selective: the answer when a stem asks for an agent that lowers triglycerides but essentially does not touch LDL.",
+        "Icosapent ethyl is pure EPA; mixed EPA/DHA products are the ones that raise LDL.",
+        "For triglycerides >1000 mg/dL with pancreatitis, a fibrate remains the more powerful choice."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — lipid-lowering agents", "Katzung, Agents Used in Dyslipidemia", "https://www.ncbi.nlm.nih.gov/books/NBK541128/"]
+    },
+    {
+      "id": "aspirin",
+      "name": "Aspirin",
+      "aka": ["acetylsalicylic acid", "ASA"],
+      "class": "Irreversible cyclooxygenase inhibitor (antiplatelet)",
+      "classId": "cox-inhibitor-antiplatelet",
+      "target": "Cyclooxygenase-1 and -2 (COX-1/COX-2); irreversible acetylation of a serine residue in the active site",
+      "site": "Platelet COX-1 (a membrane-bound enzyme of the dense tubular/endoplasmic reticulum system, not a cytosolic one) → thromboxane A2; gastric mucosa, kidney, and endothelium for off-target effects",
+      "moa": "Covalently acetylates COX-1 and COX-2, irreversibly blocking conversion of arachidonic acid to prostaglandin H2. In the anucleate platelet, thromboxane A2 synthesis cannot be regenerated, so inhibition of platelet aggregation and TXA2-mediated vasoconstriction lasts the platelet's 7–10 day lifespan. Low doses preferentially spare endothelial prostacyclin (PGI2), which nucleated endothelium can resynthesize.",
+      "effects": {
+        "gfr": -1,
+        "rbf": -1,
+        "natriuresis": -1,
+        "uricAcid": 1
+      },
+      "effectNotes": "Prostaglandin (PGE2/PGI2) blockade removes afferent arteriolar vasodilation, lowering renal blood flow and GFR and promoting Na retention — clinically significant mainly when renal perfusion is already prostaglandin-dependent (heart failure, cirrhosis, volume depletion, renal artery stenosis); low-dose salicylate reduces urate excretion (raises uric acid) whereas high doses are uricosuric.",
+      "uses": [
+        "Secondary prevention after MI, stroke/TIA, and in stable coronary artery disease",
+        "Acute coronary syndrome (chewed, immediately)",
+        "Dual antiplatelet therapy with a P2Y12 inhibitor after PCI/stenting",
+        "Analgesic, antipyretic, anti-inflammatory at higher doses",
+        "Kawasaki disease (one of the few pediatric indications despite Reye risk)"
+      ],
+      "adverse": [
+        "GI ulceration and bleeding (loss of cytoprotective PGE2)",
+        "TINNITUS — the classic marker of salicylate toxicity",
+        "Overdose: early respiratory alkalosis (direct medullary respiratory center stimulation) followed by anion-gap metabolic acidosis — the classic MIXED acid-base disorder",
+        "REYE SYNDROME in children with a viral illness (varicella, influenza) — hepatic encephalopathy with microvesicular fatty change",
+        "Aspirin-exacerbated respiratory disease (Samter triad: asthma, nasal polyps, aspirin sensitivity) from leukotriene shunting",
+        "Analgesic nephropathy / chronic interstitial nephritis with long-term use, and acute prerenal-pattern GFR decline in susceptible patients",
+        "Prolonged BLEEDING TIME with normal PT and PTT"
+      ],
+      "contra": [
+        "Children and teenagers with viral illness (Reye syndrome)",
+        "Active peptic ulcer disease or active GI bleeding",
+        "Aspirin-exacerbated respiratory disease / severe aspirin allergy",
+        "Third trimester of pregnancy at analgesic doses (premature closure of the ductus arteriosus)",
+        "Caution in advanced CKD and in G6PD deficiency"
+      ],
+      "pearls": [
+        "The one antiplatelet whose lab signature you must know: bleeding time ↑, PT normal, PTT normal, platelet count normal.",
+        "Effect lasts 7–10 days (platelet lifespan) — hold before major surgery; only a platelet transfusion 'reverses' it.",
+        "Alkalinize the urine with sodium bicarbonate in salicylate overdose to ion-trap salicylate and enhance excretion; hemodialysis for severe cases.",
+        "Uric acid effect is dose-dependent: low dose retains urate (can precipitate gout), high dose is uricosuric.",
+        "Aspirin pretreatment blunts niacin-induced flushing — a cross-topic favorite."
+      ],
+      "electrolytes": "Overdose produces a mixed respiratory alkalosis + anion-gap metabolic acidosis; therapeutic low dose raises uric acid and promotes modest Na and water retention.",
+      "sources": ["First Aid Step 1 — Cardiovascular and Musculoskeletal Pharmacology", "Goldberg's Clinical Physiology of Acid-Base — salicylate toxicity", "Katzung, NSAIDs and Antiplatelet Agents"]
+    },
+    {
+      "id": "clopidogrel",
+      "name": "Clopidogrel",
+      "aka": ["Plavix", "thienopyridine", "ticlopidine (older congener)"],
+      "class": "P2Y12 ADP receptor antagonist (irreversible thienopyridine prodrug)",
+      "classId": "p2y12-inhibitors",
+      "target": "Platelet P2Y12 ADP receptor (Gi-coupled)",
+      "site": "Platelet surface; hepatic CYP-mediated bioactivation required",
+      "moa": "A prodrug bioactivated mainly by hepatic CYP2C19 to a thiol metabolite that forms an irreversible disulfide bond with the platelet P2Y12 receptor. Blocking ADP signaling prevents the Gi-mediated fall in cAMP and prevents the conformational activation of GPIIb/IIIa, so fibrinogen cross-linking and platelet aggregation cannot occur for the platelet's lifespan.",
+      "effects": {},
+      "effectNotes": "No hemodynamic or renal effect; antiplatelet action persists 5–7 days after the last dose because receptor blockade is irreversible.",
+      "uses": [
+        "Acute coronary syndrome and after coronary stenting (dual antiplatelet therapy with aspirin)",
+        "Secondary prevention of ischemic stroke/TIA",
+        "Peripheral arterial disease",
+        "Aspirin-intolerant patients needing antiplatelet therapy"
+      ],
+      "adverse": [
+        "Bleeding",
+        "Neutropenia / agranulocytosis (much more with the obsolete ticlopidine)",
+        "Thrombotic thrombocytopenic purpura (TTP) — rare; classically associated with ticlopidine, occasionally reported with clopidogrel",
+        "Reduced efficacy in CYP2C19 poor metabolizers or with strong CYP2C19 inhibitors"
+      ],
+      "contra": [
+        "Active pathologic bleeding (intracranial hemorrhage, peptic ulcer bleed)",
+        "Hold 5–7 days before elective major surgery",
+        "Caution with omeprazole/esomeprazole (CYP2C19 inhibition — pantoprazole preferred)"
+      ],
+      "pearls": [
+        "The classic pharmacogenomics vignette: patient with a stent has recurrent in-stent thrombosis despite clopidogrel → CYP2C19 loss-of-function allele or concurrent omeprazole.",
+        "Blocks the same final common pathway as GPIIb/IIIa inhibitors but one step upstream — inhibits GPIIb/IIIa activation rather than the receptor itself.",
+        "Clopidogrel, prasugrel = irreversible thienopyridine prodrugs; ticagrelor = reversible, not a prodrug, not a thienopyridine.",
+        "Bernard-Soulier is a GPIb defect (platelet–vWF adhesion); Glanzmann is a GPIIb/IIIa defect (aggregation) — P2Y12 blockade pharmacologically mimics a Glanzmann-like aggregation defect."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — antiplatelet agents", "Katzung, Drugs Used in Disorders of Coagulation", "https://www.nejm.org/doi/full/10.1056/NEJMoa2111749"]
+    },
+    {
+      "id": "prasugrel",
+      "name": "Prasugrel",
+      "aka": ["Effient"],
+      "class": "P2Y12 ADP receptor antagonist (irreversible thienopyridine prodrug)",
+      "classId": "p2y12-inhibitors",
+      "target": "Platelet P2Y12 ADP receptor",
+      "site": "Platelet surface; bioactivated by intestinal esterases then a single hepatic CYP step",
+      "moa": "A thienopyridine prodrug that is converted to its active thiol metabolite more efficiently and more rapidly than clopidogrel (esterase hydrolysis followed by a single CYP-mediated oxidation), producing faster, greater, and less variable irreversible P2Y12 blockade.",
+      "effects": {},
+      "effectNotes": "No hemodynamic effect; greater platelet inhibition than clopidogrel translates into fewer ischemic events but more bleeding.",
+      "uses": [
+        "Acute coronary syndrome managed with percutaneous coronary intervention (particularly STEMI with stenting)"
+      ],
+      "adverse": [
+        "Bleeding — higher rates than clopidogrel, including fatal and intracranial bleeding",
+        "Thrombocytopenia, anemia",
+        "Rare TTP"
+      ],
+      "contra": [
+        "PRIOR STROKE OR TIA — absolute contraindication (net harm with excess intracranial hemorrhage in TRITON-TIMI 38)",
+        "Active pathologic bleeding",
+        "Caution/generally avoided in patients ≥75 years old or weighing <60 kg (dose reduction)",
+        "Not for patients likely to need urgent CABG"
+      ],
+      "pearls": [
+        "The single most tested prasugrel fact is the prior stroke/TIA contraindication — 'more potent than clopidogrel, but do not give it to someone who has had a stroke.'",
+        "Less dependent on CYP2C19 than clopidogrel, so pharmacogenomic non-response is much less of an issue.",
+        "Irreversible, like clopidogrel — hold 7 days before elective surgery."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — antiplatelet agents", "https://www.drugs.com/monograph/prasugrel.html", "TRITON-TIMI 38"]
+    },
+    {
+      "id": "ticagrelor",
+      "name": "Ticagrelor",
+      "aka": ["Brilinta", "cyclopentyltriazolopyrimidine"],
+      "class": "P2Y12 ADP receptor antagonist (reversible, non-thienopyridine)",
+      "classId": "p2y12-inhibitors",
+      "target": "Platelet P2Y12 ADP receptor — reversible ALLOSTERIC (non-competitive) binding at a site distinct from the ADP site",
+      "site": "Platelet surface; active as the parent drug (not a prodrug)",
+      "moa": "Binds the P2Y12 receptor reversibly at an allosteric site, so no hepatic bioactivation is needed and the effect wears off as plasma levels fall. Ticagrelor also inhibits cellular adenosine reuptake via ENT1, raising local adenosine — the basis of its characteristic dyspnea and bradyarrhythmias.",
+      "effects": {
+        "hr": -1
+      },
+      "effectNotes": "Adenosine accumulation can produce sinus bradycardia and ventricular pauses, particularly early in therapy; otherwise no meaningful hemodynamic or renal effect.",
+      "uses": [
+        "Acute coronary syndrome (medically managed or after PCI)",
+        "High-risk stable coronary artery disease",
+        "Alternative to clopidogrel in CYP2C19 loss-of-function carriers"
+      ],
+      "adverse": [
+        "Bleeding",
+        "DYSPNEA — the ticagrelor buzzword; adenosine-mediated, usually mild and self-limited",
+        "Ventricular pauses / bradyarrhythmias (adenosine-mediated), most common in the first week",
+        "↑ serum creatinine and ↑ uric acid",
+        "Requires strict twice-daily dosing — nonadherence causes rapid loss of effect because binding is reversible"
+      ],
+      "contra": [
+        "History of intracranial hemorrhage",
+        "Active pathologic bleeding",
+        "Severe hepatic impairment",
+        "Concurrent maintenance aspirin doses above 100 mg/day reduce ticagrelor's efficacy",
+        "Strong CYP3A4 inhibitors/inducers"
+      ],
+      "pearls": [
+        "Dyspnea + a P2Y12 inhibitor = ticagrelor, and the explanation is adenosine, not bronchospasm or heart failure.",
+        "Reversible binding is the key mechanistic contrast: platelet function recovers in ~3–5 days rather than requiring full platelet turnover, and it does not require CYP2C19 activation.",
+        "The aspirin dose cap (≤100 mg/day) is unique to ticagrelor among the P2Y12 inhibitors.",
+        "Platelet transfusion is less effective at reversing ticagrelor because free circulating drug will inhibit the transfused platelets too."
+      ],
+      "electrolytes": "May raise serum uric acid and serum creatinine modestly.",
+      "sources": ["First Aid Step 1 — antiplatelet agents", "Katzung, Drugs Used in Disorders of Coagulation", "PLATO trial", "https://www.nejm.org/doi/full/10.1056/NEJMoa2111749"]
+    },
+    {
+      "id": "abciximab",
+      "name": "Abciximab",
+      "aka": ["eptifibatide", "tirofiban", "GPIIb/IIIa inhibitors", "ReoPro", "Integrilin", "Aggrastat"],
+      "class": "Glycoprotein IIb/IIIa receptor antagonist",
+      "classId": "gp2b3a-inhibitors",
+      "target": "Platelet glycoprotein IIb/IIIa (integrin αIIbβ3) — the fibrinogen receptor",
+      "site": "Platelet surface (intravenous administration)",
+      "moa": "Blocks the final common pathway of platelet aggregation by occupying GPIIb/IIIa, so fibrinogen and von Willebrand factor cannot cross-link adjacent platelets. Abciximab is a monoclonal antibody Fab fragment; eptifibatide is a cyclic peptide derived from barbourin (a snake venom disintegrin); tirofiban is a small non-peptide antagonist.",
+      "effects": {},
+      "effectNotes": "No hemodynamic or renal effect; produces the most complete platelet inhibition of any class and correspondingly the highest bleeding risk.",
+      "uses": [
+        "Adjunct during percutaneous coronary intervention, especially with high thrombus burden or no-reflow",
+        "Unstable angina / NSTEMI in selected high-risk patients"
+      ],
+      "adverse": [
+        "Bleeding — the dominant risk",
+        "THROMBOCYTOPENIA — can be profound and occur within hours (a well-known abciximab effect, immune-mediated against the drug–receptor complex)",
+        "Hypotension, bradycardia during infusion"
+      ],
+      "contra": [
+        "Active internal bleeding or recent major surgery/trauma",
+        "History of intracranial hemorrhage, neoplasm, AVM, or aneurysm",
+        "Severe uncontrolled hypertension",
+        "Baseline thrombocytopenia",
+        "Eptifibatide and tirofiban are renally cleared — reduce dose or avoid in severe renal impairment"
+      ],
+      "pearls": [
+        "Glanzmann thrombasthenia is the inherited GPIIb/IIIa deficiency; these drugs are the pharmacologic phenocopy — normal platelet count, normal ristocetin agglutination, absent aggregation to ADP/collagen/epinephrine.",
+        "Check the platelet count within hours of starting abciximab — acute profound thrombocytopenia is the classic complication.",
+        "Abciximab's antiplatelet effect outlasts its plasma half-life because of tight receptor binding; eptifibatide and tirofiban wash out in hours.",
+        "GPIIb/IIIa inhibitors act downstream of both aspirin and P2Y12 inhibitors — the final common step."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — antiplatelet agents", "Katzung, Drugs Used in Disorders of Coagulation"]
+    },
+    {
+      "id": "cilostazol",
+      "name": "Cilostazol",
+      "aka": ["dipyridamole", "phosphodiesterase-3 inhibitors", "Pletal", "Persantine"],
+      "class": "Phosphodiesterase-3 inhibitor (antiplatelet / vasodilator)",
+      "classId": "pde3-inhibitors-antiplatelet",
+      "target": "Platelet and vascular smooth muscle phosphodiesterase-3 (PDE3); dipyridamole also inhibits adenosine reuptake",
+      "site": "Platelets and arterial smooth muscle",
+      "moa": "Inhibiting PDE3 prevents cAMP breakdown; the resulting rise in platelet cAMP suppresses aggregation, while the rise in vascular smooth muscle cAMP causes arterial vasodilation. Dipyridamole additionally blocks cellular adenosine uptake, raising extracellular adenosine, which further increases cAMP and dilates coronary arterioles.",
+      "effects": {
+        "svr": -1,
+        "map": -1,
+        "hr": 1,
+        "contractility": 1
+      },
+      "effectNotes": "Arterial (including coronary) vasodilation lowers systemic vascular resistance with reflex tachycardia; PDE3 inhibition also produces mild positive inotropy — the same mechanism as milrinone, which is why these drugs increase mortality in advanced systolic heart failure.",
+      "uses": [
+        "Cilostazol: intermittent claudication in peripheral arterial disease (improves walking distance)",
+        "Dipyridamole plus aspirin: secondary prevention of ischemic stroke",
+        "Dipyridamole (or regadenoson/adenosine): pharmacologic coronary vasodilator stress testing",
+        "Dipyridamole: prevention of thromboembolism with prosthetic heart valves (adjunct to warfarin)"
+      ],
+      "adverse": [
+        "Headache, flushing, dizziness (vasodilation)",
+        "Hypotension and reflex tachycardia",
+        "Facial flushing, abdominal pain, diarrhea (cilostazol)",
+        "Dipyridamole can precipitate angina by CORONARY STEAL — it dilates normal resistance vessels and shunts flow away from stenosed, already-maximally-dilated beds"
+      ],
+      "contra": [
+        "HEART FAILURE with reduced ejection fraction — PDE3 inhibitors increase mortality (cilostazol carries a boxed contraindication)",
+        "Active bleeding",
+        "Dipyridamole stress testing is contraindicated in bronchospastic disease, active ischemia, or with recent methylxanthine intake (caffeine/theophylline block adenosine receptors)"
+      ],
+      "pearls": [
+        "Coronary steal is the highest-yield dipyridamole concept and the physiologic basis for using it as a stress agent — regional flow maldistribution unmasks stenosis.",
+        "Aminophylline (an adenosine receptor antagonist) reverses dipyridamole-induced chest pain during stress testing.",
+        "Same PDE3 target as milrinone — a useful cross-link: inodilator in acute heart failure, but harmful chronically.",
+        "For claudication, cilostazol is the drug with the best walking-distance evidence; pentoxifylline is the weaker alternative."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — antiplatelet agents and cardiac pharmacology", "Katzung, Drugs Used in Disorders of Coagulation"]
+    },
+    {
+      "id": "heparin-unfractionated",
+      "name": "Heparin (unfractionated)",
+      "aka": ["UFH", "unfractionated heparin"],
+      "class": "Indirect thrombin and factor Xa inhibitor (parenteral anticoagulant)",
+      "classId": "heparins",
+      "target": "Antithrombin III (activates it); the antithrombin–heparin complex then inactivates thrombin (factor IIa) and factor Xa (also IXa, XIa, XIIa)",
+      "site": "Plasma (intravenous or subcutaneous)",
+      "moa": "Binds antithrombin III and induces a conformational change that accelerates its inhibition of clotting proteases by roughly 1000-fold. Because inactivating thrombin requires heparin to bridge antithrombin and thrombin simultaneously, only chains of at least 18 saccharides do so — which is why full-length (unfractionated) heparin inhibits both IIa and Xa.",
+      "effects": {
+        "serumK": 1,
+        "aldosterone": -1
+      },
+      "effectNotes": "No direct hemodynamic effect; heparin suppresses adrenal zona glomerulosa aldosterone synthesis (reduced number/affinity of angiotensin II receptors), producing a SELECTIVE (primary adrenal) hypoaldosteronism with hyperkalemia within days, even at prophylactic doses. Renin is NOT low — it rises compensatorily, so this is not hyporeninemic hypoaldosteronism; patients who cannot mount that renin rise (diabetes, CKD) are the ones who become hyperkalemic.",
+      "uses": [
+        "Immediate anticoagulation in acute coronary syndrome, pulmonary embolism, and DVT (NOT for routine treatment of acute ischemic stroke — urgent anticoagulation is not recommended there and increases hemorrhagic transformation)",
+        "Bridging to warfarin",
+        "Anticoagulation of choice IN PREGNANCY (does not cross the placenta)",
+        "Prophylaxis of venous thromboembolism in hospitalized patients",
+        "Cardiopulmonary bypass and dialysis circuits"
+      ],
+      "adverse": [
+        "Bleeding",
+        "HEPARIN-INDUCED THROMBOCYTOPENIA (HIT, type II) — IgG antibodies against the heparin–platelet factor 4 complex; platelets fall >50% around days 5–10 and the patient develops paradoxical arterial and venous THROMBOSIS, not bleeding",
+        "Osteoporosis with prolonged use",
+        "Hyperkalemia (aldosterone suppression)",
+        "Elevated transaminases",
+        "Antithrombin III deficiency causes apparent heparin resistance (PTT fails to rise)"
+      ],
+      "contra": [
+        "Active major bleeding, recent intracranial hemorrhage or neurosurgery",
+        "History of HIT (all heparin products must be stopped, including flushes)",
+        "Severe uncontrolled hypertension; severe thrombocytopenia"
+      ],
+      "pearls": [
+        "Monitoring: aPTT. Reversal: PROTAMINE SULFATE, a positively charged protein that ionically binds negatively charged heparin.",
+        "HIT management: stop ALL heparin and start a direct thrombin inhibitor (argatroban or bivalirudin) or fondaparinux — do NOT simply switch to LMWH, and do NOT start warfarin alone (risk of venous limb gangrene).",
+        "Rapid onset and short half-life with an easily monitored effect and a true antidote — the reasons UFH is preferred when the situation may change quickly (bleeding risk, imminent procedure, renal failure).",
+        "Heparin does not cross the placenta; warfarin does. This is the classic pregnancy anticoagulation question.",
+        "Heparin is not a lysing agent — it prevents clot propagation while endogenous fibrinolysis does the rest."
+      ],
+      "electrolytes": "Hyperkalemia via aldosterone suppression (a cause of type 4 renal tubular acidosis physiology), with a mild natriuretic tendency.",
+      "sources": ["First Aid Step 1 — anticoagulants", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9319301/", "https://www.amjmed.com/article/S0002-9343(99)80017-5/abstract", "Katzung, Drugs Used in Disorders of Coagulation"]
+    },
+    {
+      "id": "enoxaparin",
+      "name": "Enoxaparin",
+      "aka": ["dalteparin", "tinzaparin", "low-molecular-weight heparin", "LMWH", "Lovenox"],
+      "class": "Low-molecular-weight heparin (parenteral anticoagulant)",
+      "classId": "heparins",
+      "target": "Antithrombin III → predominantly factor Xa inhibition (much less anti-IIa activity)",
+      "site": "Plasma (subcutaneous administration)",
+      "moa": "Depolymerized heparin fragments retain the pentasaccharide sequence needed to activate antithrombin III but are mostly too short (<18 saccharides) to bridge antithrombin to thrombin. The result is selective acceleration of factor Xa inactivation with relatively little anti-thrombin activity, giving a predictable dose-response that usually needs no monitoring.",
+      "effects": {
+        "serumK": 1,
+        "aldosterone": -1
+      },
+      "effectNotes": "No direct hemodynamic effect; shares heparin's aldosterone-suppressing hyperkalemia risk, and because it is cleared renally its effect accumulates dangerously in kidney failure.",
+      "uses": [
+        "Treatment and prophylaxis of DVT and pulmonary embolism",
+        "Acute coronary syndrome",
+        "Outpatient anticoagulation and bridging (no monitoring required)",
+        "Anticoagulation in pregnancy (does not cross the placenta) — generally preferred over UFH for chronic use"
+      ],
+      "adverse": [
+        "Bleeding",
+        "HIT — possible but substantially LESS frequent than with unfractionated heparin",
+        "Hyperkalemia",
+        "Osteoporosis (less than UFH)",
+        "Spinal/epidural hematoma with neuraxial anesthesia"
+      ],
+      "contra": [
+        "Severe renal impairment (CrCl <30 mL/min) — dose reduce or use UFH instead",
+        "Active bleeding; history of HIT",
+        "Neuraxial anesthesia within the prescribed drug-free window"
+      ],
+      "pearls": [
+        "aPTT does NOT track LMWH — if monitoring is needed (pregnancy, obesity, renal impairment), measure ANTI-FACTOR Xa activity.",
+        "Protamine sulfate only PARTIALLY reverses LMWH (roughly 60%), because the short chains bind protamine poorly. This is the main safety trade-off versus UFH.",
+        "Choose UFH over LMWH when renal function is poor, bleeding risk is high, or an urgent procedure is likely — UFH is short-acting and fully reversible.",
+        "Longer half-life allows once- or twice-daily subcutaneous dosing without an infusion pump."
+      ],
+      "electrolytes": "Hyperkalemia via aldosterone suppression (same mechanism as UFH).",
+      "sources": ["First Aid Step 1 — anticoagulants", "Katzung, Drugs Used in Disorders of Coagulation", "https://pmc.ncbi.nlm.nih.gov/articles/PMC9319301/"]
+    },
+    {
+      "id": "fondaparinux",
+      "name": "Fondaparinux",
+      "aka": ["Arixtra", "synthetic pentasaccharide"],
+      "class": "Indirect factor Xa inhibitor (synthetic pentasaccharide)",
+      "classId": "heparins",
+      "target": "Antithrombin III → pure, selective factor Xa inhibition",
+      "site": "Plasma (subcutaneous administration)",
+      "moa": "A synthetic version of the minimal pentasaccharide sequence of heparin that binds antithrombin III. It is far too short to bridge antithrombin to thrombin, so it produces pure anti-Xa activity with no anti-IIa activity.",
+      "effects": {},
+      "effectNotes": "No hemodynamic or renal effect; once-daily subcutaneous dosing with a highly predictable response and no routine monitoring, but no effective antidote.",
+      "uses": [
+        "Treatment and prophylaxis of DVT and pulmonary embolism",
+        "Acute coronary syndrome",
+        "ANTICOAGULATION IN HEPARIN-INDUCED THROMBOCYTOPENIA (does not cross-react with HIT antibodies in practice)"
+      ],
+      "adverse": [
+        "Bleeding — and there is no reliable reversal agent",
+        "Accumulation and bleeding in renal impairment",
+        "Spinal/epidural hematoma with neuraxial anesthesia"
+      ],
+      "contra": [
+        "Severe renal impairment (CrCl <30 mL/min)",
+        "Body weight <50 kg for prophylactic use",
+        "Active major bleeding, bacterial endocarditis"
+      ],
+      "pearls": [
+        "Fondaparinux is the 'heparin without the HIT' answer — it is too small to form the immunogenic multimolecular complex with platelet factor 4 that drives HIT.",
+        "PROTAMINE DOES NOT REVERSE FONDAPARINUX — a favorite distractor.",
+        "Mechanistic ladder to memorize: UFH inhibits IIa and Xa → LMWH mostly Xa → fondaparinux purely Xa. Chain length determines selectivity."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — anticoagulants", "Katzung, Drugs Used in Disorders of Coagulation"]
+    },
+    {
+      "id": "argatroban",
+      "name": "Argatroban",
+      "aka": ["bivalirudin", "desirudin", "parenteral direct thrombin inhibitors", "hirudin derivatives"],
+      "class": "Direct thrombin inhibitor (parenteral)",
+      "classId": "direct-thrombin-inhibitors",
+      "target": "Thrombin (factor IIa) active site — direct binding, antithrombin-independent",
+      "site": "Plasma (intravenous infusion)",
+      "moa": "Binds thrombin directly and independently of antithrombin III, inhibiting conversion of fibrinogen to fibrin, thrombin-mediated platelet activation, and thrombin's feedback amplification of factors V, VIII, and XI. Bivalirudin is a bivalent hirudin analog; argatroban is a small-molecule active-site inhibitor.",
+      "effects": {},
+      "effectNotes": "No hemodynamic effect; inhibits clot-bound thrombin, which heparin–antithrombin complexes cannot reach.",
+      "uses": [
+        "Anticoagulation in HEPARIN-INDUCED THROMBOCYTOPENIA (with or without thrombosis) — the flagship indication",
+        "Bivalirudin as an anticoagulant during percutaneous coronary intervention"
+      ],
+      "adverse": [
+        "Bleeding",
+        "No specific reversal agent",
+        "Argatroban artificially raises the INR, complicating the transition to warfarin"
+      ],
+      "contra": [
+        "Active major bleeding",
+        "Argatroban: hepatic impairment (hepatically cleared — reduce dose)",
+        "Bivalirudin: severe renal impairment (renally cleared — reduce dose)"
+      ],
+      "pearls": [
+        "Memory hook for clearance: arGATroban = liver (GI/hepatic); bivaliRUdin = RenaL. Choose argatroban in kidney failure and bivalirudin in liver failure.",
+        "Monitored with aPTT (activated clotting time in the cath lab).",
+        "Unlike heparin, these drugs work in antithrombin III deficiency and can inhibit thrombin already incorporated into a clot.",
+        "Dabigatran is the oral member of this same class."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — anticoagulants", "Katzung, Drugs Used in Disorders of Coagulation"]
+    },
+    {
+      "id": "warfarin",
+      "name": "Warfarin",
+      "aka": ["Coumadin", "coumarin anticoagulant"],
+      "class": "Vitamin K antagonist (oral anticoagulant)",
+      "classId": "vitamin-k-antagonists",
+      "target": "Vitamin K epoxide reductase complex subunit 1 (VKORC1)",
+      "site": "Hepatocyte endoplasmic reticulum",
+      "moa": "Inhibits VKORC1, blocking regeneration of reduced vitamin K. Without reduced vitamin K, gamma-glutamyl carboxylase cannot carboxylate the glutamate residues of factors II, VII, IX, and X and of proteins C and S, so these factors are secreted in a non-functional, calcium-binding-incompetent form. Because circulating carboxylated factors must first be cleared, the anticoagulant effect takes several days to develop.",
+      "effects": {},
+      "effectNotes": "No hemodynamic or renal effect; the clinically critical time dependence is that protein C (half-life ~8 hours) and factor VII (~6 hours) fall first, producing a TRANSIENT HYPERCOAGULABLE state in the first 1–3 days before factor II (half-life ~60 hours) is depleted.",
+      "uses": [
+        "Atrial fibrillation with mechanical or rheumatic valve disease",
+        "MECHANICAL PROSTHETIC HEART VALVES — DOACs are contraindicated, warfarin is required",
+        "Antiphospholipid antibody syndrome",
+        "Long-term treatment of DVT/PE, particularly with severe renal impairment",
+        "Chronic anticoagulation where cost or renal function precludes a DOAC"
+      ],
+      "adverse": [
+        "Bleeding (dose-dependent; the leading cause of anticoagulant-related hospitalization)",
+        "WARFARIN-INDUCED SKIN NECROSIS — microvascular thrombosis of skin and subcutaneous fat in the first days of therapy, driven by the early fall in protein C; classic in undiagnosed protein C or S deficiency and when a loading dose is given without heparin bridging",
+        "TERATOGENICITY — fetal warfarin syndrome: nasal hypoplasia, stippled epiphyses (chondrodysplasia punctata), limb hypoplasia, CNS anomalies, fetal hemorrhage",
+        "Purple toe syndrome (cholesterol microembolization)",
+        "Enormous number of drug and dietary interactions"
+      ],
+      "contra": [
+        "PREGNANCY (crosses the placenta; use heparin/LMWH instead)",
+        "Active bleeding, recent intracranial hemorrhage, planned major surgery",
+        "Nonadherent patients or those unable to attend INR monitoring",
+        "Severe uncontrolled hypertension, severe liver disease"
+      ],
+      "pearls": [
+        "Monitoring: PT/INR, which is most sensitive to factor VII — the vitamin-K-dependent factor with the SHORTEST half-life, and therefore the first to fall.",
+        "Always bridge with heparin or LMWH for the first ~5 days and until the INR is therapeutic, precisely to cover the protein C-driven prothrombotic window.",
+        "Reversal: vitamin K (phytonadione) restores synthesis over hours to days; 4-factor prothrombin complex concentrate (or FFP) replaces factors immediately for major bleeding.",
+        "Metabolized by CYP2C9; polymorphisms in CYP2C9 and VKORC1 explain much of the interpatient dose variability. Enzyme inducers (rifampin, carbamazepine, phenytoin, St. John's wort) lower INR; inhibitors (metronidazole, fluconazole, amiodarone, TMP-SMX, macrolides) raise it.",
+        "Increasing dietary vitamin K (leafy greens) lowers the INR — counsel consistency, not avoidance.",
+        "Warfarin prolongs PT (extrinsic); heparin prolongs PTT (intrinsic). Both prolong PT and PTT at high intensity because they converge on the common pathway."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — anticoagulants", "Costanzo/Boron — hemostasis and vitamin K-dependent carboxylation", "Katzung, Drugs Used in Disorders of Coagulation"]
+    },
+    {
+      "id": "apixaban",
+      "name": "Apixaban",
+      "aka": ["rivaroxaban", "edoxaban", "oral direct factor Xa inhibitors", "'-xaban' drugs", "Eliquis", "Xarelto"],
+      "class": "Direct oral factor Xa inhibitor (DOAC)",
+      "classId": "direct-xa-inhibitors",
+      "target": "Factor Xa active site — direct, antithrombin-independent binding",
+      "site": "Plasma (oral administration)",
+      "moa": "Binds the active site of factor Xa directly, inhibiting both free and prothrombinase-bound Xa and thereby blocking conversion of prothrombin to thrombin. No antithrombin III cofactor is required, and the pharmacokinetics are predictable enough that routine coagulation monitoring is unnecessary.",
+      "effects": {},
+      "effectNotes": "No hemodynamic or renal effect; rapid onset (hours) and offset make bridging unnecessary, but also mean a missed dose leaves the patient unprotected.",
+      "uses": [
+        "Stroke prevention in NON-VALVULAR atrial fibrillation",
+        "Treatment and secondary prevention of DVT and pulmonary embolism",
+        "VTE prophylaxis after hip or knee arthroplasty"
+      ],
+      "adverse": [
+        "Bleeding — notably less intracranial hemorrhage than warfarin, but rivaroxaban carries more GI bleeding",
+        "Spinal/epidural hematoma with neuraxial anesthesia",
+        "Bleeding risk rises with strong CYP3A4 and P-glycoprotein inhibitors (ketoconazole, ritonavir); inducers (rifampin) reduce efficacy"
+      ],
+      "contra": [
+        "MECHANICAL PROSTHETIC HEART VALVES and moderate-to-severe mitral stenosis — use warfarin",
+        "Triple-positive antiphospholipid antibody syndrome (rivaroxaban failed versus warfarin)",
+        "Active pathologic bleeding",
+        "Severe renal impairment (dose reduction required; apixaban is the most usable DOAC at low GFR because it is the least renally cleared)",
+        "Pregnancy"
+      ],
+      "pearls": [
+        "REVERSAL: ANDEXANET ALFA, a catalytically inactive recombinant factor Xa decoy that sequesters the inhibitor; 4-factor PCC is the alternative when andexanet is unavailable.",
+        "No routine monitoring — a major practical advantage over warfarin and a frequent exam contrast point.",
+        "'Non-valvular' atrial fibrillation is the key phrase: DOACs are excluded specifically for mechanical valves and rheumatic mitral stenosis.",
+        "Apixaban is dosed twice daily and is the least renally cleared (~27%); rivaroxaban is once daily and should be taken with food at treatment doses."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — anticoagulants", "Katzung, Drugs Used in Disorders of Coagulation"]
+    },
+    {
+      "id": "dabigatran",
+      "name": "Dabigatran",
+      "aka": ["dabigatran etexilate", "Pradaxa", "oral direct thrombin inhibitor"],
+      "class": "Direct oral thrombin inhibitor (DOAC)",
+      "classId": "direct-thrombin-inhibitors",
+      "target": "Thrombin (factor IIa) active site — direct, antithrombin-independent binding",
+      "site": "Plasma (oral prodrug converted by esterases)",
+      "moa": "An orally administered prodrug hydrolyzed by esterases to dabigatran, which binds the active site of thrombin directly, inhibiting fibrin formation, thrombin-mediated platelet activation, and thrombin's positive-feedback activation of factors V, VIII, and XI. It inhibits both free and clot-bound thrombin.",
+      "effects": {},
+      "effectNotes": "No hemodynamic or renal effect; roughly 80% renally cleared, so effect and bleeding risk accumulate sharply as GFR falls.",
+      "uses": [
+        "Stroke prevention in non-valvular atrial fibrillation",
+        "Treatment and prevention of DVT and pulmonary embolism (after initial parenteral anticoagulation)"
+      ],
+      "adverse": [
+        "Bleeding, with more GI bleeding than warfarin at higher doses",
+        "DYSPEPSIA and gastritis — the dabigatran-specific complaint, caused by the tartaric acid core of the capsule",
+        "Accumulation in renal impairment",
+        "P-glycoprotein interactions (verapamil, amiodarone, dronedarone increase levels; rifampin decreases)"
+      ],
+      "contra": [
+        "MECHANICAL PROSTHETIC HEART VALVES — dabigatran was worse than warfarin (RE-ALIGN, stopped early for excess thromboembolism and bleeding)",
+        "Severe renal impairment",
+        "Active pathologic bleeding",
+        "Pregnancy",
+        "Do not open or crush the capsule (bioavailability rises dramatically)"
+      ],
+      "pearls": [
+        "REVERSAL: IDARUCIZUMAB, a humanized monoclonal antibody FRAGMENT with far higher affinity for dabigatran than thrombin has — immediate and complete reversal.",
+        "Dabigatran is the only DOAC that is meaningfully DIALYZABLE (low protein binding) — useful when idarucizumab is unavailable.",
+        "Pair the reversal agents: 'i' for idarucizumab and dabIgatran (thrombin/IIa); andexanet alfa for the '-Xaban' factor Xa inhibitors.",
+        "Dyspepsia is the classic tolerability complaint that leads to switching a patient off dabigatran."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — anticoagulants", "Katzung, Drugs Used in Disorders of Coagulation", "RE-LY and RE-ALIGN trials"]
+    },
+    {
+      "id": "alteplase",
+      "name": "Alteplase",
+      "aka": ["tPA", "tissue plasminogen activator", "tenecteplase", "reteplase", "streptokinase (obsolete)", "thrombolytics", "fibrinolytics"],
+      "class": "Thrombolytic (fibrinolytic) agent",
+      "classId": "thrombolytics",
+      "target": "Plasminogen — converted to plasmin, which cleaves fibrin",
+      "site": "Plasma and within the thrombus (fibrin surface)",
+      "moa": "Recombinant tissue plasminogen activator catalyzes conversion of plasminogen to plasmin. Plasmin proteolytically degrades fibrin (and fibrinogen, factors V and VIII), dissolving established thrombus. Activity is relatively fibrin-selective because tPA's catalytic efficiency increases greatly when bound to fibrin.",
+      "effects": {},
+      "effectNotes": "No direct hemodynamic action, but successful reperfusion restores coronary or cerebral flow; reperfusion arrhythmias (accelerated idioventricular rhythm) are a recognized marker of successful coronary lysis.",
+      "uses": [
+        "Acute ischemic stroke within the approved time window (classically ≤3–4.5 hours from last known well) after hemorrhage is excluded by CT",
+        "ST-elevation myocardial infarction when timely primary PCI is unavailable",
+        "Massive (hemodynamically unstable) pulmonary embolism",
+        "Occluded central venous catheters (low dose)"
+      ],
+      "adverse": [
+        "BLEEDING — intracranial hemorrhage is the feared complication",
+        "Reperfusion arrhythmias",
+        "Angioedema (particularly with concurrent ACE inhibitor use in stroke patients)",
+        "Streptokinase (largely obsolete): antigenic — hypersensitivity, fever, and antibody-mediated loss of efficacy on re-exposure"
+      ],
+      "contra": [
+        "Any prior intracranial hemorrhage; known intracranial neoplasm, AVM, or aneurysm",
+        "Ischemic stroke within the previous 3 months (except the current qualifying stroke)",
+        "Active internal bleeding or known bleeding diathesis",
+        "Suspected AORTIC DISSECTION",
+        "Significant closed head or facial trauma within 3 months; recent major surgery",
+        "Severe uncontrolled hypertension (classically >185/110 mmHg for stroke)"
+      ],
+      "pearls": [
+        "Lab signature: PT ↑ and PTT ↑ with an UNCHANGED platelet count — distinguishes thrombolytic effect from DIC (where platelets fall) and from antiplatelet drugs (where only bleeding time rises).",
+        "REVERSAL: aminocaproic acid or tranexamic acid (lysine analogs that block plasmin binding to fibrin), plus FFP or cryoprecipitate to replace fibrinogen and factors.",
+        "Get a non-contrast head CT before giving tPA for stroke — the entire point is to exclude hemorrhage.",
+        "Tenecteplase is more fibrin-specific and can be given as a single bolus; reteplase is given as a double bolus.",
+        "These drugs dissolve existing clot; heparin and warfarin only prevent clot propagation and new clot formation."
+      ],
+      "electrolytes": null,
+      "sources": ["First Aid Step 1 — thrombolytics", "Katzung, Drugs Used in Disorders of Coagulation"]
+    },
+    {
+      "id": "nitroglycerin",
+      "name": "Nitroglycerin",
+      "aka": ["isosorbide dinitrate", "isosorbide mononitrate", "nitrates", "glyceryl trinitrate", "GTN"],
+      "class": "Organic nitrate (nitric oxide donor vasodilator)",
+      "classId": "nitrates",
+      "target": "Soluble guanylate cyclase (activated by released nitric oxide); bioactivation requires mitochondrial aldehyde dehydrogenase-2",
+      "site": "Vascular smooth muscle — VEINS >> arteries; also epicardial coronary arteries and collaterals",
+      "moa": "Bioactivated in vascular smooth muscle to release nitric oxide, which activates soluble guanylate cyclase and raises cGMP. cGMP-dependent protein kinase activates myosin light chain phosphatase and lowers intracellular calcium, relaxing smooth muscle. Venodilation predominates, so the dominant effect is a fall in preload and left ventricular wall tension.",
+      "effects": {
+        "venousTone": -3,
+        "preload": -3,
+        "sv": -1,
+        "co": -1,
+        "svr": -1,
+        "afterload": -1,
+        "map": -1,
+        "hr": 1,
+        "contractility": 1,
+        "sympatheticTone": 1,
+        "reninActivity": 1,
+        "myocardialO2Demand": -2
+      },
+      "effectNotes": "Venodilation reduces preload and end-diastolic volume, which lowers wall tension and myocardial O2 demand; the accompanying fall in blood pressure triggers baroreceptor-mediated reflex tachycardia and increased contractility, which partly offsets the benefit — hence the pairing with a beta blocker.",
+      "uses": [
+        "Acute anginal attacks (sublingual nitroglycerin) and prophylaxis of stable angina (long-acting nitrates)",
+        "Acute coronary syndrome (symptom relief; no mortality benefit)",
+        "Acute decompensated heart failure / hypertensive pulmonary edema (IV nitroglycerin as a preload reducer)",
+        "Vasospastic (Prinzmetal) angina",
+        "Esophageal spasm; anal fissure (topical)"
+      ],
+      "adverse": [
+        "Throbbing HEADACHE — the most common and most characteristic effect (meningeal vasodilation)",
+        "Reflex tachycardia and palpitations",
+        "Hypotension, dizziness, syncope",
+        "Cutaneous flushing",
+        "TOLERANCE with continuous exposure — requires a nitrate-free interval of 8–12 hours daily",
+        "'MONDAY DISEASE' in industrial nitrate workers: tolerance develops over the workweek, wanes over the weekend, and re-exposure on Monday causes headache, tachycardia, and dizziness",
+        "Methemoglobinemia at very high doses"
+      ],
+      "contra": [
+        "Concurrent PDE5 INHIBITORS (sildenafil, tadalafil, vardenafil) — both raise cGMP, producing life-threatening hypotension",
+        "RIGHT VENTRICULAR / INFERIOR MYOCARDIAL INFARCTION — the failing RV is preload-dependent and cardiovascular collapse can follow",
+        "Hypertrophic obstructive cardiomyopathy — reduced preload worsens outflow tract obstruction and the murmur",
+        "Severe aortic stenosis",
+        "Hypotension or hypovolemia; increased intracranial pressure"
+      ],
+      "pearls": [
+        "Nitrates dilate VEINS more than arteries — the opposite emphasis from hydralazine (arteriolar) and the reason preload falls more than afterload.",
+        "Nitroprusside is a balanced venous AND arterial dilator that releases NO non-enzymatically and can cause cyanide toxicity — a common contrast.",
+        "Tolerance is thought to reflect depletion/inactivation of mitochondrial aldehyde dehydrogenase-2 and increased superoxide generation; the practical answer is a nitrate-free interval.",
+        "Inferior MI with hypotension after sublingual nitroglycerin is the classic RV infarct vignette — treat with IV fluids, not more nitrates.",
+        "Nitrates relieve angina primarily by reducing DEMAND (wall tension), not chiefly by increasing supply through stenosed epicardial vessels."
+      ],
+      "electrolytes": "No direct electrolyte effect; reflex sympathetic and renin activation can promote mild sodium and water retention with chronic use.",
+      "sources": ["First Aid Step 1 — antianginal therapy", "Costanzo Physiology — cardiovascular regulation", "Katzung, Vasodilators and the Treatment of Angina Pectoris"]
+    },
+    {
+      "id": "beta-blockers-antianginal",
+      "name": "Metoprolol (beta blocker, antianginal use)",
+      "aka": ["atenolol", "bisoprolol", "propranolol", "beta-adrenergic antagonists", "beta blockers"],
+      "class": "Beta-adrenergic receptor antagonist (antianginal / anti-ischemic)",
+      "classId": "beta-blockers",
+      "target": "Beta-1 adrenergic receptors in cardiac myocytes, SA node, AV node, and juxtaglomerular cells (beta-1 selective agents); nonselective agents also block beta-2",
+      "site": "Sinoatrial and atrioventricular nodes, ventricular myocardium, renal juxtaglomerular apparatus",
+      "moa": "Competitive antagonism at beta-1 receptors reduces Gs-mediated cAMP production, lowering L-type calcium current and funny-current (If) activity. The result is a slower heart rate, reduced contractility, and reduced arterial pressure, all of which lower myocardial oxygen demand; the slower rate also lengthens diastole and improves subendocardial coronary perfusion (supply).",
+      "effects": {
+        "hr": -3,
+        "contractility": -3,
+        "co": -2,
+        "map": -2,
+        "preload": 1,
+        "myocardialO2Demand": -3,
+        "conductionAV": -2,
+        "automaticity": -2,
+        "prInterval": 2,
+        "reninActivity": -2,
+        "angiotensinII": -1,
+        "aldosterone": -1
+      },
+      "effectNotes": "Beta blockers reduce O2 demand by lowering rate, contractility, and pressure while RAISING end-diastolic volume and ejection time (the two parameters that move opposite to nitrates); the longer diastolic filling time also improves coronary supply, so the net anti-ischemic effect is favorable despite the increased preload.",
+      "uses": [
+        "Chronic stable angina — first-line antianginal with mortality benefit after MI",
+        "Post-myocardial infarction secondary prevention",
+        "Heart failure with reduced ejection fraction (metoprolol succinate, carvedilol, bisoprolol)",
+        "Rate control in atrial fibrillation/flutter and supraventricular tachycardia",
+        "Hypertension; aortic dissection (with a vasodilator, after beta blockade)"
+      ],
+      "adverse": [
+        "Bradycardia, AV block, hypotension",
+        "Acute decompensation of overt heart failure if started at full dose during decompensation",
+        "Bronchospasm (nonselective agents; beta-2 blockade)",
+        "Fatigue, exercise intolerance, sexual dysfunction, depression/sleep disturbance (lipophilic agents such as propranolol)",
+        "Masking of hypoglycemic warning symptoms in diabetics — tremor and palpitations blunted, but sweating preserved",
+        "Dyslipidemia — ↑ triglycerides, ↓ HDL (older nonselective agents)",
+        "REBOUND tachycardia, hypertension, and ischemia with abrupt withdrawal (receptor upregulation)"
+      ],
+      "contra": [
+        "COCAINE-INDUCED chest pain and VASOSPASTIC (Prinzmetal) angina — unopposed alpha-mediated coronary vasoconstriction",
+        "Severe bradycardia, second- or third-degree AV block without a pacemaker, decompensated heart failure, cardiogenic shock",
+        "Severe reactive airway disease (nonselective agents)",
+        "Caution with verapamil or diltiazem (additive negative chronotropy/inotropy and AV block)"
+      ],
+      "pearls": [
+        "In the antianginal table, beta blockers are the mirror image of nitrates for EDV (↑ vs ↓), contractility (↓ vs ↑), heart rate (↓ vs ↑), and ejection time (↑ vs ↓); the two agree only on lowering blood pressure and MVO2.",
+        "Combining a nitrate with a beta blocker cancels the reflex tachycardia and the preload/EDV changes while producing the LARGEST fall in MVO2 — the reason combination therapy is standard.",
+        "Verapamil and diltiazem behave like beta blockers in this table; nifedipine and other dihydropyridines behave like nitrates.",
+        "Pindolol and acebutolol have partial agonist activity (intrinsic sympathomimetic activity) and are AVOIDED in angina and post-MI.",
+        "Reduced heart rate lengthens diastole, which is when the left ventricular subendocardium is actually perfused — the supply-side benefit."
+      ],
+      "electrolytes": "Beta-2 blockade impairs cellular potassium uptake and can raise serum potassium (relevant with exercise, renal failure, or succinylcholine); renin suppression reduces aldosterone and further limits potassium excretion.",
+      "sources": ["First Aid Step 1 — antianginal therapy and adrenergic pharmacology", "Costanzo Physiology — cardiac muscle and cardiac output", "Katzung, Adrenoceptor Antagonist Drugs"]
+    },
+    {
+      "id": "ranolazine",
+      "name": "Ranolazine",
+      "aka": ["Ranexa"],
+      "class": "Late sodium current inhibitor (antianginal)",
+      "classId": "late-sodium-current-inhibitors",
+      "target": "Late (persistent) inward sodium current, late I-Na, in ventricular myocytes; also weakly inhibits IKr",
+      "site": "Ventricular cardiac myocyte sarcolemma",
+      "moa": "Ischemia pathologically increases the late inward sodium current, loading the myocyte with sodium; the sodium-calcium exchanger then runs in reverse-mode and produces calcium overload, which raises diastolic wall tension and compresses subendocardial vessels. Ranolazine selectively inhibits late I-Na, reducing sodium and consequent calcium overload, relaxing diastolic tension and improving subendocardial perfusion.",
+      "effects": {
+        "myocardialO2Demand": -1,
+        "qtInterval": 1
+      },
+      "effectNotes": "The distinguishing feature is anti-ischemic benefit with essentially NO clinically meaningful change in heart rate or blood pressure, so it can be added when a patient is already maximally rate- and pressure-lowered or is hypotensive/bradycardic.",
+      "uses": [
+        "Chronic stable angina refractory to or intolerant of nitrates, beta blockers, and calcium channel blockers",
+        "Angina in patients whose heart rate or blood pressure is too low to tolerate additional beta blocker or nitrate"
+      ],
+      "adverse": [
+        "CONSTIPATION (most common), nausea",
+        "Dizziness, headache",
+        "QT PROLONGATION (via IKr inhibition) — but torsades de pointes is notably rare because it also blocks late I-Na, which shortens the plateau and reduces early afterdepolarizations",
+        "Drug accumulation with CYP3A4 inhibitors"
+      ],
+      "contra": [
+        "Strong CYP3A4 inhibitors (ketoconazole, clarithromycin, ritonavir) and strong inducers (rifampin)",
+        "Hepatic cirrhosis",
+        "Caution with other QT-prolonging drugs and in known long QT syndrome"
+      ],
+      "pearls": [
+        "The exam signature: an antianginal that does NOT change heart rate or blood pressure — that is ranolazine.",
+        "It reduces demand by lowering DIASTOLIC WALL TENSION, not by changing rate, pressure, or contractility.",
+        "Prolongs QT yet is comparatively low-risk for torsades, which is why it is used as add-on and is even antiarrhythmic in some settings — a deliberate contrast to class III antiarrhythmics.",
+        "Constipation is the tolerability complaint that most often limits therapy."
+      ],
+      "electrolytes": null,
+      "sources": ["https://www.ncbi.nlm.nih.gov/books/NBK507828/", "https://pubmed.ncbi.nlm.nih.gov/18046526/", "First Aid Step 1 — antianginal therapy", "Katzung, Vasodilators and the Treatment of Angina Pectoris"]
+    }
+  ]
+}

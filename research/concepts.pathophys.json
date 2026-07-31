@@ -1,0 +1,2977 @@
+{
+  "domain": "integrated-path",
+  "title": "Integrated cardiorenal pathophysiology for USMLE Step 1",
+  "scopeNote": "High-yield integrated cardiovascular and renal pathophysiology. stateChanges are signed qualitative deviations from the normal baseline on a -3 to +3 scale, using the same simulator state variable keys as the drug datasets. drugsThatHelp and drugsThatHarm reference drug ids from drugs.diuretics.json, drugs.raas-htn.json, drugs.hf-inotropes.json, drugs.antiarrhythmics.json, and drugs.lipids-thrombosis.json. A drug may appear on BOTH lists when its benefit is conditional (for example ACE inhibitors in unilateral vs bilateral renal artery stenosis, or loop diuretics in hypercalcemia before vs after volume repletion) - the pitfalls field explains the condition.",
+  "akiDiscriminators": {
+    "note": "The single highest-yield table in renal pathology. Values are the classic teaching thresholds.",
+    "rows": [
+      {
+        "parameter": "FENa (fractional excretion of sodium)",
+        "formula": "FENa = (urine Na x plasma Cr) / (plasma Na x urine Cr) x 100",
+        "prerenal": "< 1 percent",
+        "intrinsicATN": "> 2 percent",
+        "postrenal": "< 1 percent early (first 12-24 h), > 2 percent once tubular injury develops"
+      },
+      {
+        "parameter": "Urine sodium",
+        "formula": null,
+        "prerenal": "< 20 mEq/L",
+        "intrinsicATN": "> 40 mEq/L",
+        "postrenal": "Variable; > 40 in established obstruction"
+      },
+      {
+        "parameter": "BUN:creatinine ratio",
+        "formula": null,
+        "prerenal": "> 20:1",
+        "intrinsicATN": "10-15:1 (normal)",
+        "postrenal": "> 20:1 early, falling toward normal later"
+      },
+      {
+        "parameter": "Urine osmolality",
+        "formula": null,
+        "prerenal": "> 500 mOsm/kg (concentrated)",
+        "intrinsicATN": "< 350 mOsm/kg, typically isosthenuric near 300",
+        "postrenal": "< 350 mOsm/kg once concentrating ability is lost"
+      },
+      {
+        "parameter": "Urine specific gravity",
+        "formula": null,
+        "prerenal": "> 1.020",
+        "intrinsicATN": "~1.010 (isosthenuric)",
+        "postrenal": "~1.010"
+      },
+      {
+        "parameter": "Urine sediment",
+        "formula": null,
+        "prerenal": "Bland; hyaline casts",
+        "intrinsicATN": "Muddy-brown granular casts and renal tubular epithelial cell casts",
+        "postrenal": "Bland, unless stones or infection"
+      },
+      {
+        "parameter": "Fractional excretion of urea (FEUrea)",
+        "formula": "FEUrea = (urine urea x plasma Cr) / (plasma urea x urine Cr) x 100",
+        "prerenal": "< 35 percent - use this instead of FENa when the patient is on a diuretic",
+        "intrinsicATN": "> 50 percent",
+        "postrenal": "Variable"
+      }
+    ],
+    "falselyLowFENa": [
+      "Radiocontrast nephropathy (intense vasoconstriction with intact tubules)",
+      "Rhabdomyolysis and hemoglobinuria",
+      "Early acute glomerulonephritis (tubules intact, Kf reduced)",
+      "Hepatorenal syndrome (functional, often < 0.2 percent)",
+      "Acute kidney injury superimposed on heart failure or cirrhosis"
+    ],
+    "fenaUnreliable": [
+      "Any active diuretic use (use FEUrea instead)",
+      "Underlying chronic kidney disease with baseline Na+ wasting",
+      "Obstructive uropathy",
+      "Metabolic alkalosis with bicarbonaturia (obligate Na+ loss - use fractional excretion of chloride instead)"
+    ]
+  },
+  "waterDeprivationTest": {
+    "note": "The classic three-way discrimination of polyuria. Deprive water until plasma osmolality rises or weight falls, measure urine osmolality, then give desmopressin (DDAVP) and measure again.",
+    "rows": [
+      {
+        "diagnosis": "Normal",
+        "urineOsmAfterDeprivation": "> 800 mOsm/kg",
+        "responseToDesmopressin": "Little further rise (already maximally concentrated)"
+      },
+      {
+        "diagnosis": "Primary (psychogenic) polydipsia",
+        "urineOsmAfterDeprivation": "> 500-600 mOsm/kg (concentrates, though the washed-out medullary gradient may blunt it)",
+        "responseToDesmopressin": "Little further rise; baseline serum Na+ is LOW-normal"
+      },
+      {
+        "diagnosis": "Central diabetes insipidus (complete)",
+        "urineOsmAfterDeprivation": "< 300 mOsm/kg (fails to concentrate)",
+        "responseToDesmopressin": "Rises by MORE THAN 50 percent, typically to > 750 mOsm/kg"
+      },
+      {
+        "diagnosis": "Nephrogenic diabetes insipidus (complete)",
+        "urineOsmAfterDeprivation": "< 300 mOsm/kg (fails to concentrate)",
+        "responseToDesmopressin": "MINIMAL rise, < 15 percent (partial nephrogenic DI may rise up to about 45 percent)"
+      }
+    ],
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK537591/",
+      "https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2024.1479764/full"
+    ]
+  },
+  "ecgElectrolyteCorrelates": [
+    {
+      "abnormality": "Hyperkalemia",
+      "ecg": "Peaked narrow-based T waves -> PR prolongation with P-wave flattening/loss and QRS widening -> sine wave -> VF/asystole",
+      "mechanism": "Depolarized resting potential inactivates Na+ channels (slowed conduction) while increased K+ conductance shortens repolarization (peaked T)"
+    },
+    {
+      "abnormality": "Hypokalemia",
+      "ecg": "T-wave flattening/inversion, ST depression, prominent U waves, QU prolongation, torsades de pointes",
+      "mechanism": "Paradoxically reduced K+ channel conductance slows phase 3 repolarization, prolonging APD and permitting early afterdepolarizations"
+    },
+    {
+      "abnormality": "Hypercalcemia",
+      "ecg": "SHORTENED QT interval; bradycardia and PR prolongation at extreme levels",
+      "mechanism": "Accelerated inactivation of L-type Ca2+ current shortens the phase 2 plateau"
+    },
+    {
+      "abnormality": "Hypocalcemia",
+      "ecg": "PROLONGED QT interval (lengthened ST segment with a normal T wave); torsades risk",
+      "mechanism": "Prolonged phase 2 plateau from slower Ca2+ current inactivation"
+    },
+    {
+      "abnormality": "Hypomagnesemia",
+      "ecg": "Prolonged QT with torsades de pointes; often accompanies refractory hypokalemia",
+      "mechanism": "Loss of intracellular Mg2+ block of ROMK causes renal K+ wasting; Mg2+ also stabilizes repolarization"
+    },
+    {
+      "abnormality": "Hypermagnesemia",
+      "ecg": "PR prolongation, QRS widening, bradycardia, complete heart block, cardiac arrest; loss of deep tendon reflexes precedes cardiac toxicity",
+      "mechanism": "Mg2+ antagonizes Ca2+ at presynaptic and myocardial channels"
+    },
+    {
+      "abnormality": "Hypernatremia / hyponatremia",
+      "ecg": "NO characteristic ECG change - sodium disorders are neurologic, not electrocardiographic",
+      "mechanism": "Extracellular Na+ changes are small relative to the Na+ equilibrium potential; the clinical damage is osmotic brain volume change"
+    }
+  ],
+  "shockDiscriminationTable": [
+    {
+      "type": "Hypovolemic",
+      "co": "LOW",
+      "pcwpCvp": "LOW",
+      "svr": "HIGH",
+      "svo2": "LOW",
+      "skin": "Cool, clammy"
+    },
+    {
+      "type": "Cardiogenic",
+      "co": "LOW",
+      "pcwpCvp": "HIGH",
+      "svr": "HIGH",
+      "svo2": "LOW",
+      "skin": "Cool, clammy"
+    },
+    {
+      "type": "Obstructive (tamponade, massive PE, tension pneumothorax)",
+      "co": "LOW",
+      "pcwpCvp": "HIGH",
+      "svr": "HIGH",
+      "svo2": "LOW",
+      "skin": "Cool, clammy"
+    },
+    {
+      "type": "Distributive (septic, anaphylactic, neurogenic)",
+      "co": "HIGH (normal or low late)",
+      "pcwpCvp": "LOW",
+      "svr": "LOW",
+      "svo2": "NORMAL or HIGH",
+      "skin": "Warm, flushed early"
+    }
+  ],
+  "correctionRateRules": {
+    "hyponatremia": "Raise serum Na+ by no more than 8 mEq/L in 24 h (18 mEq/L in 48 h). Too fast -> OSMOTIC DEMYELINATION SYNDROME (central pontine myelinolysis): dysarthria, dysphagia, spastic quadriparesis, locked-in syndrome, appearing 2-6 days later.",
+    "hypernatremia": "Lower serum Na+ by no more than 10-12 mEq/L in 24 h (roughly 0.5 mEq/L per hour) if chronic. Too fast -> CEREBRAL EDEMA and seizures because the brain has accumulated idiogenic osmoles.",
+    "mnemonic": "From low to high, your pons will die; from high to low, your brains will blow.",
+    "hypertensiveEmergency": "Reduce MAP by no more than 25 percent in the first hour, then toward 160/100-110 over 2-6 h, then to normal over 24-48 h. EXCEPTIONS: aortic dissection (SBP 100-120 within about 20 min, beta blocker BEFORE vasodilator) and acute ischemic stroke (permissive hypertension)."
+  },
+  "conditions": [
+    {
+      "id": "hfref",
+      "name": "Heart failure with reduced ejection fraction (HFrEF)",
+      "category": "Heart failure",
+      "oneLiner": "Systolic pump failure (LVEF <= 40%) with eccentric remodeling, low forward output, and compensatory neurohormonal activation that is initially adaptive and ultimately maladaptive.",
+      "mechanismChain": [
+        "Myocyte loss or dysfunction (ischemic infarction, dilated cardiomyopathy, chronic volume/pressure overload, toxins) lowers contractility",
+        "The Frank-Starling curve is shifted down and to the right, so stroke volume falls at any given end-diastolic volume",
+        "Reduced stroke volume lowers cardiac output and effective arterial blood volume; baroreceptor unloading raises sympathetic outflow",
+        "Reduced renal perfusion plus beta-1 stimulation of the juxtaglomerular apparatus activates renin-angiotensin-aldosterone; angiotensin II raises SVR and aldosterone plus non-osmotic ADH retain Na+ and water",
+        "Volume retention raises LVEDV, which recruits preload reserve short-term but raises wall stress (Laplace: wall stress = P x r / 2h), driving eccentric hypertrophy and further dilation",
+        "Angiotensin II, aldosterone, and catecholamines cause fibrosis, beta-1 receptor downregulation, apoptosis, and arrhythmia - the vicious cycle that all disease-modifying therapy interrupts"
+      ],
+      "stateChanges": {
+        "co": -2,
+        "sv": -2,
+        "contractility": -3,
+        "map": -1,
+        "hr": 1,
+        "svr": 2,
+        "venousTone": 1,
+        "preload": 2,
+        "afterload": 2,
+        "bloodVolume": 2,
+        "gfr": -1,
+        "rbf": -2,
+        "filtrationFraction": 1,
+        "reninActivity": 2,
+        "angiotensinII": 2,
+        "aldosterone": 2,
+        "adh": 2,
+        "sympatheticTone": 3,
+        "natriuresis": -2,
+        "serumNa": -1,
+        "serumCr": 1,
+        "urineOutput": -1,
+        "myocardialO2Demand": 1
+      },
+      "labs": {
+        "bnpNtProBNP": "Elevated (BNP > 100 pg/mL supports HF; NT-proBNP higher and renally cleared, so falsely high in CKD and falsely low in obesity)",
+        "serumNa": "Hyponatremia from non-osmotic ADH release - a strong independent marker of severity",
+        "bunCrRatio": "> 20:1 (prerenal physiology from low effective arterial blood volume)",
+        "ejectionFraction": "<= 40% by definition (HFmrEF 41-49%, HFpEF >= 50%)",
+        "chestXray": "Cardiomegaly, cephalization, Kerley B lines, effusions",
+        "other": "Elevated troponin (chronic low-grade), reduced serum bicarbonate if hypoperfused, elevated LFTs with right-sided congestion"
+      },
+      "exam": [
+        "S3 gallop (rapid early diastolic filling into a dilated ventricle) - the most specific bedside sign",
+        "Laterally displaced, diffuse point of maximal impulse",
+        "Bibasilar crackles, elevated JVP, hepatojugular reflux",
+        "Dependent pitting edema, hepatomegaly, ascites with right-sided failure",
+        "Cool extremities, narrow pulse pressure, pulsus alternans in severe disease"
+      ],
+      "vignetteClues": [
+        "Prior anterior MI now with progressive dyspnea, orthopnea, and paroxysmal nocturnal dyspnea",
+        "S3 plus displaced PMI plus BNP 900",
+        "Echo: LVEF 25 percent with global hypokinesis and a dilated LV",
+        "Hyponatremia and prerenal azotemia in a patient with chronic edema"
+      ],
+      "drugsThatHelp": [
+        "ace-inhibitors",
+        "arbs",
+        "sacubitril-valsartan",
+        "beta-blockers-hfref",
+        "mineralocorticoid-receptor-antagonists",
+        "sglt2-inhibitors",
+        "hydralazine-isosorbide-dinitrate",
+        "furosemide",
+        "torsemide",
+        "digoxin",
+        "ivabradine",
+        "lisinopril",
+        "spironolactone",
+        "carvedilol"
+      ],
+      "drugsThatHarm": [
+        "verapamil",
+        "diltiazem",
+        "disopyramide",
+        "flecainide",
+        "propafenone",
+        "milrinone",
+        "dobutamine",
+        "minoxidil"
+      ],
+      "pitfalls": [
+        "Only four drug classes reduce mortality in HFrEF - ARNI/ACEi/ARB, beta blocker (carvedilol, metoprolol succinate, bisoprolol only), MRA, and SGLT2 inhibitor. Loop diuretics and digoxin improve symptoms and hospitalizations but NOT mortality.",
+        "Start beta blockers only when euvolemic and start low - the acute negative inotropic effect can decompensate a congested patient.",
+        "Non-dihydropyridine calcium channel blockers (verapamil, diltiazem) and class IC agents are contraindicated: negative inotropy and post-MI proarrhythmia (CAST trial).",
+        "Chronic inotropes (milrinone, dobutamine) increase cytosolic Ca2+ and myocardial O2 demand and increase mortality - they are a bridge or palliation, not therapy.",
+        "Sacubitril/valsartan requires a 36-hour washout from an ACE inhibitor because combined neprilysin and ACE inhibition causes bradykinin-mediated angioedema."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (heart failure)",
+        "Costanzo Physiology 7e ch.4",
+        "Boron & Boulpaep Medical Physiology 3e ch.22",
+        "Katzung Basic & Clinical Pharmacology ch.13"
+      ]
+    },
+    {
+      "id": "hfpef",
+      "name": "Heart failure with preserved ejection fraction (HFpEF)",
+      "category": "Heart failure",
+      "oneLiner": "Diastolic failure - a stiff, concentrically hypertrophied ventricle with normal EF (>= 50%) that generates high filling PRESSURES at normal or small filling VOLUMES.",
+      "mechanismChain": [
+        "Chronic pressure overload (hypertension, aortic stenosis) or infiltration/fibrosis causes concentric hypertrophy with sarcomeres added in parallel",
+        "Increased wall thickness and interstitial fibrosis shift the passive diastolic pressure-volume curve upward and to the left, reducing ventricular compliance (dV/dP)",
+        "A normal end-diastolic volume now requires a markedly elevated end-diastolic pressure, which is transmitted back to the left atrium and pulmonary capillaries",
+        "Elevated pulmonary capillary hydrostatic pressure drives transudation and dyspnea; the left atrium dilates and fibrillates",
+        "Loss of the atrial kick (which contributes up to 25-30 percent of filling in a stiff ventricle) precipitates decompensation when atrial fibrillation supervenes",
+        "Tachycardia shortens diastole disproportionately, so exertion or fast AF acutely collapses stroke volume"
+      ],
+      "stateChanges": {
+        "co": -1,
+        "sv": -1,
+        "contractility": 0,
+        "preload": 0,
+        "afterload": 2,
+        "svr": 2,
+        "map": 1,
+        "hr": 1,
+        "bloodVolume": 1,
+        "gfr": -1,
+        "reninActivity": 1,
+        "aldosterone": 1,
+        "adh": 1,
+        "sympatheticTone": 1,
+        "natriuresis": -1,
+        "myocardialO2Demand": 1,
+        "serumCr": 1
+      },
+      "labs": {
+        "ejectionFraction": ">= 50 percent by definition",
+        "bnpNtProBNP": "Elevated but typically LOWER than in HFrEF at equivalent congestion (less wall stretch in a thick-walled ventricle); can be normal in obese HFpEF",
+        "echo": "LV hypertrophy, left atrial enlargement, E/e-prime ratio elevated, grade I-III diastolic dysfunction",
+        "ecg": "LVH by voltage criteria, left atrial abnormality, often atrial fibrillation"
+      },
+      "exam": [
+        "S4 gallop (atrial contraction against a stiff ventricle) - the classic diastolic-failure sound",
+        "Sustained, non-displaced apical impulse",
+        "Elevated JVP, crackles, and peripheral edema identical to HFrEF - congestion is indistinguishable at the bedside",
+        "Usually hypertensive; often obese, elderly, female, diabetic"
+      ],
+      "vignetteClues": [
+        "Elderly hypertensive woman with exertional dyspnea, S4, and an echo showing EF 60 percent with concentric LVH",
+        "Acute pulmonary edema triggered by new-onset rapid atrial fibrillation",
+        "Flash pulmonary edema after a large salt load or an NSAID course",
+        "Symptoms worsen dramatically with tachycardia and improve with rate control"
+      ],
+      "drugsThatHelp": [
+        "sglt2-inhibitors",
+        "empagliflozin",
+        "furosemide",
+        "torsemide",
+        "mineralocorticoid-receptor-antagonists",
+        "spironolactone",
+        "metoprolol",
+        "verapamil",
+        "diltiazem",
+        "lisinopril",
+        "losartan",
+        "amlodipine",
+        "chlorthalidone"
+      ],
+      "drugsThatHarm": [
+        "nitroglycerin",
+        "isosorbide-dinitrate",
+        "hydralazine-isosorbide-dinitrate",
+        "digoxin",
+        "dobutamine",
+        "milrinone"
+      ],
+      "pitfalls": [
+        "The single highest-yield distinction: in HFpEF the filling PRESSURE is high while the end-diastolic VOLUME is normal or small. Do not equate 'high preload' with 'high LVEDV' here.",
+        "Inotropes are useless - contractility is already normal. The problem is filling, not ejecting.",
+        "HFpEF is steeply preload-dependent; aggressive diuresis or nitrates can drop the patient off the steep part of the curve into hypotension.",
+        "SGLT2 inhibitors are the only class with consistent outcome benefit in HFpEF (EMPEROR-Preserved, DELIVER); the classic HFrEF neurohormonal quartet does not translate.",
+        "Controlling the hypertension that caused the hypertrophy is the real disease-modifying intervention."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (diastolic dysfunction)",
+        "Costanzo Physiology 7e ch.4 (ventricular compliance and pressure-volume loops)",
+        "Boron & Boulpaep Medical Physiology 3e ch.22"
+      ]
+    },
+    {
+      "id": "acute-decompensated-hf",
+      "name": "Acute decompensated heart failure / cardiogenic pulmonary edema",
+      "category": "Heart failure",
+      "oneLiner": "Acute rise in left atrial and pulmonary capillary hydrostatic pressure above roughly 18-25 mmHg overwhelms lymphatic clearance and floods the alveoli.",
+      "mechanismChain": [
+        "A precipitant (ischemia, dietary Na+ or medication nonadherence, NSAID, new atrial fibrillation, hypertensive surge, infection, anemia) raises filling pressure or afterload",
+        "LV end-diastolic pressure rises and is transmitted retrograde to the left atrium and pulmonary veins",
+        "Pulmonary capillary hydrostatic pressure exceeds plasma oncotic pressure - the Starling forces reverse and fluid moves into the interstitium (interstitial edema, Kerley B lines, dyspnea)",
+        "When the lymphatics are overwhelmed, fluid crosses into alveoli: crackles, pink frothy sputum, hypoxemia from shunt",
+        "Hypoxemia and anxiety raise sympathetic tone, which raises SVR (afterload) and heart rate, further reducing stroke volume - a self-amplifying spiral",
+        "Renal hypoperfusion plus renal venous congestion drop GFR (cardiorenal syndrome type 1) and drive further Na+ and water retention"
+      ],
+      "stateChanges": {
+        "preload": 3,
+        "venousTone": 2,
+        "bloodVolume": 2,
+        "svr": 2,
+        "afterload": 2,
+        "co": -2,
+        "sv": -2,
+        "hr": 2,
+        "map": 0,
+        "sympatheticTone": 3,
+        "adh": 2,
+        "reninActivity": 2,
+        "angiotensinII": 2,
+        "aldosterone": 2,
+        "gfr": -1,
+        "rbf": -2,
+        "natriuresis": -2,
+        "urineOutput": -1,
+        "serumCr": 1,
+        "serumNa": -1,
+        "myocardialO2Demand": 3
+      },
+      "labs": {
+        "bnp": "Markedly elevated; BNP < 100 pg/mL makes acute HF unlikely (good negative predictive value in undifferentiated dyspnea)",
+        "abg": "Hypoxemia with respiratory alkalosis early; combined respiratory and metabolic acidosis when severe",
+        "chestXray": "Bilateral perihilar 'batwing' alveolar opacities, cephalization, Kerley B lines, effusions, cardiomegaly",
+        "hemodynamics": "PCWP > 18 mmHg with cardiogenic edema (vs <= 18 in ARDS)",
+        "serumNa": "Dilutional hyponatremia; serum Cr rises during decongestion in up to 25 percent"
+      },
+      "exam": [
+        "Severe dyspnea, orthopnea, tripoding, diaphoresis, use of accessory muscles",
+        "Diffuse crackles and often wheeze ('cardiac asthma'); pink frothy sputum in fulminant cases",
+        "Elevated JVP, S3, cool clammy extremities if also low output",
+        "Hypertension is common at presentation (sympathetic surge) - so-called SCAPE, sympathetic crashing acute pulmonary edema"
+      ],
+      "vignetteClues": [
+        "Known HF patient ate a salt-heavy meal, now acutely dyspneic with BP 200/110 and diffuse crackles",
+        "Sudden dyspnea hours after starting an NSAID",
+        "Pink frothy sputum with bilateral batwing opacities on chest x-ray",
+        "New harsh holosystolic murmur days after MI (papillary muscle rupture causing acute mitral regurgitation)"
+      ],
+      "drugsThatHelp": [
+        "furosemide",
+        "bumetanide",
+        "torsemide",
+        "nitroglycerin",
+        "isosorbide-dinitrate",
+        "nitroprusside",
+        "clevidipine",
+        "nesiritide",
+        "metolazone",
+        "tolvaptan"
+      ],
+      "drugsThatHarm": [
+        "beta-blockers-hfref",
+        "metoprolol",
+        "carvedilol",
+        "verapamil",
+        "diltiazem",
+        "phenylephrine",
+        "norepinephrine",
+        "flecainide",
+        "aspirin"
+      ],
+      "pitfalls": [
+        "IV furosemide reduces preload within minutes by prostaglandin-mediated venodilation, BEFORE the diuresis begins - NSAIDs abolish both effects.",
+        "Nitrates are the key agent in hypertensive flash pulmonary edema: preload reduction at low dose, afterload reduction at high dose.",
+        "Do NOT initiate or up-titrate a beta blocker during acute decompensation; continue it only if the patient is not in low-output shock.",
+        "A rise in creatinine during effective decongestion is often benign 'pseudo-worsening' from hemoconcentration and relief of renal venous congestion - do not reflexively stop diuresis.",
+        "Positive pressure ventilation (CPAP/BiPAP) helps by reducing venous return and reducing LV transmural pressure (afterload), not merely by oxygenating."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology",
+        "Costanzo Physiology 7e ch.4-5 (Starling forces in pulmonary capillaries)",
+        "Katzung Basic & Clinical Pharmacology ch.13, 15"
+      ]
+    },
+    {
+      "id": "cardiogenic-shock",
+      "name": "Cardiogenic shock",
+      "category": "Shock",
+      "oneLiner": "Pump failure with high filling pressures: low cardiac output and high SVR - cold and wet.",
+      "mechanismChain": [
+        "Massive loss of contractile mass (large anterior MI is the classic cause), mechanical complication, fulminant myocarditis, or decompensated end-stage cardiomyopathy",
+        "Cardiac output and mean arterial pressure fall despite adequate or elevated intravascular volume",
+        "Baroreceptor unloading maximizes sympathetic outflow: intense arteriolar and venoconstriction raise SVR and afterload, and tachycardia develops",
+        "The raised afterload further reduces stroke volume from an already failing ventricle, while tachycardia raises myocardial O2 demand and shortens the diastolic coronary perfusion window",
+        "Coronary perfusion pressure (aortic diastolic pressure minus LVEDP) collapses, extending ischemia - the classic downward spiral",
+        "Systemic hypoperfusion produces lactic acidosis, oliguric AKI, ischemic hepatitis, and altered mentation"
+      ],
+      "stateChanges": {
+        "contractility": -3,
+        "co": -3,
+        "sv": -3,
+        "map": -3,
+        "svr": 3,
+        "afterload": 2,
+        "preload": 2,
+        "hr": 2,
+        "sympatheticTone": 3,
+        "venousTone": 2,
+        "gfr": -3,
+        "rbf": -3,
+        "urineOutput": -3,
+        "serumCr": 2,
+        "natriuresis": -3,
+        "reninActivity": 3,
+        "angiotensinII": 3,
+        "aldosterone": 3,
+        "adh": 3,
+        "serumHCO3": -3,
+        "myocardialO2Demand": 2
+      },
+      "labs": {
+        "hemodynamicProfile": "Cardiac index < 2.2 L/min/m2, PCWP > 15-18 mmHg, SVR HIGH, mixed venous O2 saturation LOW (< 65 percent)",
+        "lactate": "Elevated with high anion gap metabolic acidosis",
+        "troponin": "Markedly elevated if ischemic etiology",
+        "creatinine": "Rising; oliguria < 0.5 mL/kg/h",
+        "bnp": "Elevated"
+      },
+      "exam": [
+        "Hypotension (SBP < 90 for > 30 min or need for pressors), cool mottled extremities, delayed capillary refill",
+        "Elevated JVP, S3, crackles",
+        "Narrow pulse pressure (low stroke volume), thready pulse",
+        "Altered mental status, oliguria"
+      ],
+      "vignetteClues": [
+        "Hypotension and cool extremities 24 hours after a large anterior STEMI",
+        "New holosystolic murmur with a thrill plus shock 3-5 days post-MI (ventricular septal rupture)",
+        "Swan-Ganz numbers: CI 1.6, PCWP 26, SVR 2200",
+        "Low mixed venous O2 saturation distinguishing it from septic shock"
+      ],
+      "drugsThatHelp": [
+        "norepinephrine",
+        "dobutamine",
+        "milrinone",
+        "epinephrine",
+        "dopamine",
+        "alteplase",
+        "aspirin",
+        "heparin-unfractionated",
+        "furosemide",
+        "nitroprusside"
+      ],
+      "drugsThatHarm": [
+        "metoprolol",
+        "carvedilol",
+        "esmolol",
+        "verapamil",
+        "diltiazem",
+        "nitroglycerin",
+        "ace-inhibitors",
+        "lisinopril",
+        "phenylephrine",
+        "disopyramide"
+      ],
+      "pitfalls": [
+        "Norepinephrine is the first-line vasopressor in cardiogenic shock - it caused fewer arrhythmias and lower mortality than dopamine in the SOAP II subgroup.",
+        "Milrinone is an inodilator: it does NOT act through beta receptors, so it still works in a beta-blocked patient, but it is renally cleared and drops SVR - dangerous if the patient is already hypotensive.",
+        "Right ventricular infarction (inferior STEMI with ST elevation in V4R) causes shock that is PRELOAD dependent: give fluids and avoid nitrates and diuretics - the opposite of LV cardiogenic shock.",
+        "The definitive treatment for ischemic cardiogenic shock is revascularization, not pharmacology.",
+        "Low mixed venous O2 saturation (high extraction) separates cardiogenic from septic shock, where SvO2 is normal or high."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (shock table)",
+        "Costanzo Physiology 7e ch.4",
+        "Katzung Basic & Clinical Pharmacology ch.9, 13"
+      ]
+    },
+    {
+      "id": "hypovolemic-shock",
+      "name": "Hypovolemic / hemorrhagic shock",
+      "category": "Shock",
+      "oneLiner": "Loss of intravascular volume collapses preload and stroke volume; compensation is maximal sympathetic vasoconstriction - cold and dry.",
+      "mechanismChain": [
+        "Blood, plasma, or extracellular fluid is lost (hemorrhage, vomiting, diarrhea, burns, third-spacing, osmotic diuresis)",
+        "Mean systemic filling pressure and venous return fall, so right atrial pressure, LV end-diastolic volume, and stroke volume all fall",
+        "Arterial and cardiopulmonary baroreceptors unload: sympathetic outflow rises, producing tachycardia, increased contractility, arteriolar constriction (raised SVR), and venoconstriction that recruits the unstressed volume reservoir",
+        "Increased precapillary resistance lowers capillary hydrostatic pressure, so interstitial fluid is autotransfused into the capillaries (transcapillary refill)",
+        "Renal responses maximize Na+ and water conservation: renin-angiotensin-aldosterone and ADH surge; efferent arteriolar constriction by angiotensin II preserves GFR at the cost of a rising filtration fraction",
+        "When roughly 30-40 percent of blood volume is lost, compensation fails, MAP falls, and anaerobic metabolism produces lactic acidosis"
+      ],
+      "stateChanges": {
+        "bloodVolume": -3,
+        "preload": -3,
+        "sv": -3,
+        "co": -3,
+        "map": -2,
+        "hr": 3,
+        "svr": 3,
+        "venousTone": 3,
+        "afterload": 2,
+        "sympatheticTone": 3,
+        "contractility": 1,
+        "gfr": -3,
+        "rbf": -3,
+        "filtrationFraction": 1,
+        "urineOutput": -3,
+        "natriuresis": -3,
+        "serumCr": 2,
+        "reninActivity": 3,
+        "angiotensinII": 3,
+        "aldosterone": 3,
+        "adh": 3,
+        "serumHCO3": -2
+      },
+      "labs": {
+        "hemodynamicProfile": "Cardiac output LOW, PCWP/CVP LOW, SVR HIGH, mixed venous O2 saturation LOW",
+        "fena": "< 1 percent with urine Na+ < 20 mEq/L (avid proximal and distal Na+ reabsorption)",
+        "bunCrRatio": "> 20:1",
+        "hemoglobin": "May be NORMAL in the first hours of acute hemorrhage - whole blood is lost isotonically; the hematocrit falls only after fluid shifts or crystalloid resuscitation",
+        "lactate": "Elevated with anion-gap metabolic acidosis",
+        "urineOsm": "> 500 mOsm/kg (maximal ADH-driven concentration)"
+      },
+      "exam": [
+        "Tachycardia (earliest sign), narrow pulse pressure (diastolic rises first from vasoconstriction)",
+        "Cool, pale, clammy skin with delayed capillary refill; flat neck veins",
+        "Orthostatic hypotension, dry mucous membranes, decreased skin turgor",
+        "Oliguria then anuria; agitation progressing to obtundation"
+      ],
+      "vignetteClues": [
+        "Trauma patient with HR 130, BP 90/75 (narrow pulse pressure), cool extremities, flat neck veins",
+        "Normal hemoglobin immediately after major hemorrhage",
+        "Severe gastroenteritis with FENa 0.3 percent and BUN:Cr of 30",
+        "Ruptured ectopic pregnancy or AAA in an older man with back pain and a pulsatile mass"
+      ],
+      "drugsThatHelp": [
+        "norepinephrine",
+        "vasopressin",
+        "epinephrine",
+        "phenylephrine"
+      ],
+      "drugsThatHarm": [
+        "furosemide",
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "metolazone",
+        "mannitol",
+        "lisinopril",
+        "losartan",
+        "nitroglycerin",
+        "nitroprusside",
+        "prazosin",
+        "metoprolol",
+        "propranolol"
+      ],
+      "pitfalls": [
+        "Volume replacement (blood for hemorrhage, isotonic crystalloid otherwise) is the treatment; vasopressors are a temporizing bridge and worsen tissue perfusion if used instead of volume.",
+        "Narrow pulse pressure is an earlier and more reliable clue than absolute hypotension - MAP is defended until roughly 30 percent volume loss, especially in young patients.",
+        "Beta blockade masks the compensatory tachycardia; an elderly beta-blocked patient can be in class III shock with a heart rate of 80.",
+        "Large-volume normal saline resuscitation causes a hyperchloremic normal-anion-gap metabolic acidosis (dilutional/expansion acidosis) that can be mistaken for worsening lactic acidosis.",
+        "Do not confuse compensated hypovolemia (normal MAP, high SVR, low urine output) with euvolemia - urine Na+, FENa, and BUN:Cr expose it."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (shock table)",
+        "Costanzo Physiology 7e ch.4 (venous return and cardiac function curves)",
+        "Boron & Boulpaep Medical Physiology 3e ch.25"
+      ]
+    },
+    {
+      "id": "septic-shock",
+      "name": "Septic shock (distributive)",
+      "category": "Shock",
+      "oneLiner": "Cytokine- and NO-driven vasoplegia: SVR collapses and cardiac output rises to compensate - warm and wet early, with impaired O2 extraction.",
+      "mechanismChain": [
+        "Pathogen-associated molecular patterns (endotoxin/lipopolysaccharide, lipoteichoic acid) engage toll-like receptors on macrophages, releasing TNF-alpha, IL-1, and IL-6",
+        "Cytokines induce inducible nitric oxide synthase; NO activates guanylate cyclase, raising cGMP and causing profound arteriolar and venular smooth muscle relaxation",
+        "SVR falls, so mean arterial pressure falls despite a compensatory rise in cardiac output driven mostly by tachycardia",
+        "Endothelial injury and glycocalyx shedding raise capillary permeability, so intravascular volume leaks into the interstitium (relative and then absolute hypovolemia)",
+        "Microvascular shunting and mitochondrial dysfunction impair O2 EXTRACTION, so mixed venous O2 saturation is normal or high even while lactate rises",
+        "Late: vasopressin stores are depleted (relative vasopressin deficiency), septic cardiomyopathy reduces contractility, and the picture becomes cold shock"
+      ],
+      "stateChanges": {
+        "svr": -3,
+        "afterload": -2,
+        "co": 2,
+        "hr": 3,
+        "sv": 0,
+        "map": -3,
+        "preload": -1,
+        "venousTone": -2,
+        "bloodVolume": -1,
+        "gfr": -2,
+        "rbf": -1,
+        "urineOutput": -2,
+        "serumCr": 2,
+        "sympatheticTone": 3,
+        "reninActivity": 2,
+        "angiotensinII": 2,
+        "aldosterone": 2,
+        "adh": 1,
+        "serumHCO3": -3,
+        "myocardialO2Demand": 2
+      },
+      "labs": {
+        "hemodynamicProfile": "Cardiac output HIGH, SVR LOW, PCWP LOW, mixed venous O2 saturation NORMAL or HIGH - the defining pattern",
+        "lactate": "> 2 mmol/L defines septic shock together with vasopressor-requiring hypotension (Sepsis-3); high anion gap metabolic acidosis",
+        "wbc": "Leukocytosis with left shift, or leukopenia; bandemia",
+        "other": "Elevated procalcitonin, DIC labs (low platelets, elevated PT/PTT and D-dimer, low fibrinogen), elevated creatinine"
+      },
+      "exam": [
+        "Fever or hypothermia, tachycardia, tachypnea",
+        "Warm flushed extremities with brisk capillary refill EARLY - the opposite of cardiogenic and hypovolemic shock",
+        "Wide pulse pressure and bounding pulses from low SVR",
+        "Altered mentation, oliguria, petechiae/purpura if DIC"
+      ],
+      "vignetteClues": [
+        "Elderly patient with pyelonephritis, BP 80/40, warm extremities, and bounding pulses",
+        "Hemodynamics: CI 5.0, PCWP 8, SVR 500, SvO2 78 percent",
+        "Lactate 5.2 with hypotension refractory to 30 mL/kg crystalloid",
+        "Neisseria meningitidis with purpura and bilateral adrenal hemorrhage (Waterhouse-Friderichsen)"
+      ],
+      "drugsThatHelp": [
+        "norepinephrine",
+        "vasopressin",
+        "epinephrine",
+        "dobutamine",
+        "phenylephrine"
+      ],
+      "drugsThatHarm": [
+        "metoprolol",
+        "propranolol",
+        "esmolol",
+        "nitroprusside",
+        "nitroglycerin",
+        "prazosin",
+        "furosemide",
+        "lisinopril"
+      ],
+      "pitfalls": [
+        "The board discriminator among the three shock states is SVR plus filling pressure: septic = low SVR/low PCWP/high CO; cardiogenic = high SVR/high PCWP/low CO; hypovolemic = high SVR/low PCWP/low CO.",
+        "Normal or high SvO2 with a high lactate means impaired extraction, not adequate perfusion - do not be reassured.",
+        "Norepinephrine is first line (alpha-1 dominant with modest beta-1 support); vasopressin is added as a catecholamine-sparing agent that works through V1 receptors and is therefore effective when acidosis has desensitized adrenergic receptors.",
+        "Neurogenic shock is also distributive but is distinguished by BRADYCARDIA (loss of sympathetic outflow above T6) rather than tachycardia.",
+        "Anaphylactic shock is distributive too, but epinephrine - not norepinephrine - is first line because beta-2 bronchodilation and mast-cell stabilization are also needed."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (shock table) and Microbiology (endotoxin)",
+        "Costanzo Physiology 7e ch.4",
+        "Katzung Basic & Clinical Pharmacology ch.9"
+      ]
+    },
+    {
+      "id": "cardiorenal-syndrome-type-1",
+      "name": "Cardiorenal syndrome type 1 (acute cardiorenal)",
+      "category": "Cardiorenal integration",
+      "oneLiner": "Acute worsening of cardiac function causes acute kidney injury - and venous CONGESTION, not low forward flow, is the dominant driver.",
+      "mechanismChain": [
+        "Acute decompensated heart failure raises central venous pressure, which is transmitted through the renal veins into the renal interstitium",
+        "Because the kidney is encapsulated, rising interstitial pressure compresses tubules and peritubular capillaries and raises Bowman space pressure",
+        "Net filtration pressure = (glomerular capillary pressure) - (Bowman space pressure + oncotic pressure); raising renal venous and interstitial pressure directly lowers the transrenal perfusion gradient and thus GFR",
+        "Simultaneously, reduced forward cardiac output and arterial underfilling activate renin-angiotensin-aldosterone, sympathetic outflow, and non-osmotic ADH",
+        "Angiotensin II constricts the efferent arteriole (preserving filtration fraction) while aldosterone and ADH drive avid Na+ and water retention, worsening congestion",
+        "Renal ischemia, inflammation, and oxidative stress complete the loop; creatinine rises and diuretic responsiveness falls"
+      ],
+      "stateChanges": {
+        "gfr": -2,
+        "serumCr": 2,
+        "rbf": -2,
+        "co": -2,
+        "preload": 3,
+        "venousTone": 2,
+        "bloodVolume": 2,
+        "filtrationFraction": 1,
+        "natriuresis": -2,
+        "urineOutput": -2,
+        "reninActivity": 2,
+        "angiotensinII": 2,
+        "aldosterone": 2,
+        "adh": 2,
+        "sympatheticTone": 2,
+        "serumNa": -1,
+        "serumK": 1
+      },
+      "labs": {
+        "creatinine": "Rise >= 0.3 mg/dL within 48 h or >= 50 percent from baseline (KDIGO AKI criteria)",
+        "fena": "Often < 1 percent with urine Na+ < 20 despite total-body volume OVERLOAD - the classic paradox",
+        "bunCrRatio": "> 20:1",
+        "bnp": "Markedly elevated",
+        "sediment": "Bland (hyaline casts) unless superimposed ATN",
+        "cvp": "Elevated; CVP > 8-10 mmHg correlates better with declining GFR than does cardiac index"
+      },
+      "exam": [
+        "Elevated JVP, hepatojugular reflux, ascites, and pitting edema alongside rising creatinine",
+        "Poor urine output despite escalating loop diuretic doses (diuretic resistance)",
+        "Signs of low output may be absent - the patient can be 'warm and wet'"
+      ],
+      "vignetteClues": [
+        "Admitted for ADHF; creatinine climbs from 1.1 to 2.0 over 48 h while JVP remains 15 cm",
+        "FENa 0.5 percent in a grossly edematous patient",
+        "Worsening renal function after adding an ACE inhibitor to an already congested patient"
+      ],
+      "drugsThatHelp": [
+        "furosemide",
+        "bumetanide",
+        "torsemide",
+        "metolazone",
+        "sglt2-inhibitors",
+        "nitroglycerin",
+        "nitroprusside",
+        "dobutamine",
+        "milrinone",
+        "tolvaptan"
+      ],
+      "drugsThatHarm": [
+        "aspirin",
+        "lisinopril",
+        "losartan",
+        "aliskiren",
+        "spironolactone",
+        "phenylephrine",
+        "norepinephrine"
+      ],
+      "pitfalls": [
+        "The counterintuitive core lesson: decongestion usually IMPROVES renal function in CRS type 1. Stopping diuretics because creatinine rose often makes the kidney worse.",
+        "Renal venous congestion lowers GFR more powerfully than modest reductions in cardiac output - CVP correlates better with worsening renal function than cardiac index does.",
+        "A creatinine rise during effective decongestion with improving symptoms and hemoconcentration is 'pseudo-worsening' and does not carry the same prognosis as true AKI.",
+        "FENa is unreliable here: it reads prerenal (< 1 percent) even though the patient is volume overloaded, because neurohormonal Na+ avidity, not hypovolemia, drives it.",
+        "NSAIDs are especially dangerous - they block the prostaglandin-mediated afferent vasodilation that is maintaining GFR in a low-flow, high-angiotensin state."
+      ],
+      "sources": [
+        "Ronco et al., cardiorenal syndrome classification, JACC 2008 - https://www.jacc.org/doi/10.1016/j.jacc.2008.07.051",
+        "https://www.ncbi.nlm.nih.gov/books/NBK542305/",
+        "First Aid for the USMLE Step 1 2025 - Renal and Cardiovascular Pathology"
+      ]
+    },
+    {
+      "id": "cardiorenal-syndrome-type-2",
+      "name": "Cardiorenal syndrome type 2 (chronic cardiorenal)",
+      "category": "Cardiorenal integration",
+      "oneLiner": "Chronic heart failure produces progressive chronic kidney disease through sustained hypoperfusion, chronic venous congestion, and unrelenting neurohormonal activation.",
+      "mechanismChain": [
+        "Chronic low cardiac output and chronically elevated right atrial and renal venous pressures reduce the transrenal perfusion gradient month after month",
+        "Persistent renin-angiotensin-aldosterone and sympathetic activation cause intrarenal vasoconstriction and glomerular hypertension in surviving nephrons",
+        "Angiotensin II and aldosterone stimulate TGF-beta, driving glomerulosclerosis and tubulointerstitial fibrosis",
+        "Nephron loss reduces GFR; the remaining nephrons hyperfilter and are themselves injured (Brenner hyperfiltration hypothesis)",
+        "Falling GFR impairs Na+ excretion and diuretic delivery, so congestion worsens and further loads the failing heart",
+        "Repeated episodes of acute decompensation and repeated exposures to diuretics, contrast, and RAAS blockade accelerate the decline"
+      ],
+      "stateChanges": {
+        "gfr": -2,
+        "serumCr": 2,
+        "co": -2,
+        "preload": 2,
+        "bloodVolume": 1,
+        "reninActivity": 2,
+        "angiotensinII": 2,
+        "aldosterone": 2,
+        "adh": 1,
+        "sympatheticTone": 2,
+        "natriuresis": -2,
+        "serumK": 1,
+        "serumHCO3": -1,
+        "serumNa": -1,
+        "uricAcid": 2,
+        "svr": 1
+      },
+      "labs": {
+        "egfr": "Persistently < 60 mL/min/1.73 m2 for > 3 months",
+        "anemia": "Normocytic anemia of the 'cardiorenal anemia syndrome' triad (HF + CKD + anemia)",
+        "electrolytes": "Tendency to hyperkalemia (RAAS blockade plus low GFR) and to hyponatremia (ADH)",
+        "uricAcid": "Elevated - both from diuretics and from reduced excretion",
+        "proteinuria": "Usually mild; heavy proteinuria should prompt a search for a primary renal disease"
+      },
+      "exam": [
+        "Chronic HF findings plus signs of uremia at advanced stages",
+        "Escalating diuretic requirements over months (diuretic resistance from distal tubular hypertrophy)",
+        "Anemia contributing to fatigue and to high-output demand on the failing heart"
+      ],
+      "vignetteClues": [
+        "Long-standing ischemic cardiomyopathy with creatinine drifting from 1.2 to 2.4 over two years",
+        "Loop diuretic dose doubled repeatedly with progressively less urine output",
+        "Hyperkalemia limiting up-titration of the ACE inhibitor and MRA"
+      ],
+      "drugsThatHelp": [
+        "sglt2-inhibitors",
+        "empagliflozin",
+        "ace-inhibitors",
+        "lisinopril",
+        "arbs",
+        "losartan",
+        "sacubitril-valsartan",
+        "beta-blockers-hfref",
+        "carvedilol",
+        "mineralocorticoid-receptor-antagonists",
+        "furosemide",
+        "torsemide",
+        "metolazone",
+        "hydralazine-isosorbide-dinitrate"
+      ],
+      "drugsThatHarm": [
+        "aspirin",
+        "aliskiren",
+        "amiloride",
+        "triamterene",
+        "spironolactone",
+        "digoxin",
+        "hydrochlorothiazide"
+      ],
+      "pitfalls": [
+        "SGLT2 inhibitors cause a small ACUTE dip in eGFR (afferent constriction restores tubuloglomerular feedback) but slow long-term decline - do not stop the drug for the initial dip.",
+        "Thiazides lose efficacy once eGFR falls below roughly 30 mL/min, but metolazone retains activity and is used for sequential nephron blockade with a loop diuretic.",
+        "Aliskiren plus an ACE inhibitor or ARB (dual RAAS blockade) increases hyperkalemia and AKI and is contraindicated, especially in diabetics.",
+        "Digoxin is renally cleared with a narrow therapeutic index - dose must be reduced in CKD, and hypokalemia from diuretics potentiates toxicity.",
+        "Type 3 (acute renal to cardiac), type 4 (chronic renal to cardiac), and type 5 (systemic, e.g. sepsis or amyloid affecting both) complete the Ronco classification."
+      ],
+      "sources": [
+        "Ronco et al., JACC 2008 cardiorenal classification",
+        "https://www.ncbi.nlm.nih.gov/books/NBK542305/",
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology (CKD)"
+      ]
+    },
+    {
+      "id": "prerenal-aki",
+      "name": "Prerenal azotemia (prerenal AKI)",
+      "category": "Acute kidney injury",
+      "oneLiner": "Renal hypoperfusion with structurally INTACT tubules - so the nephron does exactly what a healthy nephron should: it reabsorbs Na+, urea, and water maximally.",
+      "mechanismChain": [
+        "Effective arterial blood volume falls (true hypovolemia, hemorrhage, GI or renal losses, burns) or effective perfusion falls despite normal or high total volume (heart failure, cirrhosis, nephrotic syndrome, sepsis)",
+        "Baroreceptor unloading activates sympathetic outflow, renin-angiotensin-aldosterone, and non-osmotic ADH release",
+        "Autoregulation defends GFR: prostaglandin-mediated (PGE2, PGI2) afferent arteriolar VASODILATION plus angiotensin II-mediated efferent arteriolar CONSTRICTION",
+        "Filtration fraction rises, which raises peritubular capillary oncotic pressure and lowers peritubular hydrostatic pressure, driving avid proximal tubular reabsorption of Na+, water, urea, and uric acid",
+        "Aldosterone maximizes distal Na+ reabsorption (urine Na+ < 20) and ADH maximizes water reabsorption (urine osmolality > 500)",
+        "Urea is reabsorbed disproportionately to creatinine (urea has a transporter and follows water; creatinine does not), producing a BUN:Cr ratio > 20:1",
+        "If hypoperfusion persists beyond the autoregulatory reserve (roughly MAP < 80 mmHg, or lower thresholds if NSAIDs/ACE inhibitors are on board), ischemic acute tubular necrosis supervenes"
+      ],
+      "stateChanges": {
+        "bloodVolume": -2,
+        "preload": -2,
+        "co": -1,
+        "map": -1,
+        "gfr": -3,
+        "rbf": -2,
+        "filtrationFraction": 1,
+        "serumCr": 2,
+        "natriuresis": -3,
+        "urineOutput": -2,
+        "reninActivity": 3,
+        "angiotensinII": 3,
+        "aldosterone": 3,
+        "adh": 3,
+        "sympatheticTone": 2,
+        "serumNa": -1,
+        "uricAcid": 1
+      },
+      "labs": {
+        "fena": "< 1 percent",
+        "urineNa": "< 20 mEq/L",
+        "bunCrRatio": "> 20:1",
+        "urineOsm": "> 500 mOsm/kg (concentrated urine - the tubules work)",
+        "urineSpecificGravity": "> 1.020",
+        "sediment": "Bland; hyaline casts only",
+        "feUrea": "< 35 percent - use this instead of FENa when the patient is on a diuretic (FEUrea > 50 percent suggests intrinsic disease)",
+        "feUricAcid": "< 10 percent supports prerenal"
+      },
+      "exam": [
+        "Orthostatic hypotension, tachycardia, dry mucous membranes, poor skin turgor, flat neck veins (true hypovolemia)",
+        "OR elevated JVP, edema, ascites (heart failure and cirrhosis - low EFFECTIVE arterial volume with high total volume)",
+        "Oliguria with dark concentrated urine",
+        "Rapid reversal of creatinine within 24-72 h of restoring perfusion is confirmatory"
+      ],
+      "vignetteClues": [
+        "Three days of vomiting and diarrhea, creatinine 2.4, BUN 68, urine Na+ 8, FENa 0.4 percent, bland sediment",
+        "Creatinine jumped 3 days after starting lisinopril plus ibuprofen in an elderly patient",
+        "Creatinine normalized within 24 h of a fluid bolus",
+        "Cirrhotic with ascites, urine Na+ 5, FENa 0.2 percent"
+      ],
+      "drugsThatHelp": [
+        "norepinephrine",
+        "vasopressin"
+      ],
+      "drugsThatHarm": [
+        "aspirin",
+        "lisinopril",
+        "captopril",
+        "enalapril",
+        "losartan",
+        "valsartan",
+        "aliskiren",
+        "sacubitril-valsartan",
+        "furosemide",
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "metolazone",
+        "empagliflozin",
+        "sglt2-inhibitors"
+      ],
+      "pitfalls": [
+        "The single most tested triple: prerenal = FENa < 1 percent, BUN:Cr > 20:1, urine osmolality > 500. Intrinsic (ATN) = FENa > 2 percent, BUN:Cr 10-15:1, urine osmolality < 350 (isosthenuric, roughly 300).",
+        "Loop and thiazide diuretics force natriuresis and INVALIDATE FENa (it will read falsely high). Use fractional excretion of urea (< 35 percent = prerenal) because urea handling is far less affected by diuretics.",
+        "NSAIDs block afferent vasodilation and ACE inhibitors/ARBs block efferent constriction - either alone can convert compensated hypoperfusion into frank AKI, and together they are the classic 'triple whammy' with a diuretic.",
+        "Prerenal azotemia can also raise BUN:Cr without any hypoperfusion - GI bleeding (protein load), high-dose steroids, and catabolic states raise BUN independently.",
+        "Prerenal is fully reversible; the entire point of recognizing it is that ATN is not."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology (AKI)",
+        "Costanzo Physiology 7e ch.6",
+        "https://www.merckmanuals.com/professional/multimedia/table/laboratory-findings-distinguishing-acute-tubular-necrosis-from-prerenal-azotemia",
+        "https://www.kidney-international.org/article/S0085-2538(15)48792-7/fulltext"
+      ]
+    },
+    {
+      "id": "intrinsic-aki",
+      "name": "Intrinsic (renal) AKI - overview and sediment discriminators",
+      "category": "Acute kidney injury",
+      "oneLiner": "Damage to the tubules, interstitium, glomeruli, or renal vasculature - the sediment tells you which compartment.",
+      "mechanismChain": [
+        "The insult targets one of four compartments: tubules (acute tubular necrosis), interstitium (acute interstitial nephritis), glomeruli (glomerulonephritis), or vessels (vasculitis, thrombotic microangiopathy, atheroemboli)",
+        "Tubular injury destroys the ability to reabsorb Na+ and to establish or use the corticomedullary gradient",
+        "Consequently the urine becomes isosthenuric (osmolality roughly 300, matching plasma) and Na+ wasting raises urine Na+ above 40 and FENa above 2 percent",
+        "Because tubular reabsorption of urea is lost while creatinine still cannot be reabsorbed, the BUN:Cr ratio falls toward the normal 10-15:1",
+        "Sloughed cells and Tamm-Horsfall protein form casts whose composition identifies the injured compartment",
+        "Loss of GFR causes retention of K+, H+, phosphate, and organic acids: hyperkalemic high-anion-gap metabolic acidosis"
+      ],
+      "stateChanges": {
+        "gfr": -3,
+        "serumCr": 3,
+        "rbf": -1,
+        "natriuresis": 2,
+        "urineOutput": -2,
+        "serumK": 2,
+        "serumHCO3": -2,
+        "bloodVolume": 1,
+        "serumCa": -1,
+        "uricAcid": 1,
+        "serumNa": -1
+      },
+      "labs": {
+        "fena": "> 2 percent",
+        "urineNa": "> 40 mEq/L",
+        "bunCrRatio": "10-15:1 (normal ratio)",
+        "urineOsm": "< 350 mOsm/kg, typically isosthenuric near 300",
+        "sedimentATN": "Muddy-brown granular casts and renal tubular epithelial cell casts",
+        "sedimentAIN": "WBC casts, sterile pyuria, eosinophiluria; classic triad fever + rash + eosinophilia (present in a minority)",
+        "sedimentGN": "Dysmorphic RBCs and RBC CASTS - pathognomonic for glomerular bleeding",
+        "sedimentVascular": "Schistocytes on smear (TMA); eosinophilia with low complement and livedo reticularis (cholesterol atheroemboli)",
+        "sedimentCrystals": "Envelope-shaped calcium oxalate (ethylene glycol); rhomboid uric acid (tumor lysis); needle-shaped acyclovir or sulfa crystals"
+      },
+      "exam": [
+        "Volume status is usually normal or overloaded rather than depleted",
+        "Fever, maculopapular rash, and arthralgias suggest allergic interstitial nephritis",
+        "Hypertension, edema, and cola-colored urine suggest glomerulonephritis",
+        "Livedo reticularis and blue toes after an arterial catheterization suggest cholesterol embolization"
+      ],
+      "vignetteClues": [
+        "RBC casts -> glomerulonephritis (nephritic)",
+        "WBC casts with eosinophiluria one week after starting a PPI, NSAID, or beta-lactam -> acute interstitial nephritis",
+        "Muddy-brown granular casts after prolonged hypotension -> ATN",
+        "Waxy broad casts -> chronic kidney disease with dilated nephrons, not acute injury"
+      ],
+      "drugsThatHelp": [],
+      "drugsThatHarm": [
+        "aspirin",
+        "furosemide",
+        "ethacrynic-acid",
+        "hydrochlorothiazide",
+        "lisinopril",
+        "losartan",
+        "atorvastatin"
+      ],
+      "pitfalls": [
+        "FENa is falsely LOW (< 1 percent) in three classic intrinsic causes: contrast nephropathy, rhabdomyolysis, and early glomerulonephritis - all are vasoconstrictive or preserve tubular function.",
+        "FENa is also unreliable in CKD, with diuretics, and in obstructive uropathy.",
+        "Acute interstitial nephritis is usually drug induced (the classic five: NSAIDs, penicillins and cephalosporins, sulfonamides, rifampin, proton pump inhibitors) and treatment is stopping the drug, with steroids if severe.",
+        "NSAID-induced AIN characteristically lacks the fever/rash/eosinophilia triad and can present with concurrent nephrotic-range proteinuria (minimal change disease).",
+        "Eosinophiluria is neither sensitive nor specific enough to rule AIN in or out on its own, though Step 1 still uses it as the buzzword."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology (AKI, casts table)",
+        "Costanzo Physiology 7e ch.6",
+        "https://emedicine.medscape.com/article/238545-workup"
+      ]
+    },
+    {
+      "id": "acute-tubular-necrosis",
+      "name": "Acute tubular necrosis (ATN)",
+      "category": "Acute kidney injury",
+      "oneLiner": "The most common cause of intrinsic AKI in hospitalized patients - ischemic or nephrotoxic death of tubular epithelium with muddy-brown granular casts and a three-phase clinical course.",
+      "mechanismChain": [
+        "Ischemia (prolonged prerenal state, shock, cardiac surgery, cross-clamping) or a nephrotoxin injures tubular epithelium",
+        "The two most vulnerable segments are the PROXIMAL TUBULE STRAIGHT SEGMENT (S3 / pars recta) and the MEDULLARY THICK ASCENDING LIMB - both have high ATP demand and sit in the hypoxic outer medulla where PO2 is roughly 10-20 mmHg",
+        "ATP depletion collapses the Na+/K+-ATPase gradient, disrupts the actin cytoskeleton, and causes loss of epithelial polarity with mislocalization of basolateral Na+/K+-ATPase to the apical membrane",
+        "Cells detach from the basement membrane and slough into the lumen, forming granular casts that obstruct the tubule and raise intratubular pressure, opposing filtration (BACKLEAK and obstruction)",
+        "Loss of apical Na+ transport means Na+ is delivered to the macula densa in excess, which activates tubuloglomerular feedback and causes afferent arteriolar constriction, further lowering GFR",
+        "Because the basement membrane is preserved, surviving epithelium dedifferentiates, migrates, and proliferates - so ATN is REVERSIBLE over 1-3 weeks if the insult stops"
+      ],
+      "stateChanges": {
+        "gfr": -3,
+        "serumCr": 3,
+        "rbf": -1,
+        "natriuresis": 2,
+        "urineOutput": -2,
+        "serumK": 2,
+        "serumHCO3": -2,
+        "bloodVolume": 1,
+        "serumCa": -1,
+        "serumMg": 1,
+        "uricAcid": 1,
+        "map": 1
+      },
+      "labs": {
+        "fena": "> 2 percent (except contrast and rhabdomyolysis, where it is < 1 percent)",
+        "urineNa": "> 40 mEq/L",
+        "urineOsm": "< 350, typically 300 (isosthenuria)",
+        "bunCrRatio": "10-15:1",
+        "sediment": "MUDDY-BROWN GRANULAR CASTS and renal tubular epithelial cell casts - the pathognomonic finding",
+        "electrolytes": "Hyperkalemia, high-anion-gap metabolic acidosis, hyperphosphatemia, hypocalcemia",
+        "rhabdoLabs": "CK > 5x normal (often > 20,000), urine dipstick positive for blood with NO RBCs on microscopy (myoglobin), hyperkalemia, hyperphosphatemia, hypocalcemia early then hypercalcemia in recovery"
+      },
+      "exam": [
+        "Oliguria (< 400-500 mL/day) in the maintenance phase, though nonoliguric ATN is common and has a better prognosis",
+        "Volume overload, uremic signs (asterixis, pericardial friction rub, encephalopathy) if severe",
+        "History of hypotension, sepsis, contrast exposure, or a nephrotoxic drug within days"
+      ],
+      "vignetteClues": [
+        "Post-op day 2 after a ruptured AAA repair with prolonged hypotension; creatinine rising, muddy-brown casts",
+        "Creatinine peaks 3-5 days after IV contrast and returns to baseline by day 7-10 (contrast-associated AKI), with FENa < 1 percent",
+        "Aminoglycoside for 7 days then NONOLIGURIC AKI with hypokalemia and hypomagnesemia (proximal tubular toxicity)",
+        "Crush injury or prolonged immobilization with tea-colored urine, CK 45,000, dipstick blood positive but no RBCs seen"
+      ],
+      "drugsThatHelp": [
+        "furosemide",
+        "bumetanide"
+      ],
+      "drugsThatHarm": [
+        "furosemide",
+        "ethacrynic-acid",
+        "mannitol",
+        "aspirin",
+        "lisinopril",
+        "losartan",
+        "atorvastatin"
+      ],
+      "pitfalls": [
+        "Three clinical phases: (1) INITIATION, hours to days, creatinine begins to rise; (2) MAINTENANCE, 1-3 weeks, oliguric with the risk of hyperkalemia, acidosis, and volume overload - the phase in which patients die; (3) RECOVERY, POLYURIC phase with the risk of hypokalemia, hypomagnesemia, and volume depletion because tubular reabsorption returns more slowly than filtration.",
+        "Nephrotoxic causes to know: aminoglycosides (nonoliguric, proximal tubule, with K+ and Mg2+ wasting), amphotericin B (distal tubular type 1 RTA with K+ and Mg2+ wasting), cisplatin, radiocontrast, myoglobin, hemoglobin, uric acid (tumor lysis), ethylene glycol (calcium oxalate crystals), and myeloma light chains.",
+        "Loop diuretics may convert oliguric to nonoliguric ATN and help manage volume and potassium, but they do NOT improve GFR, mortality, or need for dialysis - never treat 'the number' with furosemide.",
+        "Indications for urgent dialysis: AEIOU - Acidosis (refractory), Electrolytes (refractory hyperkalemia), Ingestions (methanol, ethylene glycol, lithium, salicylates), Overload (refractory pulmonary edema), Uremia (pericarditis, encephalopathy, bleeding).",
+        "ATN is distinguished from renal cortical necrosis (irreversible, DIC/abruptio placentae) and from papillary necrosis (sickle cell, analgesic nephropathy, diabetes, pyelonephritis - the mnemonic SAAD)."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology (ATN)",
+        "Costanzo Physiology 7e ch.6",
+        "Boron & Boulpaep Medical Physiology 3e ch.34",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3186449/"
+      ]
+    },
+    {
+      "id": "postrenal-aki",
+      "name": "Postrenal AKI (obstructive uropathy)",
+      "category": "Acute kidney injury",
+      "oneLiner": "Mechanical obstruction downstream of the tubule raises Bowman space pressure and cancels net filtration pressure; requires BILATERAL obstruction (or obstruction of a solitary kidney) to raise creatinine.",
+      "mechanismChain": [
+        "Obstruction occurs at the bladder outlet (BPH, prostate cancer, neurogenic bladder, anticholinergics), at both ureters (retroperitoneal fibrosis or malignancy, bilateral stones), or in a solitary functioning kidney",
+        "Pressure builds retrograde into the collecting system and into Bowman space",
+        "Net filtration pressure = glomerular capillary hydrostatic pressure - (Bowman space hydrostatic pressure + glomerular capillary oncotic pressure); rising Bowman pressure directly abolishes filtration",
+        "Early (first 12-24 h) there is a compensatory rise in renal blood flow, then sustained afferent arteriolar vasoconstriction (thromboxane A2, angiotensin II) drops RBF and GFR further",
+        "Prolonged obstruction damages the collecting duct: impaired responsiveness to aldosterone and ADH produces a hyperkalemic, hyperchloremic normal-anion-gap acidosis (type 4 renal tubular acidosis) and a concentrating defect",
+        "After relief, accumulated solute, retained urea, downregulated transporters, and the concentrating defect cause POST-OBSTRUCTIVE DIURESIS"
+      ],
+      "stateChanges": {
+        "gfr": -2,
+        "serumCr": 2,
+        "rbf": -1,
+        "urineOutput": -2,
+        "serumK": 2,
+        "serumHCO3": -2,
+        "bloodVolume": 1,
+        "map": 1,
+        "reninActivity": -1
+      },
+      "labs": {
+        "imaging": "Renal ultrasound showing bilateral HYDRONEPHROSIS is the diagnostic test of choice; post-void residual > 300 mL indicates bladder outlet obstruction",
+        "fenaEarly": "< 1 percent in the first 12-24 h (tubular function still intact)",
+        "fenaLate": "> 2 percent once tubular injury develops",
+        "bunCrRatio": "> 20:1 early, falling toward 10-15:1 later",
+        "acidBase": "Hyperkalemic normal-anion-gap (type 4) RTA with positive urine anion gap",
+        "sediment": "Bland, unless stones (crystals, hematuria) or infection",
+        "caveat": "Ultrasound can be FALSELY NEGATIVE in early obstruction (< 24-48 h) and in retroperitoneal fibrosis or malignant encasement, where the collecting system cannot dilate"
+      },
+      "exam": [
+        "Suprapubic fullness and a palpable distended bladder; enlarged prostate on digital rectal exam",
+        "Anuria alternating with polyuria (intermittent complete obstruction) - a classic pattern",
+        "Overflow incontinence, hesitancy, weak stream, nocturia",
+        "Flank pain with acute stones; painless in slowly progressive malignant obstruction"
+      ],
+      "vignetteClues": [
+        "72-year-old man with anuria, suprapubic tenderness, and creatinine 4.0; 900 mL returns after catheter placement and creatinine normalizes",
+        "Cervical or colorectal cancer with bilateral hydronephrosis on CT",
+        "AKI after starting an anticholinergic (oxybutynin, diphenhydramine, TCA) in a man with BPH",
+        "Massive diuresis of 6 L in the 24 h after relieving obstruction"
+      ],
+      "drugsThatHelp": [
+        "tamsulosin",
+        "doxazosin",
+        "terazosin",
+        "prazosin"
+      ],
+      "drugsThatHarm": [
+        "atropine",
+        "disopyramide",
+        "amiloride",
+        "triamterene",
+        "spironolactone",
+        "lisinopril",
+        "losartan"
+      ],
+      "pitfalls": [
+        "UNILATERAL obstruction does NOT raise the serum creatinine if the other kidney is normal - the vignette must give you bilateral disease, a solitary kidney, or bladder outlet obstruction.",
+        "Anticholinergic drugs and alpha-1 agonists precipitate acute urinary retention in men with BPH; alpha-1 ANTAGONISTS (tamsulosin is uroselective for alpha-1A) relieve it.",
+        "Post-obstructive diuresis can cause severe hypovolemia, hypokalemia, hypomagnesemia, and hyponatremia - monitor and replace, but do not replace milliliter-for-milliliter, which perpetuates it.",
+        "Obstruction is the one AKI etiology that is immediately and completely reversible with a Foley catheter or nephrostomy - always exclude it early.",
+        "The type 4 RTA pattern (hyperkalemia with a NORMAL anion gap acidosis) in a patient with hydronephrosis is a high-yield combination."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology (postrenal azotemia, RTAs)",
+        "Costanzo Physiology 7e ch.6 (net filtration pressure)",
+        "Boron & Boulpaep Medical Physiology 3e ch.34"
+      ]
+    },
+    {
+      "id": "chronic-kidney-disease",
+      "name": "Chronic kidney disease",
+      "category": "Chronic renal disease",
+      "oneLiner": "Irreversible nephron loss (eGFR < 60 for > 3 months or structural/albuminuric damage) with hyperfiltration-driven progression and the multi-organ uremic syndrome.",
+      "mechanismChain": [
+        "Nephron loss from diabetic nephropathy (most common cause in the US), hypertensive nephrosclerosis (second), glomerulonephritis, or polycystic kidney disease",
+        "Surviving nephrons compensate by hyperfiltering: afferent dilation and angiotensin II-mediated efferent constriction raise single-nephron GFR and glomerular capillary pressure (Brenner hyperfiltration hypothesis)",
+        "Glomerular hypertension causes mechanical injury, podocyte loss, proteinuria, and TGF-beta-driven glomerulosclerosis - so the compensation destroys the remaining nephrons",
+        "Falling GFR impairs excretion of Na+ and water (volume-dependent hypertension), K+ (hyperkalemia), H+ and NH4+ (acidosis), and phosphate (hyperphosphatemia)",
+        "Impaired 1-alpha-hydroxylation of 25-OH vitamin D and phosphate retention produce hypocalcemia and secondary hyperparathyroidism",
+        "Loss of peritubular interstitial fibroblasts reduces erythropoietin, producing normocytic anemia",
+        "Accumulated uremic toxins impair platelet function, cause pericarditis and encephalopathy, and suppress immunity"
+      ],
+      "stateChanges": {
+        "gfr": -3,
+        "serumCr": 3,
+        "serumK": 2,
+        "serumHCO3": -2,
+        "serumCa": -2,
+        "serumMg": 1,
+        "serumNa": -1,
+        "bloodVolume": 2,
+        "map": 2,
+        "svr": 2,
+        "afterload": 2,
+        "preload": 2,
+        "reninActivity": 1,
+        "aldosterone": 1,
+        "uricAcid": 2,
+        "natriuresis": -1,
+        "rbf": -2,
+        "myocardialO2Demand": 1
+      },
+      "labs": {
+        "staging": "G1 eGFR >= 90 with damage, G2 60-89, G3a 45-59, G3b 30-44, G4 15-29, G5 < 15 (kidney failure). Albuminuria: A1 < 30, A2 30-300, A3 > 300 mg/g creatinine",
+        "acidBase": "EARLY-MODERATE CKD: NORMAL anion gap metabolic acidosis from impaired ammoniagenesis and reduced NH4+ excretion. ADVANCED CKD (eGFR < 15-20): HIGH anion gap acidosis from retained phosphate, sulfate, urate, and organic anions",
+        "electrolytes": "Hyperkalemia, hyperphosphatemia, hypocalcemia, hypermagnesemia, hyperuricemia",
+        "anemia": "Normocytic normochromic with low reticulocyte count and low erythropoietin",
+        "urinalysis": "Broad WAXY casts (dilated, atrophic nephrons); isosthenuria (fixed specific gravity near 1.010)",
+        "imaging": "Small, echogenic kidneys with cortical thinning - EXCEPT in diabetic nephropathy, amyloidosis, HIV nephropathy, and polycystic kidney disease, where kidneys stay normal or large"
+      },
+      "exam": [
+        "Hypertension, volume overload, peripheral edema",
+        "Uremic signs: asterixis, encephalopathy, pericardial friction rub, uremic frost, pruritus, sallow skin",
+        "Ecchymoses and mucosal bleeding from uremic platelet dysfunction (normal platelet count, prolonged bleeding time)",
+        "Left ventricular hypertrophy and accelerated atherosclerosis - cardiovascular disease is the leading cause of death in CKD"
+      ],
+      "vignetteClues": [
+        "20-year history of type 2 diabetes with albuminuria, creatinine 3.5, small echogenic kidneys, hemoglobin 9.2, calcium 7.8, phosphate 6.5, PTH 340",
+        "Broad waxy casts on urinalysis",
+        "Normal platelet count with a prolonged bleeding time and easy bruising",
+        "Pericardial friction rub with a pericardial effusion in an untreated patient (uremic pericarditis - a dialysis indication)"
+      ],
+      "drugsThatHelp": [
+        "ace-inhibitors",
+        "lisinopril",
+        "captopril",
+        "arbs",
+        "losartan",
+        "valsartan",
+        "sglt2-inhibitors",
+        "empagliflozin",
+        "furosemide",
+        "torsemide",
+        "metolazone",
+        "mineralocorticoid-receptor-antagonists",
+        "amlodipine",
+        "atorvastatin",
+        "chlorthalidone",
+        "carvedilol"
+      ],
+      "drugsThatHarm": [
+        "aspirin",
+        "aliskiren",
+        "spironolactone",
+        "eplerenone",
+        "amiloride",
+        "triamterene",
+        "digoxin",
+        "hydrochlorothiazide",
+        "dabigatran",
+        "enoxaparin",
+        "fondaparinux",
+        "atenolol"
+      ],
+      "pitfalls": [
+        "Uremia mnemonic MAD HUNGER: Metabolic Acidosis, Dyslipidemia (elevated triglycerides), Hyperkalemia, Uremia (encephalopathy, asterixis, pericarditis), Na+/H2O retention, Growth retardation and developmental delay, Erythropoietin deficiency (anemia), Renal osteodystrophy.",
+        "ACE inhibitors and ARBs cause an EXPECTED 20-30 percent rise in creatinine (efferent dilation drops filtration fraction) - this is acceptable and reflects the nephroprotection. A rise > 30 percent or hyperkalemia demands re-evaluation, including for bilateral renal artery stenosis.",
+        "Renally cleared drugs needing dose adjustment or avoidance: digoxin, aminoglycosides, vancomycin, metformin (lactic acidosis), enoxaparin and fondaparinux, dabigatran, gabapentin, and NSAIDs.",
+        "Anemia in CKD is normocytic and hypoproliferative - if it is microcytic, look for iron deficiency from GI bleeding, and if macrocytic, look for B12/folate deficiency.",
+        "Do not confuse CKD's small echogenic kidneys with the ENLARGED kidneys of diabetic nephropathy (early), amyloidosis, HIV-associated nephropathy, and ADPKD."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology (CKD, uremia)",
+        "Costanzo Physiology 7e ch.6",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders (uremic acidosis)",
+        "https://www.ncbi.nlm.nih.gov/books/NBK560742/"
+      ]
+    },
+    {
+      "id": "ckd-mineral-bone-disorder",
+      "name": "CKD-mineral and bone disorder / renal osteodystrophy",
+      "category": "Chronic renal disease",
+      "oneLiner": "Phosphate retention plus loss of 1-alpha-hydroxylase drive secondary hyperparathyroidism; FGF23 elevation is the EARLIEST biochemical abnormality.",
+      "mechanismChain": [
+        "Falling GFR reduces phosphate excretion; the earliest measurable responses are a fall in soluble alpha-Klotho and a compensatory rise in FGF23 secreted by osteocytes",
+        "FGF23 restores phosphate balance early by inhibiting the proximal tubule Na+/phosphate cotransporter NaPi-IIa - which is why serum phosphate stays NORMAL until roughly stage G4",
+        "But FGF23 also SUPPRESSES 1-alpha-hydroxylase, so calcitriol (1,25-dihydroxyvitamin D) falls early, compounded by loss of proximal tubular mass",
+        "Low calcitriol reduces intestinal Ca2+ absorption, and retained phosphate chelates ionized Ca2+, producing hypocalcemia",
+        "Hypocalcemia, hyperphosphatemia, and low calcitriol (which normally suppresses PTH gene transcription) all stimulate the parathyroid glands: SECONDARY HYPERPARATHYROIDISM",
+        "Sustained PTH drives osteoclastic bone resorption: OSTEITIS FIBROSA CYSTICA (subperiosteal resorption, brown tumors, 'rugger jersey' spine)",
+        "Over-suppression of PTH (by calcitriol analogs, calcimimetics, or high dialysate calcium) instead produces ADYNAMIC BONE DISEASE with low turnover and fracture risk",
+        "Chronically elevated Ca x phosphate product causes vascular medial calcification and calciphylaxis"
+      ],
+      "stateChanges": {
+        "serumCa": -2,
+        "serumMg": 1,
+        "gfr": -3,
+        "serumHCO3": -2,
+        "serumCr": 3
+      },
+      "labs": {
+        "fgf23": "ELEVATED - the earliest abnormality in CKD-MBD, rising before phosphate does",
+        "phosphate": "Normal early (FGF23 compensation), then ELEVATED in stage G4-G5",
+        "calcitriol": "LOW (FGF23 suppression of 1-alpha-hydroxylase plus loss of tubular mass)",
+        "calcium": "LOW ionized and total calcium",
+        "pth": "ELEVATED - secondary hyperparathyroidism; if the glands become autonomous, TERTIARY hyperparathyroidism with HIGH calcium AND high PTH",
+        "alkPhos": "Elevated with high-turnover bone disease",
+        "imaging": "Subperiosteal resorption of the radial side of the middle phalanges, 'salt and pepper' skull, rugger-jersey spine, brown tumors"
+      },
+      "exam": [
+        "Bone pain, proximal muscle weakness, fragility fractures",
+        "Pruritus from calcium-phosphate deposition",
+        "Calciphylaxis: exquisitely painful violaceous necrotic skin ulcers, usually on the abdomen or thighs",
+        "Vascular and valvular calcification on imaging"
+      ],
+      "vignetteClues": [
+        "Dialysis patient with bone pain, calcium 7.6, phosphate 7.2, PTH 800, alkaline phosphatase 320",
+        "Subperiosteal resorption of the phalanges on hand x-ray",
+        "Post-renal-transplant patient now HYPERcalcemic with a persistently high PTH (tertiary hyperparathyroidism)",
+        "Painful necrotic skin ulcers in a long-term hemodialysis patient"
+      ],
+      "drugsThatHelp": [],
+      "drugsThatHarm": [
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "indapamide"
+      ],
+      "pitfalls": [
+        "The three biochemical patterns to keep straight: SECONDARY hyperparathyroidism (low Ca, high phosphate, high PTH, low calcitriol - CKD); PRIMARY hyperparathyroidism (HIGH Ca, LOW phosphate, high PTH); TERTIARY (high Ca, high phosphate, very high PTH after long-standing secondary).",
+        "Vitamin D deficiency alone gives low Ca AND low phosphate with high PTH - phosphate is the discriminator from CKD, where phosphate is HIGH.",
+        "Treatment sequence: dietary phosphate restriction, then non-calcium phosphate binders (sevelamer, lanthanum) preferred over calcium-based binders to avoid the calcium load; then calcitriol/paricalcitol; then cinacalcet, a calcimimetic that increases calcium-sensing receptor sensitivity and lowers PTH AND calcium.",
+        "Aluminum-based binders (largely historical) cause osteomalacia and dementia; magnesium-containing antacids are dangerous in CKD because Mg2+ is renally cleared.",
+        "Thiazides raise serum calcium and should be avoided if hypercalcemia is emerging; they are also ineffective at eGFR below roughly 30."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology (renal osteodystrophy) and Endocrine",
+        "https://www.ncbi.nlm.nih.gov/books/NBK560742/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8343779/",
+        "Boron & Boulpaep Medical Physiology 3e ch.52"
+      ]
+    },
+    {
+      "id": "anemia-of-ckd",
+      "name": "Anemia of chronic kidney disease",
+      "category": "Chronic renal disease",
+      "oneLiner": "Loss of peritubular interstitial fibroblasts causes erythropoietin deficiency - a hypoproliferative normocytic normochromic anemia that imposes a high-output load on the heart.",
+      "mechanismChain": [
+        "Erythropoietin is made by peritubular interstitial fibroblasts of the renal cortex in response to hypoxia-inducible factor stabilization",
+        "Tubulointerstitial fibrosis destroys these cells, so EPO production falls out of proportion to the degree of anemia",
+        "Additional contributors: uremic toxins directly suppress erythroid progenitors, RBC survival is shortened, blood is lost in the dialysis circuit and from uremic platelet dysfunction, and inflammation raises hepcidin, which degrades ferroportin and traps iron in macrophages (functional iron deficiency)",
+        "Chronic anemia lowers blood viscosity and reduces O2 content, so cardiac output rises to maintain O2 delivery",
+        "The chronic high-output state contributes to left ventricular hypertrophy and to the cardiorenal-anemia syndrome"
+      ],
+      "stateChanges": {
+        "co": 1,
+        "sv": 1,
+        "hr": 1,
+        "svr": -1,
+        "myocardialO2Demand": 1,
+        "gfr": -3,
+        "serumCr": 3
+      },
+      "labs": {
+        "cbc": "Normocytic, normochromic anemia (MCV 80-100) with a LOW reticulocyte index",
+        "epo": "Inappropriately low or normal for the degree of anemia",
+        "ironStudies": "Ferritin normal or high with LOW transferrin saturation - hepcidin-mediated functional iron deficiency; a ferritin below 100-200 in CKD still suggests absolute iron deficiency",
+        "onsetThreshold": "Typically begins around eGFR < 60 and is near-universal below eGFR 30"
+      },
+      "exam": [
+        "Fatigue, exertional dyspnea, pallor, conjunctival pallor",
+        "Systolic flow murmur and wide pulse pressure from the hyperdynamic state",
+        "Angina in patients with coexisting coronary disease"
+      ],
+      "vignetteClues": [
+        "CKD stage 4 with hemoglobin 8.9, MCV 88, reticulocyte count 0.8 percent, normal B12 and folate",
+        "Normal or elevated ferritin with transferrin saturation of 12 percent",
+        "Improvement in exercise tolerance after starting an erythropoiesis-stimulating agent plus IV iron"
+      ],
+      "drugsThatHelp": [],
+      "drugsThatHarm": [
+        "ace-inhibitors",
+        "lisinopril",
+        "losartan"
+      ],
+      "pitfalls": [
+        "Correct iron deficiency BEFORE or alongside an erythropoiesis-stimulating agent - EPO without iron produces a functional iron deficiency and a failed response.",
+        "Do NOT normalize hemoglobin. Targeting hemoglobin above roughly 11-12 g/dL with ESAs increases stroke, thrombosis, and mortality (CHOIR, CREATE, TREAT trials). ESAs also raise blood pressure.",
+        "ACE inhibitors and ARBs modestly lower hematocrit (they reduce angiotensin II-stimulated erythropoiesis) - this is exploited therapeutically in post-transplant erythrocytosis.",
+        "A microcytic anemia in CKD is not 'anemia of CKD' - look for GI blood loss, and remember uremic platelet dysfunction predisposes to it.",
+        "The anemia adds a high-output burden that worsens heart failure, closing the cardiorenal-anemia loop."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology and Hematology",
+        "Costanzo Physiology 7e ch.6 (renal endocrine functions)",
+        "Boron & Boulpaep Medical Physiology 3e ch.34"
+      ]
+    },
+    {
+      "id": "nephrotic-syndrome",
+      "name": "Nephrotic syndrome",
+      "category": "Glomerular disease",
+      "oneLiner": "Podocyte injury destroys the charge and size barrier: massive proteinuria (> 3.5 g/day), hypoalbuminemia, edema, hyperlipidemia, and a hypercoagulable state.",
+      "mechanismChain": [
+        "Podocyte foot process effacement or basement membrane damage destroys the glomerular filtration barrier (fenestrated endothelium, GBM with heparan sulfate, podocyte slit diaphragm with nephrin and podocin)",
+        "Loss of the negatively charged heparan sulfate barrier permits filtration of negatively charged albumin: proteinuria exceeds 3.5 g per 1.73 m2 per day",
+        "Hepatic synthesis cannot keep pace, so serum albumin falls (typically < 3 g/dL) and plasma oncotic pressure falls",
+        "UNDERFILL mechanism: reduced oncotic pressure shifts Starling forces toward the interstitium, producing edema and reducing effective arterial blood volume, which activates renin-angiotensin-aldosterone and ADH",
+        "OVERFILL mechanism: filtered serine proteases (e.g. plasmin) directly activate the epithelial Na+ channel (ENaC) in the collecting duct, causing primary renal Na+ retention independent of aldosterone",
+        "Hypoalbuminemia stimulates compensatory hepatic lipoprotein synthesis and reduces lipoprotein lipase-mediated clearance: hyperlipidemia and lipiduria",
+        "Urinary loss of antithrombin III (and of proteins C and S) plus increased hepatic fibrinogen creates a HYPERCOAGULABLE state; urinary loss of IgG and complement factor B causes infection susceptibility"
+      ],
+      "stateChanges": {
+        "bloodVolume": -1,
+        "preload": -1,
+        "reninActivity": 2,
+        "angiotensinII": 2,
+        "aldosterone": 2,
+        "adh": 1,
+        "natriuresis": -2,
+        "gfr": -1,
+        "urineOutput": -1,
+        "serumNa": -1,
+        "serumCa": -1,
+        "serumCr": 1,
+        "map": 0
+      },
+      "labs": {
+        "proteinuria": "> 3.5 g per 1.73 m2 per 24 h, or a urine protein:creatinine ratio > 3.5 g/g",
+        "albumin": "< 3 g/dL, often < 2.5",
+        "lipids": "Elevated total cholesterol, LDL, and triglycerides",
+        "urinalysis": "FATTY CASTS and oval fat bodies; free lipid shows a MALTESE CROSS under polarized light",
+        "calcium": "TOTAL calcium is LOW because albumin-bound calcium is lost, but IONIZED calcium is NORMAL - do not treat it",
+        "coagulation": "Low antithrombin III; risk of renal vein thrombosis (classically with MEMBRANOUS nephropathy)",
+        "other": "Loss of thyroxine-binding globulin, vitamin D-binding protein, and transferrin"
+      },
+      "exam": [
+        "Periorbital edema on waking (low tissue pressure in the periorbital area) and dependent pitting edema later in the day",
+        "Anasarca, ascites, pleural effusions in severe cases",
+        "Frothy urine",
+        "Blood pressure is typically NORMAL or low - hypertension is the nephritic pattern"
+      ],
+      "vignetteClues": [
+        "Child with periorbital edema, 4+ proteinuria, normal complement, and complete response to steroids (minimal change disease; effacement only on EM, normal light microscopy)",
+        "Adult with membranous nephropathy, anti-PLA2R antibodies, and acute flank pain with hematuria (renal vein thrombosis)",
+        "African American patient with HIV or heroin use, segmental sclerosis on light microscopy, steroid-resistant (FSGS)",
+        "Maltese crosses under polarized light"
+      ],
+      "drugsThatHelp": [
+        "ace-inhibitors",
+        "lisinopril",
+        "captopril",
+        "arbs",
+        "losartan",
+        "valsartan",
+        "furosemide",
+        "bumetanide",
+        "metolazone",
+        "spironolactone",
+        "atorvastatin",
+        "sglt2-inhibitors",
+        "empagliflozin",
+        "warfarin",
+        "enoxaparin"
+      ],
+      "drugsThatHarm": [
+        "aspirin",
+        "hydrochlorothiazide"
+      ],
+      "pitfalls": [
+        "Loop diuretics are highly protein bound and must be SECRETED into the tubular lumen to work; in nephrotic syndrome, filtered albumin in the tubular fluid binds the drug and hypoalbuminemia reduces delivery, so higher doses are required (diuretic resistance).",
+        "Do not treat the low TOTAL calcium - ionized calcium is normal. Corrected calcium = measured Ca + 0.8 x (4.0 - albumin).",
+        "Causes to know cold: children = minimal change disease (T-cell cytokine-mediated podocyte injury, often post-infectious, steroid-responsive); adults = FSGS (most common overall in the US, HIV/heroin/obesity/sickle cell), membranous (anti-PLA2R, also hepatitis B, solid tumors, SLE, NSAIDs, penicillamine), and diabetic nephropathy (Kimmelstiel-Wilson nodules) which is the most common cause overall.",
+        "ACE inhibitors and ARBs are antiproteinuric because efferent arteriolar dilation lowers glomerular capillary pressure - this benefit is independent of blood pressure lowering.",
+        "Nephrotic and nephritic features can coexist (diffuse proliferative lupus nephritis, membranoproliferative GN) - the question stem will give both heavy proteinuria and RBC casts."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology (nephrotic syndrome)",
+        "Costanzo Physiology 7e ch.6 (glomerular filtration barrier)",
+        "Boron & Boulpaep Medical Physiology 3e ch.34"
+      ]
+    },
+    {
+      "id": "nephritic-syndrome",
+      "name": "Nephritic syndrome",
+      "category": "Glomerular disease",
+      "oneLiner": "Glomerular INFLAMMATION with GBM rupture: hematuria with RBC casts, oliguria, azotemia, and volume-dependent hypertension with SUPPRESSED renin.",
+      "mechanismChain": [
+        "Immune complex deposition or anti-GBM antibody activates complement and recruits neutrophils and macrophages into the glomerular tuft",
+        "Inflammatory mediators and proteases rupture the glomerular basement membrane, allowing RBCs to escape into Bowman space",
+        "RBCs are squeezed through the tubules and molded by Tamm-Horsfall protein into RBC CASTS; the shear and osmotic stress deforms them into DYSMORPHIC RBCs and acanthocytes",
+        "Endothelial and mesangial proliferation physically reduces the filtration surface area and the ultrafiltration coefficient Kf, so GFR falls: oliguria and azotemia",
+        "Reduced GFR with intact tubular reabsorption causes Na+ and water retention, expanding extracellular volume",
+        "Volume expansion raises blood pressure and causes edema; because the hypertension is VOLUME-mediated, renin and aldosterone are SUPPRESSED - the opposite of nephrotic syndrome",
+        "Proteinuria occurs but is subnephrotic (< 3.5 g/day) because the primary lesion is inflammatory rather than a pure podocyte barrier defect"
+      ],
+      "stateChanges": {
+        "gfr": -2,
+        "serumCr": 2,
+        "bloodVolume": 2,
+        "map": 2,
+        "natriuresis": -2,
+        "urineOutput": -2,
+        "reninActivity": -1,
+        "aldosterone": -1,
+        "preload": 1,
+        "svr": 1,
+        "afterload": 1,
+        "serumK": 1,
+        "serumHCO3": -1
+      },
+      "labs": {
+        "urinalysis": "RBC CASTS and DYSMORPHIC RBCs (acanthocytes) - RBC casts are essentially pathognomonic for glomerular bleeding",
+        "proteinuria": "Subnephrotic, < 3.5 g/day",
+        "complement": "LOW C3 in poststreptococcal GN, membranoproliferative GN, and lupus nephritis (which lowers C3 AND C4). NORMAL complement in IgA nephropathy, anti-GBM disease, and ANCA-associated vasculitis",
+        "psgnSerology": "Elevated ASO titer or anti-DNase B; C3 normalizes within 6-8 weeks",
+        "rpgn": "Crescents (proliferating parietal epithelium, macrophages, fibrin) in > 50 percent of glomeruli defines rapidly progressive GN",
+        "immunofluorescence": "LINEAR = anti-GBM/Goodpasture; GRANULAR 'starry sky' or 'lumpy-bumpy' = immune complex (PSGN); PAUCI-IMMUNE (negative IF) = ANCA-associated"
+      },
+      "exam": [
+        "Cola-colored, tea-colored, or smoky urine",
+        "Periorbital and facial edema with hypertension",
+        "Oliguria",
+        "Hemoptysis plus hematuria points to pulmonary-renal syndromes (Goodpasture, granulomatosis with polyangiitis, microscopic polyangiitis)"
+      ],
+      "vignetteClues": [
+        "Child 2 weeks after streptococcal pharyngitis (or 3-6 weeks after impetigo) with cola-colored urine, periorbital edema, hypertension, and low C3 - poststreptococcal GN, subEPITHELIAL humps on EM",
+        "Young man with gross hematuria 1-3 DAYS after an upper respiratory infection, normal complement, mesangial IgA on IF - IgA nephropathy (synpharyngitic)",
+        "Boy with hematuria, sensorineural hearing loss, and lens dislocation - Alport syndrome, type IV collagen, 'basket-weave' GBM",
+        "Hemoptysis plus hematuria with LINEAR IgG on immunofluorescence - anti-GBM (Goodpasture) disease"
+      ],
+      "drugsThatHelp": [
+        "furosemide",
+        "lisinopril",
+        "losartan",
+        "amlodipine",
+        "labetalol",
+        "hydralazine",
+        "nifedipine"
+      ],
+      "drugsThatHarm": [
+        "aspirin",
+        "spironolactone",
+        "amiloride",
+        "triamterene",
+        "aliskiren"
+      ],
+      "pitfalls": [
+        "The renin discriminator: nephritic hypertension is VOLUME-dependent with SUPPRESSED renin and aldosterone; nephrotic edema comes with ACTIVATED renin-angiotensin-aldosterone. This is one of the cleanest ways to separate the two on a physiology question.",
+        "RBC casts localize bleeding to the glomerulus. Isolated hematuria with normal-shaped RBCs and no casts points below the glomerulus (stone, tumor, infection, trauma).",
+        "PSGN in children is self-limited with supportive care and > 95 percent recovery; in adults it more often progresses. IgA nephropathy, by contrast, is the most common GN worldwide and recurs.",
+        "Rapidly progressive GN (crescentic) is a nephrologic emergency - loss of renal function over days to weeks requires urgent immunosuppression and, for anti-GBM, plasmapheresis.",
+        "Do not give potassium-sparing diuretics or RAAS blockers reflexively in acute nephritic syndrome with oliguria - hyperkalemia risk is already high."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal Pathology (nephritic syndrome)",
+        "Costanzo Physiology 7e ch.6",
+        "Boron & Boulpaep Medical Physiology 3e ch.34"
+      ]
+    },
+    {
+      "id": "renal-artery-stenosis",
+      "name": "Renal artery stenosis / renovascular hypertension",
+      "category": "Secondary hypertension",
+      "oneLiner": "Reduced perfusion pressure to the juxtaglomerular apparatus produces renin-driven hypertension; UNILATERAL disease gives hypokalemic alkalosis with high renin, BILATERAL disease makes RAAS blockade dangerous.",
+      "mechanismChain": [
+        "Atherosclerotic plaque at the ostium or proximal third of the renal artery (older smokers, diabetics, other vascular disease) or fibromuscular dysplasia of the mid-to-distal artery (young women)",
+        "Reduced perfusion pressure at the afferent arteriole is sensed by juxtaglomerular granule cells, which release RENIN",
+        "Renin cleaves angiotensinogen to angiotensin I; ACE (mainly pulmonary endothelium) converts it to angiotensin II",
+        "Angiotensin II raises systemic vascular resistance and blood pressure, stimulates aldosterone, stimulates thirst and ADH, and enhances proximal Na+/H+ exchange",
+        "Within the affected kidney, angiotensin II preferentially constricts the EFFERENT arteriole to preserve GFR - filtration fraction rises",
+        "In UNILATERAL disease the contralateral normal kidney sees the high pressure and pressure-natriureses, so volume stays near-normal, renin stays high, and secondary hyperaldosteronism causes hypokalemic metabolic alkalosis",
+        "In BILATERAL disease (or a stenotic solitary kidney) there is no escape kidney, so Na+ and volume are retained, renin is less elevated, and GFR in BOTH kidneys depends entirely on angiotensin II-mediated efferent tone"
+      ],
+      "stateChanges": {
+        "reninActivity": 3,
+        "angiotensinII": 3,
+        "aldosterone": 2,
+        "map": 3,
+        "svr": 3,
+        "afterload": 2,
+        "bloodVolume": 1,
+        "serumK": -1,
+        "serumHCO3": 1,
+        "gfr": -1,
+        "rbf": -2,
+        "filtrationFraction": 2,
+        "natriuresis": -1,
+        "sympatheticTone": 1,
+        "serumCr": 1,
+        "adh": 1
+      },
+      "labs": {
+        "renin": "Plasma renin activity HIGH (a renin-dependent, high-renin hypertension)",
+        "aldosterone": "Elevated (SECONDARY hyperaldosteronism - both renin and aldosterone are high, unlike primary aldosteronism where renin is suppressed)",
+        "potassium": "Hypokalemia with metabolic alkalosis, classically in unilateral disease",
+        "creatinine": "Acute rise > 30 percent within days of starting an ACE inhibitor or ARB is the classic clue to BILATERAL disease",
+        "imaging": "Duplex ultrasound, CT or MR angiography; catheter angiography shows a 'STRING OF BEADS' in fibromuscular dysplasia",
+        "other": "Asymmetric kidney size (the stenotic kidney atrophies) on ultrasound"
+      },
+      "exam": [
+        "ABDOMINAL BRUIT, especially a systolic-diastolic bruit lateralizing to a flank",
+        "Severe or resistant hypertension requiring three or more agents",
+        "Recurrent 'flash' pulmonary edema without a clear cardiac cause (Pickering syndrome, typically bilateral disease)",
+        "Diffuse atherosclerotic disease: carotid bruits, absent pedal pulses, prior MI"
+      ],
+      "vignetteClues": [
+        "32-year-old woman with new severe hypertension and a string-of-beads appearance of the mid-to-distal renal artery (multifocal medial fibromuscular dysplasia; bilateral in roughly 40 percent)",
+        "68-year-old smoker whose creatinine rose from 1.3 to 2.4 five days after starting lisinopril",
+        "Resistant hypertension with an abdominal bruit, hypokalemia 3.0, and bicarbonate 32",
+        "Asymmetric kidneys (9 cm vs 12 cm) on ultrasound"
+      ],
+      "drugsThatHelp": [
+        "amlodipine",
+        "labetalol",
+        "carvedilol",
+        "metoprolol",
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "atorvastatin",
+        "aspirin",
+        "lisinopril",
+        "losartan"
+      ],
+      "drugsThatHarm": [
+        "lisinopril",
+        "captopril",
+        "enalapril",
+        "losartan",
+        "valsartan",
+        "aliskiren",
+        "sacubitril-valsartan"
+      ],
+      "pitfalls": [
+        "ACE inhibitors and ARBs are the MOST effective agents for UNILATERAL renovascular hypertension (the disease is renin-driven) but are CONTRAINDICATED in BILATERAL stenosis or stenosis of a solitary kidney, where removing efferent tone abolishes GFR. This is why the same drug appears on both lists.",
+        "Distinguish secondary from primary hyperaldosteronism by renin: renal artery stenosis has HIGH renin AND high aldosterone; primary aldosteronism has SUPPRESSED renin with high aldosterone (aldosterone:renin ratio > 20-30).",
+        "Fibromuscular dysplasia is a noninflammatory, nonatherosclerotic medial disease of young women; it also affects the carotid and vertebral arteries and can be treated with percutaneous angioplasty WITHOUT stenting.",
+        "Revascularization of atherosclerotic renal artery stenosis has not beaten medical therapy in randomized trials (ASTRAL, CORAL) except for flash pulmonary edema, refractory hypertension, or rapidly declining function.",
+        "Do not confuse renovascular hypertension with hypertensive nephrosclerosis, where the hypertension causes the renal disease rather than the reverse."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal and Cardiovascular Pathology",
+        "Costanzo Physiology 7e ch.6 (renin-angiotensin-aldosterone)",
+        "Katzung Basic & Clinical Pharmacology ch.11, 17"
+      ]
+    },
+    {
+      "id": "primary-hyperaldosteronism",
+      "name": "Primary hyperaldosteronism (Conn syndrome)",
+      "category": "Secondary hypertension",
+      "oneLiner": "Autonomous, renin-INDEPENDENT aldosterone secretion causing hypertension, hypokalemia, and metabolic alkalosis WITHOUT edema, because of aldosterone escape.",
+      "mechanismChain": [
+        "An aldosterone-producing adenoma (Conn syndrome) or, more commonly, BILATERAL adrenal hyperplasia secretes aldosterone independent of angiotensin II",
+        "Aldosterone binds the cytosolic mineralocorticoid receptor in collecting duct principal cells, increasing transcription and apical insertion of ENaC and basolateral Na+/K+-ATPase, and increasing serum- and glucocorticoid-regulated kinase 1 (SGK1)",
+        "Na+ reabsorption through ENaC makes the lumen electronegative, which drives K+ secretion through ROMK in principal cells and H+ secretion through the H+-ATPase of alpha-intercalated cells",
+        "The result is hypertension, HYPOKALEMIA, and a hypokalemic METABOLIC ALKALOSIS (with intracellular acidosis further stimulating H+ secretion)",
+        "Volume expansion suppresses renin, so plasma renin activity is LOW - the defining feature",
+        "ALDOSTERONE ESCAPE: after roughly 1.5-2.5 L of Na+ retention, atrial natriuretic peptide release and pressure natriuresis restore Na+ balance, so the patient becomes hypertensive but NOT edematous. Escape applies to Na+ only - K+ and H+ wasting continue unabated"
+      ],
+      "stateChanges": {
+        "aldosterone": 3,
+        "reninActivity": -3,
+        "angiotensinII": -2,
+        "map": 2,
+        "bloodVolume": 1,
+        "svr": 1,
+        "afterload": 1,
+        "serumK": -2,
+        "kaliuresis": 2,
+        "serumHCO3": 2,
+        "serumNa": 1,
+        "serumMg": -1,
+        "natriuresis": 0,
+        "qtInterval": 1,
+        "apd": 1
+      },
+      "labs": {
+        "screening": "Plasma aldosterone concentration to plasma renin activity ratio (ARR) > 20 (many centers use > 30) WITH a plasma aldosterone > 15 ng/dL",
+        "confirmation": "Failure of aldosterone to suppress with an oral sodium load, IV saline infusion (2 L of 0.9 percent saline over 4 h), fludrocortisone, or captopril challenge",
+        "potassium": "Hypokalemia - but up to 30-40 percent of patients are NORMOkalemic at presentation, so normal K+ does not exclude the diagnosis",
+        "acidBase": "Metabolic alkalosis with elevated bicarbonate",
+        "sodium": "High-normal or mildly elevated serum Na+ (contrast with the hyponatremia of secondary hyperaldosteronism)",
+        "urine": "Inappropriately high urinary K+ excretion (> 30 mEq/day) in the face of hypokalemia",
+        "localization": "Adrenal CT then ADRENAL VEIN SAMPLING to lateralize before any surgery"
+      },
+      "exam": [
+        "Resistant hypertension (uncontrolled on three agents including a diuretic)",
+        "NO edema - the most useful negative finding",
+        "Muscle weakness, cramps, paresthesias, and polyuria/polydipsia (hypokalemia-induced nephrogenic diabetes insipidus)",
+        "Occasionally tetany from concurrent hypomagnesemia and metabolic alkalosis"
+      ],
+      "vignetteClues": [
+        "45-year-old with BP 176/104 on three drugs, K+ 3.1, HCO3- 32, and no edema",
+        "Aldosterone 28 ng/dL with plasma renin activity 0.3 ng/mL/h (ratio 93)",
+        "Hypokalemia that appeared or worsened after starting hydrochlorothiazide",
+        "Dramatic blood pressure response to spironolactone"
+      ],
+      "drugsThatHelp": [
+        "spironolactone",
+        "eplerenone",
+        "mineralocorticoid-receptor-antagonists",
+        "amiloride",
+        "triamterene",
+        "amlodipine",
+        "chlorthalidone"
+      ],
+      "drugsThatHarm": [
+        "hydrochlorothiazide",
+        "furosemide",
+        "chlorthalidone",
+        "metolazone",
+        "indapamide"
+      ],
+      "pitfalls": [
+        "BILATERAL adrenal hyperplasia, not the adenoma, is the most common cause (roughly 60-70 percent) - hyperplasia is treated medically with an MRA, adenoma with laparoscopic adrenalectomy.",
+        "Spironolactone is a nonselective steroid antagonist and causes GYNECOMASTIA, decreased libido, and menstrual irregularity by blocking androgen receptors and inhibiting steroidogenesis; eplerenone is selective and avoids these.",
+        "Look-alikes with LOW renin AND LOW aldosterone: Liddle syndrome (constitutively active ENaC, treat with amiloride or triamterene, NOT spironolactone) and syndrome of apparent mineralocorticoid excess (11-beta-HSD2 deficiency or licorice/glycyrrhetinic acid, letting cortisol act on the mineralocorticoid receptor - responds to spironolactone).",
+        "Aldosterone escape explains the absence of edema and is a favorite exam distinction from secondary hyperaldosteronism (heart failure, cirrhosis, nephrotic syndrome), where the patient IS edematous and renin is HIGH.",
+        "MRAs must be stopped for 4-6 weeks before ARR testing, and beta blockers falsely raise the ratio by suppressing renin - a common source of test error."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Endocrine and Renal Pathology",
+        "https://www.ncbi.nlm.nih.gov/books/NBK499983/",
+        "https://www.mayoclinicproceedings.org/article/S0025-6196(23)00239-2/fulltext",
+        "Costanzo Physiology 7e ch.6, 9"
+      ]
+    },
+    {
+      "id": "siadh",
+      "name": "Syndrome of inappropriate ADH secretion (SIADH)",
+      "category": "Water and sodium balance",
+      "oneLiner": "ADH secretion uncoupled from osmolality: water is retained, urine stays inappropriately concentrated, and the patient is euvolemic and hyponatremic with a LOW uric acid.",
+      "mechanismChain": [
+        "Ectopic or inappropriate central ADH release (small cell lung carcinoma, CNS disease, pulmonary disease, drugs, pain/nausea, postoperative state) is not suppressed by falling plasma osmolality",
+        "ADH binds V2 receptors on the basolateral collecting duct, raising cAMP and inserting aquaporin-2 into the apical membrane, so water is reabsorbed down the medullary osmotic gradient",
+        "Free water retention DILUTES the plasma: serum Na+ and serum osmolality fall while urine osmolality remains inappropriately high (> 100 mOsm/kg)",
+        "The retained water expands total body water only modestly, because two-thirds distributes intracellularly - the patient looks EUVOLEMIC with no edema",
+        "The small increase in intravascular volume triggers pressure natriuresis and atrial natriuretic peptide release and suppresses renin and aldosterone, so urine Na+ is HIGH (> 40 mEq/L) despite the hyponatremia",
+        "Volume expansion also increases proximal tubular urate excretion, producing the characteristic HYPOURICEMIA and a low BUN",
+        "Cerebral cells extrude organic osmolytes over 48 h to defend cell volume - which is exactly why rapid correction then causes osmotic demyelination"
+      ],
+      "stateChanges": {
+        "adh": 3,
+        "serumNa": -3,
+        "bloodVolume": 1,
+        "urineOutput": -2,
+        "natriuresis": 1,
+        "uricAcid": -2,
+        "serumCr": -1,
+        "reninActivity": -1,
+        "aldosterone": -1
+      },
+      "labs": {
+        "serumOsm": "< 275 mOsm/kg (true hypotonic hyponatremia)",
+        "urineOsm": "> 100 mOsm/kg - the defining 'inappropriate' concentration (usually > 300)",
+        "urineNa": "> 40 mEq/L (some texts use > 20-30) on a normal salt intake",
+        "uricAcid": "LOW, typically < 4 mg/dL - a strong discriminator from hypovolemic hyponatremia",
+        "bun": "Low (< 10 mg/dL) with a low BUN:Cr ratio",
+        "exclusions": "Requires euvolemia and NORMAL thyroid, adrenal, cardiac, hepatic, and renal function, and no recent diuretic",
+        "acidBase": "Normal acid-base and normal potassium - unlike adrenal insufficiency, which mimics SIADH but has hyperkalemia and acidosis"
+      },
+      "exam": [
+        "EUVOLEMIC: no edema, no ascites, normal JVP, normal skin turgor, normal blood pressure",
+        "Neurologic symptoms scale with the RATE of fall: nausea, headache, lethargy, confusion, seizures, coma from cerebral edema",
+        "Chronic mild hyponatremia can present with gait instability, falls, and osteoporosis"
+      ],
+      "vignetteClues": [
+        "Smoker with a hilar mass, Na+ 118, serum osm 250, urine osm 550, urine Na+ 60, uric acid 2.4",
+        "Hyponatremia beginning two weeks after starting carbamazepine, an SSRI, or cyclophosphamide",
+        "Postoperative patient given hypotonic fluids who becomes confused with Na+ 122",
+        "Subarachnoid hemorrhage patient with hyponatremia - must distinguish SIADH (euvolemic) from cerebral salt wasting (HYPOvolemic, treated with salt and volume, not restriction)"
+      ],
+      "drugsThatHelp": [
+        "tolvaptan",
+        "conivaptan",
+        "demeclocycline",
+        "furosemide",
+        "empagliflozin"
+      ],
+      "drugsThatHarm": [
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "indapamide",
+        "metolazone",
+        "vasopressin"
+      ],
+      "pitfalls": [
+        "CORRECTION RATE IS THE HIGH-YIELD POINT: raise serum Na+ by no more than 8 mEq/L (some sources 8-10) in any 24-hour period. Overly rapid correction causes OSMOTIC DEMYELINATION SYNDROME (central pontine myelinolysis) presenting 2-6 days later with dysarthria, dysphagia, spastic quadriparesis, and locked-in syndrome.",
+        "Mnemonic for correction direction: 'From low to high, your pons will die; from high to low, your brains will blow' (correcting hypernatremia too fast causes cerebral edema).",
+        "3 percent hypertonic saline is reserved for severe symptoms (seizure, coma); otherwise fluid restriction, salt tablets with a loop diuretic, oral urea, or a vaptan.",
+        "Thiazides cause hyponatremia (they impair urinary DILUTION in the cortical diluting segment while sparing the medullary gradient); LOOP diuretics rarely do, because they destroy the medullary gradient and therefore impair concentration.",
+        "SIADH is a diagnosis of exclusion - always check TSH and cortisol first. Hypothyroidism and glucocorticoid deficiency produce an identical euvolemic hyponatremia."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Endocrine and Renal (SIADH, hyponatremia)",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders",
+        "https://www.merckmanuals.com/professional/nephrology/electrolyte-disorders/syndrome-of-inappropriate-adh-secretion-siadh",
+        "https://www.ncbi.nlm.nih.gov/books/NBK279055/"
+      ]
+    },
+    {
+      "id": "central-diabetes-insipidus",
+      "name": "Central diabetes insipidus",
+      "category": "Water and sodium balance",
+      "oneLiner": "Failure of hypothalamic-posterior pituitary ADH SECRETION: dilute polyuria that CONCENTRATES appropriately when desmopressin is given.",
+      "mechanismChain": [
+        "Destruction of the supraoptic and paraventricular hypothalamic nuclei or of the pituitary stalk (idiopathic/autoimmune, pituitary surgery or trauma, craniopharyngioma, sarcoidosis, Langerhans cell histiocytosis, sheehan syndrome, hypoxic encephalopathy)",
+        "ADH release falls, so V2 receptor signaling in the collecting duct collapses and aquaporin-2 is not inserted into the apical membrane",
+        "The collecting duct becomes water-impermeable and the dilute tubular fluid leaving the thick ascending limb is excreted essentially unchanged: polyuria of 3-20 L/day of hypotonic urine",
+        "Free water loss raises plasma osmolality and serum Na+, which stimulates hypothalamic osmoreceptors and intense THIRST",
+        "If the patient has access to water, thirst compensates and serum Na+ stays near-normal; if access is lost (intubation, altered mental status, infancy, elderly), severe HYPERNATREMIA develops rapidly"
+      ],
+      "stateChanges": {
+        "adh": -3,
+        "serumNa": 2,
+        "urineOutput": 3,
+        "bloodVolume": -1,
+        "reninActivity": 1,
+        "aldosterone": 1,
+        "preload": -1
+      },
+      "labs": {
+        "urineOsm": "< 300 mOsm/kg (often < 200) with a specific gravity < 1.006",
+        "serumOsm": "> 290 mOsm/kg with serum Na+ high-normal or elevated",
+        "waterDeprivation": "Urine osmolality FAILS to rise above 300 mOsm/kg despite water restriction and rising plasma osmolality",
+        "desmopressinResponse": "Urine osmolality rises by MORE THAN 50 percent (typically to > 750 mOsm/kg) after desmopressin - the diagnostic hallmark",
+        "copeptin": "Low (copeptin is the stable C-terminal fragment of the ADH precursor and is the modern surrogate for ADH measurement)",
+        "imaging": "MRI may show loss of the normal posterior pituitary bright spot on T1, or a stalk/hypothalamic lesion"
+      },
+      "exam": [
+        "Polyuria, nocturia, and intense polydipsia with a preference for ICE-COLD water",
+        "Signs of hypovolemia only if thirst cannot be satisfied",
+        "Look for the underlying lesion: visual field defects (bitemporal hemianopsia), headache, other anterior pituitary deficits"
+      ],
+      "vignetteClues": [
+        "Polyuria and hypernatremia beginning the day after transsphenoidal pituitary surgery",
+        "Urine osm 120 after 8 h of water deprivation; rises to 620 after desmopressin",
+        "Child with a suprasellar calcified cystic mass (craniopharyngioma) and polyuria",
+        "Head trauma patient with 8 L urine output, Na+ 154, urine specific gravity 1.003"
+      ],
+      "drugsThatHelp": [
+        "vasopressin",
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "indapamide"
+      ],
+      "drugsThatHarm": [
+        "furosemide",
+        "mannitol",
+        "demeclocycline",
+        "conivaptan",
+        "tolvaptan",
+        "acetazolamide",
+        "empagliflozin"
+      ],
+      "pitfalls": [
+        "The single test that separates the two DIs is the DESMOPRESSIN response after water deprivation: central DI concentrates (> 50 percent rise, urine osm > 750); nephrogenic DI does not (< 15 percent rise in complete nephrogenic DI; partial forms may rise up to 45 percent).",
+        "Primary (psychogenic) polydipsia is the third arm: urine osmolality DOES rise above 500-600 with water deprivation alone, and the baseline serum Na+ is LOW-normal rather than high-normal.",
+        "Correct hypernatremia slowly - no more than 10-12 mEq/L per 24 h - or brain cells that have accumulated idiogenic osmoles will swell, causing cerebral edema and seizures.",
+        "Thiazides paradoxically reduce urine output in BOTH types of DI: they cause mild volume contraction, which increases proximal Na+ and water reabsorption and reduces delivery of fluid to the diluting segment.",
+        "Free water deficit = total body water x (measured Na+ / 140 - 1), where TBW is roughly 0.6 x weight in men and 0.5 x weight in women (less in the elderly)."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Endocrine (diabetes insipidus)",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537591/",
+        "https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2024.1479764/full",
+        "Costanzo Physiology 7e ch.6, 9"
+      ]
+    },
+    {
+      "id": "nephrogenic-diabetes-insipidus",
+      "name": "Nephrogenic diabetes insipidus",
+      "category": "Water and sodium balance",
+      "oneLiner": "Collecting duct RESISTANCE to ADH: ADH levels are normal or HIGH, and desmopressin fails to concentrate the urine.",
+      "mechanismChain": [
+        "The V2 receptor, its Gs-cAMP signaling, or aquaporin-2 itself is defective or downregulated",
+        "Acquired causes: LITHIUM (enters principal cells through ENaC and inhibits glycogen synthase kinase-3 beta, downregulating aquaporin-2), HYPERCALCEMIA (activates the basolateral calcium-sensing receptor, which both inhibits NKCC2 and reduces aquaporin-2 insertion), HYPOKALEMIA, demeclocycline, foscarnet, cidofovir, and relief of chronic urinary obstruction",
+        "Congenital causes: X-linked recessive loss-of-function mutation in the V2 receptor (AVPR2, the most common) or autosomal mutation in aquaporin-2",
+        "Whatever the cause, the apical membrane of the collecting duct remains water-impermeable despite adequate circulating ADH",
+        "Dilute urine is excreted in large volume; plasma osmolality rises, which further stimulates ADH release - so measured ADH is elevated, the mirror image of central DI",
+        "Hypercalcemia- and hypokalemia-related forms also impair the medullary countercurrent gradient, compounding the concentrating defect"
+      ],
+      "stateChanges": {
+        "adh": 1,
+        "serumNa": 2,
+        "urineOutput": 3,
+        "bloodVolume": -1,
+        "reninActivity": 1,
+        "aldosterone": 1,
+        "preload": -1
+      },
+      "labs": {
+        "urineOsm": "< 300 mOsm/kg with a low specific gravity, unchanged by water deprivation",
+        "serumOsm": "Elevated, with hypernatremia if water intake is inadequate",
+        "desmopressinResponse": "MINIMAL rise in urine osmolality (< 15 percent in complete nephrogenic DI; partial forms may rise up to about 45 percent)",
+        "adhLevel": "Normal or HIGH (elevated copeptin) - the biochemical mirror image of central DI",
+        "associated": "Check serum calcium, potassium, and lithium level; lithium levels can be therapeutic and still cause nephrogenic DI"
+      },
+      "exam": [
+        "Polyuria, polydipsia, nocturia identical to central DI at the bedside",
+        "Hypernatremia and hypovolemia when water access is limited",
+        "In congenital X-linked disease: male infant with failure to thrive, recurrent fever, vomiting, irritability, and hypernatremic dehydration"
+      ],
+      "vignetteClues": [
+        "Bipolar patient on lithium for 8 years with polyuria; desmopressin fails to raise urine osmolality",
+        "Multiple myeloma or malignancy with calcium 13.5 and polyuria",
+        "Male infant with recurrent hypernatremic dehydration and a family history on the mother's side",
+        "Urine osm 150 after water deprivation, 165 after desmopressin"
+      ],
+      "drugsThatHelp": [
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "indapamide",
+        "amiloride"
+      ],
+      "drugsThatHarm": [
+        "demeclocycline",
+        "conivaptan",
+        "tolvaptan",
+        "furosemide",
+        "acetazolamide",
+        "mannitol",
+        "empagliflozin"
+      ],
+      "pitfalls": [
+        "AMILORIDE is the specific answer for LITHIUM-induced nephrogenic DI: it blocks ENaC, which is the very channel lithium uses to enter the principal cell, so it prevents further accumulation without requiring lithium discontinuation.",
+        "Hydrochlorothiazide's paradoxical antidiuretic effect works in both DIs and is often combined with a low-solute (low Na+, low protein) diet and an NSAID such as indomethacin, which removes the prostaglandin brake on ADH action.",
+        "Desmopressin is the WRONG answer for nephrogenic DI - the receptor or channel is broken, so more agonist accomplishes nothing.",
+        "Hypercalcemia is a doubly high-yield cause: it produces polyuria (nephrogenic DI) which produces volume depletion, which worsens the hypercalcemia - break the loop with isotonic saline.",
+        "Distinguish DI (dilute, hypotonic polyuria) from OSMOTIC diuresis (hyperglycemia, mannitol, post-obstructive urea), where urine osmolality is 300-600 and total solute excretion is high."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Endocrine and Renal Pharmacology",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537591/",
+        "Boron & Boulpaep Medical Physiology 3e ch.38",
+        "Katzung Basic & Clinical Pharmacology ch.15, 37"
+      ]
+    },
+    {
+      "id": "hepatorenal-syndrome",
+      "name": "Hepatorenal syndrome",
+      "category": "Cardiorenal integration",
+      "oneLiner": "Splanchnic arterial vasodilation from portal hypertension causes extreme renal vasoconstriction and functional renal failure in STRUCTURALLY NORMAL kidneys.",
+      "mechanismChain": [
+        "Portal hypertension and shear stress on splanchnic endothelium massively increase nitric oxide (and other vasodilators) production, causing splanchnic arterial VASODILATION",
+        "Blood pools in the dilated splanchnic bed, so effective arterial blood volume falls even though total extracellular volume is expanded with ascites and edema",
+        "Baroreceptor unloading triggers maximal activation of the renin-angiotensin-aldosterone system, sympathetic nervous system, and non-osmotic ADH release",
+        "These systems raise cardiac output (a hyperdynamic circulation) but cannot restore mean arterial pressure against the vasodilated splanchnic bed",
+        "Because the splanchnic bed is refractory to vasoconstrictors while the renal bed is exquisitely sensitive, angiotensin II, norepinephrine, and endothelin selectively and severely constrict the renal circulation",
+        "Renal blood flow and GFR collapse; the tubules, however, remain intact and Na+-avid, so urine Na+ is extremely low and the sediment is bland",
+        "Late cirrhotic cardiomyopathy blunts the compensatory rise in cardiac output, accelerating the decline"
+      ],
+      "stateChanges": {
+        "svr": -3,
+        "map": -2,
+        "co": 2,
+        "hr": 1,
+        "gfr": -3,
+        "rbf": -3,
+        "serumCr": 3,
+        "natriuresis": -3,
+        "urineOutput": -2,
+        "reninActivity": 3,
+        "angiotensinII": 3,
+        "aldosterone": 3,
+        "adh": 3,
+        "sympatheticTone": 3,
+        "serumNa": -2,
+        "bloodVolume": 1,
+        "preload": -1
+      },
+      "labs": {
+        "urineNa": "< 10 mEq/L - among the lowest values seen in clinical medicine",
+        "fena": "< 1 percent, frequently < 0.2 percent",
+        "sediment": "BLAND - no casts, no cells; proteinuria < 500 mg/day and < 50 RBCs per high-power field are required by the diagnostic criteria",
+        "albuminChallenge": "NO improvement after 2 days of diuretic withdrawal plus albumin 1 g/kg/day (maximum 100 g/day) - this is the key diagnostic maneuver that excludes prerenal azotemia",
+        "imaging": "Normal renal ultrasound - no obstruction, no parenchymal disease",
+        "serumNa": "Dilutional hyponatremia is typical and marks severity",
+        "creatinine": "Meets KDIGO AKI criteria (rise >= 0.3 mg/dL in 48 h or >= 50 percent from baseline)"
+      },
+      "exam": [
+        "Stigmata of decompensated cirrhosis: jaundice, spider angiomata, palmar erythema, caput medusae, gynecomastia, asterixis",
+        "Tense ascites and peripheral edema with a LOW mean arterial pressure and bounding pulses (hyperdynamic circulation)",
+        "Oliguria progressing to anuria",
+        "Often precipitated by spontaneous bacterial peritonitis, large-volume paracentesis without albumin, GI bleeding, or overdiuresis"
+      ],
+      "vignetteClues": [
+        "Cirrhotic with SBP whose creatinine rose from 1.0 to 2.8 over a week; urine Na+ 4, FENa 0.1 percent, bland sediment, no improvement after 2 days of albumin",
+        "Creatinine rise after a 6-liter paracentesis performed without albumin replacement",
+        "Hypotension (MAP 65) with a cardiac index of 5.5 in a jaundiced patient",
+        "Na+ 124 in a patient with tense ascites"
+      ],
+      "drugsThatHelp": [
+        "norepinephrine",
+        "vasopressin",
+        "phenylephrine"
+      ],
+      "drugsThatHarm": [
+        "furosemide",
+        "spironolactone",
+        "aspirin",
+        "lisinopril",
+        "captopril",
+        "losartan",
+        "nitroprusside",
+        "prazosin",
+        "hydralazine",
+        "propranolol"
+      ],
+      "pitfalls": [
+        "The urinary indices are IDENTICAL to prerenal azotemia (FENa < 1 percent, urine Na+ low, bland sediment). The ONLY way to separate them is the failure to respond to volume expansion with albumin - that is why the albumin challenge is built into the diagnostic criteria.",
+        "Treatment is a splanchnic VASOCONSTRICTOR (terlipressin, or norepinephrine, or midodrine plus octreotide) PLUS albumin - the logic is to raise splanchnic resistance and restore effective arterial volume. The definitive treatment is liver transplantation.",
+        "Diuretics and beta blockers, both mainstays of cirrhosis care, must be HELD in established hepatorenal syndrome because they further reduce effective arterial volume and mean arterial pressure.",
+        "Give albumin 6-8 g per liter removed during large-volume paracentesis (> 5 L) to prevent post-paracentesis circulatory dysfunction, a common trigger.",
+        "Prophylactic albumin plus antibiotics in spontaneous bacterial peritonitis reduces the incidence of hepatorenal syndrome - this is a classic prevention question."
+      ],
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK430856/",
+        "International Club of Ascites 2015 HRS-AKI criteria",
+        "First Aid for the USMLE Step 1 2025 - GI and Renal Pathology",
+        "Boron & Boulpaep Medical Physiology 3e ch.34"
+      ]
+    },
+    {
+      "id": "hypertensive-emergency",
+      "name": "Hypertensive emergency (including malignant hypertension)",
+      "category": "Hypertension",
+      "oneLiner": "Severe hypertension (usually > 180/120) WITH acute end-organ damage; the renal lesion is fibrinoid necrosis and the patients are often volume DEPLETED from pressure natriuresis.",
+      "mechanismChain": [
+        "Blood pressure exceeds the upper limit of autoregulation in one or more vascular beds; endothelial integrity fails and there is loss of the myogenic protective vasoconstriction",
+        "Mechanical shear injures the endothelium, causing fibrinoid necrosis of arterioles and hyperplastic 'onion-skin' arteriolosclerosis in the kidney",
+        "Endothelial injury exposes subendothelium and activates platelets and fibrin deposition, producing a thrombotic microangiopathy with mechanical shearing of red cells (schistocytes)",
+        "Renal ischemia distal to the damaged arterioles stimulates RENIN release, which raises angiotensin II, which raises pressure further - a self-amplifying vicious cycle unique to malignant hypertension",
+        "Elevated pressure drives PRESSURE NATRIURESIS, so these patients lose Na+ and water and are frequently VOLUME DEPLETED with secondary hyperaldosteronism and hypokalemia",
+        "Cerebral autoregulatory breakthrough causes vasogenic edema, classically posterior (occipital and parietal white matter): hypertensive encephalopathy / PRES"
+      ],
+      "stateChanges": {
+        "map": 3,
+        "svr": 3,
+        "afterload": 3,
+        "myocardialO2Demand": 3,
+        "gfr": -1,
+        "serumCr": 1,
+        "reninActivity": 2,
+        "angiotensinII": 2,
+        "aldosterone": 2,
+        "natriuresis": 2,
+        "bloodVolume": -1,
+        "serumK": -1,
+        "sv": -1,
+        "co": -1,
+        "sympatheticTone": 2
+      },
+      "labs": {
+        "definition": "Usually SBP > 180 or DBP > 120 WITH acute target-organ damage. Without organ damage it is hypertensive URGENCY, treated with oral agents over days",
+        "renal": "Rising creatinine, hematuria, RBC casts, proteinuria (malignant nephrosclerosis)",
+        "hematologic": "Microangiopathic hemolytic anemia: schistocytes, elevated LDH, low haptoglobin, thrombocytopenia, elevated indirect bilirubin, negative Coombs",
+        "cardiac": "Elevated troponin and BNP if myocardial ischemia or acute pulmonary edema",
+        "electrolytes": "Hypokalemic metabolic alkalosis from secondary hyperaldosteronism",
+        "imaging": "Head CT/MRI for hemorrhage or PRES; chest imaging and CT angiography if dissection is suspected"
+      },
+      "exam": [
+        "GRADE IV RETINOPATHY: papilledema plus flame hemorrhages, cotton-wool spots, and hard exudates - fundoscopy is the highest-yield bedside test",
+        "Encephalopathy: headache, confusion, visual loss, seizures",
+        "Acute pulmonary edema, chest pain, tearing interscapular pain with a pulse deficit (dissection)",
+        "Oliguria and hematuria"
+      ],
+      "vignetteClues": [
+        "BP 230/140 with papilledema, confusion, creatinine 3.2, and schistocytes on smear",
+        "Tearing chest pain radiating to the back with a 20 mmHg difference between arms and a widened mediastinum",
+        "Pregnant woman at 34 weeks with BP 170/115, proteinuria, headache, and a seizure (eclampsia)",
+        "Episodic headache, palpitations, and diaphoresis with paroxysmal severe hypertension (pheochromocytoma)"
+      ],
+      "drugsThatHelp": [
+        "nitroprusside",
+        "clevidipine",
+        "labetalol",
+        "esmolol",
+        "fenoldopam",
+        "nitroglycerin",
+        "hydralazine",
+        "nifedipine"
+      ],
+      "drugsThatHarm": [
+        "furosemide",
+        "hydrochlorothiazide",
+        "nifedipine",
+        "clonidine",
+        "propranolol",
+        "metoprolol",
+        "atenolol"
+      ],
+      "pitfalls": [
+        "REDUCE MAP BY NO MORE THAN 25 PERCENT IN THE FIRST HOUR, then toward 160/100-110 over the next 2-6 hours, then to normal over 24-48 hours. Faster reduction can cause watershed cerebral, coronary, or renal infarction because chronic hypertension has shifted the autoregulatory curve rightward.",
+        "AORTIC DISSECTION is the exception: target SBP 100-120 within about 20 minutes, and give the BETA BLOCKER (esmolol or labetalol) BEFORE the vasodilator - a vasodilator alone causes reflex tachycardia that increases dP/dt and propagates the dissection.",
+        "ISCHEMIC STROKE is the other exception in the opposite direction: permissive hypertension is maintained (do not treat below roughly 220/120, or 185/110 if thrombolysis is planned) because the penumbra depends on perfusion pressure.",
+        "These patients are usually VOLUME DEPLETED from pressure natriuresis - aggressive diuresis worsens renin release and blood pressure. Give diuretics only for pulmonary edema.",
+        "Sodium nitroprusside releases cyanide from its nitroso groups; prolonged or high-dose infusion, especially in renal or hepatic impairment, causes CYANIDE TOXICITY (altered mental status, lactic acidosis, high mixed venous O2 saturation) treated with sodium thiosulfate or hydroxocobalamin.",
+        "In pheochromocytoma or cocaine-associated hypertension, give phentolamine or a combined blocker - never a pure beta blocker first, which leaves alpha-mediated vasoconstriction UNOPPOSED."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology and Pharmacology",
+        "https://www.ncbi.nlm.nih.gov/books/NBK470371/",
+        "Katzung Basic & Clinical Pharmacology ch.11",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10374381/"
+      ]
+    },
+    {
+      "id": "essential-hypertension",
+      "name": "Essential (primary) hypertension and the pressure-natriuresis argument",
+      "category": "Hypertension",
+      "oneLiner": "Guyton's thesis: sustained hypertension REQUIRES a rightward shift of the renal pressure-natriuresis curve, because the kidney is an infinite-gain long-term controller of arterial pressure.",
+      "mechanismChain": [
+        "In a normal kidney, a rise in renal perfusion pressure produces a steep rise in Na+ and water excretion (PRESSURE NATRIURESIS), largely by reducing proximal and loop Na+ reabsorption",
+        "Because output rises whenever pressure rises, this feedback has effectively INFINITE GAIN for long-term pressure control: the steady-state arterial pressure is set by the intersection of the renal function (pressure-natriuresis) curve with the daily Na+ and water intake line",
+        "Any other mechanism (vasoconstriction, increased cardiac output, sympathetic drive) can raise pressure only TRANSIENTLY, because a normal kidney will simply excrete the extra volume and return pressure to baseline",
+        "Therefore chronic hypertension requires the pressure-natriuresis curve to be SHIFTED RIGHT (and often flattened, giving salt sensitivity): a higher arterial pressure is now needed to excrete the same daily Na+ load",
+        "The shift is produced by increased renal Na+ avidity - inappropriate renin-angiotensin-aldosterone activity for the volume state, increased renal sympathetic nerve activity, reduced nephron number (Brenner hypothesis), or intrinsic tubular transport abnormalities",
+        "Once pressure is elevated, arteriolar remodeling and hyaline arteriolosclerosis raise systemic vascular resistance and further impair renal perfusion, entrenching the shift",
+        "Chronic afterload elevation causes concentric LV hypertrophy, diastolic dysfunction, and eventually HFpEF"
+      ],
+      "stateChanges": {
+        "map": 2,
+        "svr": 2,
+        "afterload": 2,
+        "bloodVolume": 1,
+        "natriuresis": 0,
+        "preload": 0,
+        "myocardialO2Demand": 1,
+        "gfr": 1,
+        "sympatheticTone": 1,
+        "co": 0
+      },
+      "labs": {
+        "diagnosis": "ACC/AHA 2017 staging: normal < 120/80; elevated 120-129/< 80; stage 1 130-139 or 80-89; stage 2 >= 140 or >= 90. Confirm with out-of-office readings",
+        "screening": "Basic metabolic panel, urinalysis with albumin:creatinine ratio, lipids, TSH, ECG - to find target-organ damage and secondary causes",
+        "reninProfile": "Low-renin hypertension is common in Black and elderly patients and in salt-sensitive disease (favors diuretics and calcium channel blockers); high-renin hypertension favors RAAS blockade",
+        "redFlagsForSecondary": "Onset before 30 or after 55, resistant hypertension on three drugs, hypokalemia, abdominal bruit, episodic symptoms, or a sudden loss of previously good control"
+      },
+      "exam": [
+        "Usually asymptomatic - the 'silent killer'",
+        "Sustained, non-displaced apical impulse and an S4 with LV hypertrophy",
+        "Arteriovenous nicking, copper/silver wiring, and arteriolar narrowing on fundoscopy (grades I-II retinopathy)",
+        "Carotid, abdominal, and femoral bruits from associated atherosclerosis"
+      ],
+      "vignetteClues": [
+        "55-year-old with BP 152/94 on three readings, LVH on ECG, and no secondary cause",
+        "Blood pressure falls markedly on a low-sodium diet (salt-sensitive, flattened pressure-natriuresis curve)",
+        "Physiology stem asking why an infusion that raises cardiac output does NOT cause sustained hypertension in a normal animal (answer: pressure natriuresis restores volume)",
+        "Family history plus obesity, high sodium intake, and insulin resistance"
+      ],
+      "drugsThatHelp": [
+        "chlorthalidone",
+        "hydrochlorothiazide",
+        "indapamide",
+        "amlodipine",
+        "lisinopril",
+        "enalapril",
+        "losartan",
+        "valsartan",
+        "metoprolol",
+        "carvedilol",
+        "nebivolol",
+        "spironolactone",
+        "sglt2-inhibitors"
+      ],
+      "drugsThatHarm": [
+        "aspirin",
+        "minoxidil",
+        "clonidine"
+      ],
+      "pitfalls": [
+        "The Guyton point examiners test: NO chronic hypertension is possible with a normally functioning pressure-natriuresis relationship. Vasoconstriction alone cannot sustain hypertension - the kidney would natriurese the pressure back down.",
+        "Hypertension is roughly 90-95 percent primary. The three secondary causes to screen hardest for are renal parenchymal disease, renal artery stenosis, and primary aldosteronism (which is far more common than classically taught).",
+        "First-line agents by outcome data are thiazide-type diuretics (chlorthalidone has a longer half-life and better outcome data than hydrochlorothiazide), dihydropyridine calcium channel blockers, ACE inhibitors, and ARBs. Beta blockers are NOT first line for uncomplicated hypertension.",
+        "Compelling indications override the default: ACE inhibitor or ARB for diabetes with albuminuria and for HFrEF; beta blocker plus ACE inhibitor post-MI; thiazide plus calcium channel blocker as preferred initial therapy in Black patients without CKD or HF.",
+        "Never combine an ACE inhibitor with an ARB or with aliskiren - dual RAAS blockade increases hyperkalemia, hypotension, and AKI without outcome benefit.",
+        "Clonidine causes severe REBOUND hypertension on abrupt withdrawal (presynaptic alpha-2 agonist withdrawal with a catecholamine surge) - a classic vignette."
+      ],
+      "sources": [
+        "Guyton's renal-body fluid feedback / pressure natriuresis, in Boron & Boulpaep Medical Physiology 3e ch.23 and Costanzo Physiology 7e ch.4, 6",
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology and Pharmacology",
+        "Katzung Basic & Clinical Pharmacology ch.11"
+      ]
+    },
+    {
+      "id": "aortic-stenosis",
+      "name": "Aortic stenosis",
+      "category": "Valvular and structural heart disease",
+      "oneLiner": "Fixed LV outflow obstruction producing concentric hypertrophy, a pressure gradient, and the triad of angina, syncope, and dyspnea.",
+      "mechanismChain": [
+        "Progressive calcific degeneration of a trileaflet valve (age > 60-70) or of a congenitally BICUSPID valve (symptomatic earlier, age 40-60); rheumatic disease is now uncommon in the US and almost always involves the mitral valve too",
+        "Reduced valve area creates a systolic pressure gradient; the LV must generate a much higher systolic pressure to eject",
+        "Chronic pressure overload adds sarcomeres in PARALLEL: CONCENTRIC hypertrophy, which normalizes wall stress (Laplace: stress = P x r / 2h) and preserves ejection fraction for years",
+        "The thick, noncompliant ventricle has impaired diastolic filling and becomes dependent on the atrial kick and on adequate preload",
+        "ANGINA: hypertrophied muscle raises O2 demand while subendocardial perfusion pressure and coronary flow reserve fall, even with normal coronaries",
+        "SYNCOPE: with exertion, peripheral vasodilation cannot be matched by an increase in stroke volume across the fixed obstruction, so blood pressure falls; ventricular arrhythmias also contribute",
+        "DYSPNEA/HEART FAILURE: rising LV end-diastolic pressure is transmitted to the pulmonary circulation; once EF falls, the prognosis is poor (median survival after heart failure onset is about 2 years, syncope 3 years, angina 5 years)"
+      ],
+      "stateChanges": {
+        "afterload": 3,
+        "sv": -2,
+        "co": -1,
+        "map": -1,
+        "preload": 1,
+        "myocardialO2Demand": 3,
+        "contractility": 0,
+        "svr": 1,
+        "qrsDuration": 1,
+        "gfr": -1
+      },
+      "labs": {
+        "echo": "Aortic valve area (normal 3-4 cm2; severe < 1.0 cm2), mean gradient > 40 mmHg and peak jet velocity > 4 m/s define severe AS",
+        "ecg": "LV hypertrophy by voltage criteria with a strain pattern; left atrial abnormality; conduction block if calcium extends into the septum",
+        "bnp": "Rising BNP marks transition to symptomatic disease",
+        "other": "Acquired von Willebrand disease from shear-mediated cleavage of high-molecular-weight vWF multimers, plus angiodysplasia, produces GI bleeding (Heyde syndrome)"
+      },
+      "exam": [
+        "Harsh CRESCENDO-DECRESCENDO systolic ejection murmur at the right upper sternal border, RADIATING TO THE CAROTIDS",
+        "PULSUS PARVUS ET TARDUS: a weak, delayed carotid upstroke - the most specific sign of severe AS",
+        "Soft or absent A2 and a late-peaking murmur indicate severity; PARADOXICAL splitting of S2 from delayed aortic valve closure",
+        "S4 (atrial contraction into a stiff ventricle); sustained non-displaced apical impulse",
+        "Murmur DECREASES with Valsalva and standing (less preload, less flow) and with handgrip (raised afterload reduces the gradient); INCREASES with squatting and passive leg raise"
+      ],
+      "vignetteClues": [
+        "72-year-old with exertional syncope, a harsh systolic murmur radiating to the carotids, and delayed weak carotid upstrokes",
+        "45-year-old with a bicuspid aortic valve, now with dyspnea and an ejection click",
+        "Elderly patient with aortic stenosis and recurrent GI bleeding from colonic angiodysplasia (Heyde syndrome)",
+        "Murmur gets SOFTER with Valsalva - the key contrast with hypertrophic cardiomyopathy"
+      ],
+      "drugsThatHelp": [
+        "metoprolol",
+        "carvedilol",
+        "furosemide",
+        "lisinopril"
+      ],
+      "drugsThatHarm": [
+        "nitroglycerin",
+        "isosorbide-dinitrate",
+        "hydralazine-isosorbide-dinitrate",
+        "nitroprusside",
+        "furosemide",
+        "prazosin",
+        "doxazosin",
+        "amlodipine",
+        "nifedipine",
+        "sacubitril-valsartan"
+      ],
+      "pitfalls": [
+        "SAD triad: Syncope, Angina, Dyspnea. Onset of ANY of the three is the indication for valve replacement (SAVR or TAVR) - medical therapy does not change the natural history.",
+        "AS is critically PRELOAD DEPENDENT. Nitrates, aggressive diuresis, and alpha blockers can cause profound hypotension and are classically the wrong answer in a patient with severe AS and chest pain.",
+        "The Valsalva maneuver is the exam's favorite discriminator: it makes AS SOFTER (less preload, less flow across a fixed orifice) and hypertrophic cardiomyopathy LOUDER (less preload, more dynamic outflow obstruction). Mitral valve prolapse also gets louder and earlier with Valsalva.",
+        "Do NOT confuse pulsus parvus et tardus (AS) with pulsus bisferiens (HCM and aortic regurgitation) or pulsus paradoxus (tamponade).",
+        "In LOW-FLOW low-gradient AS with a reduced EF, the gradient can be deceptively low despite severe stenosis - the valve area, not the gradient alone, defines severity."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (murmurs, valvular disease)",
+        "Costanzo Physiology 7e ch.4 (pressure-volume loops)",
+        "Boron & Boulpaep Medical Physiology 3e ch.22"
+      ]
+    },
+    {
+      "id": "mitral-regurgitation",
+      "name": "Mitral regurgitation",
+      "category": "Valvular and structural heart disease",
+      "oneLiner": "Volume overload with a low-impedance leak into the left atrium: total stroke volume rises while FORWARD output falls, and the ejection fraction flatters true LV function.",
+      "mechanismChain": [
+        "The mitral apparatus fails - leaflet (myxomatous prolapse, rheumatic, endocarditis), chordal (rupture), papillary muscle (ischemia or post-MI rupture), or annular dilation from LV remodeling (functional MR)",
+        "During systole a fraction of the stroke volume is ejected backward into the low-pressure left atrium, so effective FORWARD stroke volume falls",
+        "Because the ventricle can eject into the compliant left atrium at low impedance, total LV afterload is REDUCED and the ejection fraction is supranormal early",
+        "The regurgitant volume returns in diastole, so LV end-diastolic volume rises: chronic VOLUME overload adds sarcomeres in SERIES, producing ECCENTRIC hypertrophy and LV dilation",
+        "Chronic left atrial volume overload dilates the atrium, which cushions the pressure rise (so pulmonary congestion develops late) but predisposes to ATRIAL FIBRILLATION",
+        "Over time the volume overload causes true contractile failure; because EF is buoyed by the leak, a 'normal-looking' EF of 55 percent already signals significant dysfunction",
+        "ACUTE MR (papillary muscle rupture, endocarditis) has no time for atrial compliance to adapt: left atrial pressure spikes, causing flash pulmonary edema and cardiogenic shock"
+      ],
+      "stateChanges": {
+        "preload": 3,
+        "sv": 2,
+        "co": -1,
+        "afterload": -1,
+        "map": -1,
+        "hr": 1,
+        "contractility": 0,
+        "myocardialO2Demand": 1,
+        "bloodVolume": 1,
+        "gfr": -1
+      },
+      "labs": {
+        "echo": "Regurgitant fraction, effective regurgitant orifice area, LV end-systolic diameter, and left atrial size; transesophageal echo defines the mechanism",
+        "surgicalThresholds": "Severe MR with symptoms, or asymptomatic with EF <= 60 percent or LV end-systolic diameter >= 40 mm - note that a 'normal' EF of 60 is the CUTOFF, not reassurance",
+        "ecg": "Left atrial enlargement (P mitrale), atrial fibrillation, LV hypertrophy",
+        "chestXray": "Enlarged left atrium; in acute MR a normal-sized heart with florid pulmonary edema"
+      },
+      "exam": [
+        "HOLOSYSTOLIC (pansystolic) blowing murmur at the APEX RADIATING TO THE AXILLA",
+        "S3 from the large early diastolic volume load; laterally displaced hyperdynamic apical impulse",
+        "Murmur INCREASES with HANDGRIP (raised afterload sends more blood backward) and with squatting; DECREASES with Valsalva, standing, and amyl nitrite (afterload reduction)",
+        "Mitral valve prolapse variant: mid-systolic CLICK followed by a late systolic murmur; the click moves EARLIER and the murmur lengthens with Valsalva or standing"
+      ],
+      "vignetteClues": [
+        "New harsh holosystolic murmur, flash pulmonary edema, and hypotension 3-5 days after an inferior MI (posteromedial papillary muscle rupture - it has a single blood supply from the posterior descending artery)",
+        "Young woman with a mid-systolic click that moves earlier with standing (myxomatous mitral valve prolapse, associated with Marfan and Ehlers-Danlos)",
+        "IV drug user with fever, splinter hemorrhages, and a new apical holosystolic murmur",
+        "Murmur louder with handgrip - the maneuver that separates MR and VSD from AS and HCM"
+      ],
+      "drugsThatHelp": [
+        "lisinopril",
+        "losartan",
+        "hydralazine",
+        "nitroprusside",
+        "furosemide",
+        "carvedilol",
+        "sacubitril-valsartan",
+        "metoprolol",
+        "dobutamine"
+      ],
+      "drugsThatHarm": [
+        "phenylephrine",
+        "norepinephrine",
+        "vasopressin",
+        "isoproterenol"
+      ],
+      "pitfalls": [
+        "Anything that raises AFTERLOAD (handgrip, phenylephrine, systemic hypertension) increases the regurgitant fraction. Afterload REDUCTION is therefore the pharmacologic principle - vasodilators in acute MR, and an intra-aortic balloon pump as a bridge to surgery.",
+        "EF overestimates true systolic function in MR. An EF that has fallen to 60 percent means real myocardial damage - do not wait for it to reach 40.",
+        "Handgrip increases MR, VSD, and aortic regurgitation murmurs; it DECREASES aortic stenosis and hypertrophic cardiomyopathy murmurs. This one maneuver splits the systolic murmurs cleanly.",
+        "Acute severe MR often has only a SOFT or absent murmur because left atrial and LV pressures rapidly equalize - do not exclude it based on murmur intensity in a shocked post-MI patient.",
+        "Rheumatic disease causes mitral STENOSIS more often than regurgitation - an opening snap with a diastolic rumble, loud S1, and a history of untreated strep pharyngitis."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (murmurs, maneuvers)",
+        "Costanzo Physiology 7e ch.4",
+        "Boron & Boulpaep Medical Physiology 3e ch.22"
+      ]
+    },
+    {
+      "id": "hypertrophic-cardiomyopathy",
+      "name": "Hypertrophic cardiomyopathy (HCM)",
+      "category": "Valvular and structural heart disease",
+      "oneLiner": "Autosomal dominant sarcomere disease with asymmetric septal hypertrophy, myofibrillar disarray, DYNAMIC outflow obstruction, and sudden cardiac death in young athletes.",
+      "mechanismChain": [
+        "Autosomal dominant missense mutations in sarcomere genes, most commonly beta-myosin heavy chain (MYH7) and myosin-binding protein C (MYBPC3)",
+        "Myocytes hypertrophy in a disorganized pattern (MYOFIBRILLAR DISARRAY) with interstitial fibrosis, usually asymmetric and septal-predominant",
+        "The thick, noncompliant ventricle has severe DIASTOLIC dysfunction: a small cavity, high filling pressures, and dependence on the atrial kick",
+        "In the obstructive form, rapid ejection through a narrowed subaortic channel creates a Venturi effect that drags the anterior mitral leaflet toward the septum: SYSTOLIC ANTERIOR MOTION, which both worsens obstruction and causes posteriorly directed mitral regurgitation",
+        "The obstruction is DYNAMIC: it worsens with anything that reduces preload or afterload or increases contractility, and improves with the opposite",
+        "Myocardial O2 demand is high while capillary density is relatively low and small intramural vessels are abnormal, causing demand ischemia and fibrosis",
+        "Fibrosis and disarray form a substrate for ventricular tachyarrhythmias - HCM is the most common cause of sudden cardiac death in young athletes in the US"
+      ],
+      "stateChanges": {
+        "contractility": 2,
+        "preload": -1,
+        "sv": -1,
+        "co": -1,
+        "map": -1,
+        "myocardialO2Demand": 2,
+        "qrsDuration": 1,
+        "automaticity": 1
+      },
+      "labs": {
+        "echo": "Asymmetric septal hypertrophy (septum:posterior wall ratio > 1.3), systolic anterior motion of the mitral valve, small LV cavity, dynamic LV outflow tract gradient (provoked with Valsalva or exercise)",
+        "ecg": "LV hypertrophy with deep, narrow 'dagger-like' Q waves in the inferior and lateral leads; giant inverted T waves in apical variants (Yamaguchi)",
+        "genetics": "Autosomal dominant with variable penetrance - screen first-degree relatives",
+        "histology": "Myocyte hypertrophy with MYOFIBRILLAR DISARRAY and interstitial fibrosis"
+      },
+      "exam": [
+        "Harsh CRESCENDO-DECRESCENDO systolic murmur at the LEFT LOWER STERNAL BORDER / apex that does NOT radiate to the carotids",
+        "Murmur INCREASES with Valsalva, standing, and after a premature ventricular contraction; DECREASES with squatting, passive leg raise, and handgrip",
+        "S4, sustained and often bifid apical impulse, and a BISFERIENS ('spike-and-dome') carotid pulse with a brisk upstroke",
+        "BROCKENBROUGH-BRAUNWALD-MORROW SIGN: in the beat after a PVC the murmur gets LOUDER while the arterial PULSE PRESSURE gets NARROWER (in normal hearts and in AS, post-PVC pulse pressure widens)"
+      ],
+      "vignetteClues": [
+        "18-year-old basketball player with exertional syncope and a systolic murmur that gets LOUDER on standing",
+        "Sudden death during exertion in a teenager with a family history of unexplained sudden death",
+        "Echo showing a septum of 22 mm with systolic anterior motion of the mitral valve",
+        "Carotid upstroke is BRISK (contrast with the delayed weak upstroke of aortic stenosis) despite a systolic ejection murmur"
+      ],
+      "drugsThatHelp": [
+        "metoprolol",
+        "propranolol",
+        "atenolol",
+        "verapamil",
+        "diltiazem",
+        "disopyramide",
+        "phenylephrine"
+      ],
+      "drugsThatHarm": [
+        "nitroglycerin",
+        "isosorbide-dinitrate",
+        "nitroprusside",
+        "hydralazine",
+        "amlodipine",
+        "nifedipine",
+        "furosemide",
+        "hydrochlorothiazide",
+        "digoxin",
+        "dobutamine",
+        "milrinone",
+        "isoproterenol",
+        "prazosin",
+        "epinephrine"
+      ],
+      "pitfalls": [
+        "The entire pharmacology follows from 'reduce contractility, increase preload, increase afterload': beta blockers first line, then verapamil, then disopyramide (a class IA antiarrhythmic used specifically for its NEGATIVE inotropy). Mavacamten, a cardiac myosin inhibitor, is the newer targeted agent.",
+        "Everything that helps HFrEF hurts obstructive HCM: diuretics, nitrates, ACE inhibitors, dihydropyridines, and inotropes all worsen the dynamic gradient.",
+        "Digoxin is contraindicated in obstructive HCM (positive inotropy worsens obstruction) - one of the few cardiomyopathies where this is true.",
+        "Advise against competitive athletics; place an ICD for high-risk features (prior cardiac arrest, unexplained syncope, family history of sudden death, massive hypertrophy >= 30 mm, nonsustained VT).",
+        "Distinguish from hypertensive concentric hypertrophy (symmetric, no SAM, no dynamic gradient), from athlete's heart (symmetric, cavity DILATED not small, regresses with detraining), and from infiltrative disease such as cardiac amyloid (low ECG voltage despite thick walls, granular sparkling myocardium)."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (cardiomyopathies, maneuvers)",
+        "Costanzo Physiology 7e ch.4",
+        "Katzung Basic & Clinical Pharmacology ch.13"
+      ]
+    },
+    {
+      "id": "cardiac-tamponade",
+      "name": "Cardiac tamponade",
+      "category": "Pericardial disease",
+      "oneLiner": "Pericardial fluid under pressure compresses all four chambers, equalizing diastolic pressures and abolishing filling - Beck triad plus pulsus paradoxus.",
+      "mechanismChain": [
+        "Fluid (blood, exudate, transudate) accumulates in the pericardial space faster than the parietal pericardium can stretch - RATE matters more than volume (150 mL acutely can tamponade; 1-2 L accumulating slowly may not)",
+        "Intrapericardial pressure rises and is transmitted to all cardiac chambers, so diastolic pressures EQUALIZE (RA = RV diastolic = PA diastolic = PCWP)",
+        "Transmural distending pressure across the ventricles falls to near zero, so ventricular filling is impaired THROUGHOUT diastole - which is why the y descent is BLUNTED OR ABSENT (there is no period of rapid early filling)",
+        "Reduced preload reduces stroke volume; compensation is tachycardia and intense sympathetic vasoconstriction, so blood pressure is initially maintained",
+        "PULSUS PARADOXUS: on inspiration, negative intrathoracic pressure increases venous return to the right heart, but because total pericardial volume is fixed, the interventricular septum bows LEFT (ventricular interdependence), reducing LV filling; simultaneously pulmonary venous capacitance increases. LV stroke volume and systolic pressure therefore fall by MORE THAN 10 mmHg on inspiration",
+        "Ultimately obstructive shock with hypotension, oliguria, and cardiogenic collapse"
+      ],
+      "stateChanges": {
+        "preload": -3,
+        "sv": -3,
+        "co": -2,
+        "hr": 3,
+        "map": -2,
+        "svr": 3,
+        "venousTone": 3,
+        "sympatheticTone": 3,
+        "contractility": 0,
+        "gfr": -2,
+        "urineOutput": -2,
+        "serumCr": 1,
+        "reninActivity": 2,
+        "aldosterone": 2,
+        "adh": 2
+      },
+      "labs": {
+        "hemodynamics": "EQUALIZATION of diastolic pressures (RA ~ RV diastolic ~ PCWP, typically 15-20 mmHg); BLUNTED or ABSENT y descent with a preserved prominent x descent",
+        "ecg": "Low voltage and ELECTRICAL ALTERNANS (beat-to-beat QRS amplitude variation as the heart swings in the effusion) - the buzzword finding; sinus tachycardia",
+        "chestXray": "Enlarged 'water-bottle' cardiac silhouette with clear lung fields (only with large effusions)",
+        "echo": "Diagnostic test of choice: effusion with RIGHT ATRIAL systolic collapse and RIGHT VENTRICULAR diastolic collapse, plethoric non-collapsing IVC, exaggerated respiratory variation in mitral and tricuspid inflow"
+      },
+      "exam": [
+        "BECK TRIAD: hypotension, distended neck veins (elevated JVP), and muffled heart sounds",
+        "PULSUS PARADOXUS greater than 10 mmHg - the most useful physical sign",
+        "Tachycardia, tachypnea, cool extremities, narrow pulse pressure",
+        "Clear lung fields distinguish it from left heart failure; Kussmaul sign is usually ABSENT"
+      ],
+      "vignetteClues": [
+        "Penetrating chest trauma with hypotension, JVD, and muffled heart sounds",
+        "Electrical alternans with low voltage on ECG in a patient with metastatic lung cancer",
+        "Hypotension developing hours after a cardiac catheterization or pacemaker placement (procedural perforation)",
+        "Blood pressure falls from 110 to 92 during inspiration",
+        "Dressler syndrome or uremic pericarditis progressing to effusion"
+      ],
+      "drugsThatHelp": [
+        "norepinephrine",
+        "dobutamine",
+        "epinephrine"
+      ],
+      "drugsThatHarm": [
+        "furosemide",
+        "bumetanide",
+        "hydrochlorothiazide",
+        "nitroglycerin",
+        "nitroprusside",
+        "metoprolol",
+        "esmolol",
+        "propranolol",
+        "verapamil",
+        "diltiazem",
+        "lisinopril",
+        "prazosin"
+      ],
+      "pitfalls": [
+        "The definitive treatment is PERICARDIOCENTESIS. Everything else is temporizing: IV fluids to raise filling pressure, and inotropes/vasopressors to support output.",
+        "NEVER give diuretics, nitrates, or negative chronotropes in tamponade. The patient depends on preload and on tachycardia to maintain cardiac output - blunting either is often fatal.",
+        "Pulsus paradoxus is NOT specific to tamponade: it also occurs in severe asthma or COPD exacerbation, massive pulmonary embolism, tension pneumothorax, and (less often) constrictive pericarditis. It is ABSENT when there is a coexisting ASD, severe aortic regurgitation, or markedly elevated LV diastolic pressure.",
+        "Tamponade abolishes the y descent (no rapid early filling); constrictive pericarditis PRESERVES and exaggerates it (rapid early filling that abruptly stops). This is the cleanest waveform discriminator between the two.",
+        "Beck triad is present in only a minority of cases - do not require all three."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (pericardial disease)",
+        "Costanzo Physiology 7e ch.4",
+        "https://med.stanford.edu/stanfordmedicine25/blog/archive/2013/Do-you-know-how-to-measure-pulsus-paradoxus.html",
+        "https://www.ncbi.nlm.nih.gov/books/NBK2211/"
+      ]
+    },
+    {
+      "id": "constrictive-pericarditis",
+      "name": "Constrictive pericarditis",
+      "category": "Pericardial disease",
+      "oneLiner": "A rigid, fibrotic, often calcified pericardium permits rapid EARLY diastolic filling then halts it abruptly - Kussmaul sign, pericardial knock, and a dip-and-plateau tracing.",
+      "mechanismChain": [
+        "Chronic inflammation fibroses, thickens, and often calcifies the pericardium (tuberculosis worldwide; prior cardiac surgery, mediastinal radiation, and idiopathic/viral disease in the US; also uremia and connective tissue disease)",
+        "The heart is encased in a fixed, noncompliant shell, so total cardiac volume cannot change during the cardiac cycle",
+        "In EARLY diastole the ventricles fill rapidly and unimpeded (the pericardium is not yet stretched), producing a PROMINENT y DESCENT and, when filling stops abruptly against the shell, a PERICARDIAL KNOCK and the 'square root' or DIP-AND-PLATEAU ventricular pressure tracing",
+        "Mid and late diastolic filling is abolished, so ventricular volumes and stroke volume are fixed and diastolic pressures equalize across the chambers",
+        "The heart is DISSOCIATED from intrathoracic pressure changes: on inspiration, negative intrathoracic pressure is NOT transmitted to the cardiac chambers, so the pressure gradient driving pulmonary venous return to the LV falls while systemic venous return to the right heart increases with nowhere to go - JVP RISES on inspiration (KUSSMAUL SIGN)",
+        "Enhanced ventricular interdependence produces respiratory septal shift and discordant ventricular pressures on catheterization",
+        "Chronically low cardiac output with systemic venous congestion produces hepatomegaly, ascites, and edema, often misdiagnosed as cirrhosis"
+      ],
+      "stateChanges": {
+        "preload": -2,
+        "sv": -2,
+        "co": -1,
+        "hr": 1,
+        "venousTone": 2,
+        "bloodVolume": 1,
+        "gfr": -1,
+        "serumCr": 1,
+        "natriuresis": -1,
+        "reninActivity": 1,
+        "aldosterone": 1
+      },
+      "labs": {
+        "hemodynamics": "Equalized diastolic pressures with a PROMINENT y DESCENT; 'square root sign' (dip-and-plateau) in the ventricular pressure tracing; discordant respiratory variation of RV and LV systolic pressures",
+        "imaging": "PERICARDIAL CALCIFICATION on lateral chest x-ray; pericardial thickening > 4 mm on CT or cardiac MRI (thickness can be normal in up to 20 percent)",
+        "echo": "Septal 'bounce', respiratory septal shift, preserved or exaggerated mitral annular e-prime (annulus reversus), plethoric IVC",
+        "bnp": "Typically NORMAL or only mildly elevated (the myocardium itself is not stretched) - a useful discriminator from restrictive cardiomyopathy, where BNP is markedly elevated"
+      },
+      "exam": [
+        "KUSSMAUL SIGN: JVP rises (or fails to fall) with inspiration - characteristic of constriction, usually ABSENT in tamponade",
+        "PERICARDIAL KNOCK: an early diastolic sound, higher pitched and EARLIER than an S3",
+        "Prominent x AND y descents in the JVP",
+        "Marked right-sided congestion: hepatomegaly, ascites out of proportion to peripheral edema, and cachexia - frequently mistaken for cirrhosis",
+        "Pulsus paradoxus is usually ABSENT or mild"
+      ],
+      "vignetteClues": [
+        "Progressive ascites, edema, and elevated JVP years after mediastinal radiation for Hodgkin lymphoma",
+        "Calcified pericardium on lateral chest x-ray with a pericardial knock",
+        "History of tuberculous pericarditis in an immigrant patient",
+        "JVP that RISES on inspiration",
+        "Refractory 'right heart failure' with a normal-sized heart and a normal BNP"
+      ],
+      "drugsThatHelp": [
+        "furosemide",
+        "spironolactone",
+        "torsemide",
+        "metolazone"
+      ],
+      "drugsThatHarm": [
+        "metoprolol",
+        "propranolol",
+        "esmolol",
+        "verapamil",
+        "diltiazem",
+        "nitroglycerin",
+        "digoxin",
+        "prazosin"
+      ],
+      "pitfalls": [
+        "Tamponade vs constriction, the exam contrast: PULSUS PARADOXUS is characteristic of TAMPONADE; KUSSMAUL SIGN is characteristic of CONSTRICTION. Tamponade ABOLISHES the y descent; constriction EXAGGERATES it.",
+        "Kussmaul sign is not unique to constriction - it also occurs in restrictive cardiomyopathy, severe right heart failure, right ventricular infarction, and tricuspid stenosis.",
+        "Distinguish constrictive pericarditis (a pericardial problem, surgically CURABLE by pericardiectomy) from RESTRICTIVE cardiomyopathy (a myocardial problem from amyloid, sarcoid, hemochromatosis, endomyocardial fibrosis, or radiation). Constriction: normal BNP, pericardial calcification/thickening, respiratory discordance, normal tissue Doppler e-prime. Restriction: high BNP, low ECG voltage with thick walls in amyloid, reduced e-prime.",
+        "Definitive treatment is PERICARDIECTOMY; diuretics only palliate the congestion and are the answer only for symptom control or in poor surgical candidates.",
+        "Because stroke volume is fixed, cardiac output depends on heart rate - do NOT slow the rate with beta blockers or non-dihydropyridine calcium channel blockers."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology (pericardial disease)",
+        "https://en.wikipedia.org/wiki/Kussmaul%27s_sign",
+        "https://www.ncbi.nlm.nih.gov/books/NBK2211/",
+        "Costanzo Physiology 7e ch.4"
+      ]
+    },
+    {
+      "id": "hyperkalemia",
+      "name": "Hyperkalemia",
+      "category": "Electrolyte disorder",
+      "oneLiner": "Serum K+ > 5.0-5.5 mEq/L depolarizes the resting membrane, inactivating Na+ channels: peaked T waves, then PR prolongation and QRS widening, then a sine wave and asystole.",
+      "mechanismChain": [
+        "Reduced excretion (CKD/AKI, hypoaldosteronism, type 4 RTA, K+-sparing diuretics, ACE inhibitors/ARBs, NSAIDs, heparin, trimethoprim which blocks ENaC like amiloride), transcellular shift out of cells (acidosis, insulin deficiency, beta blockade, digoxin toxicity, hyperosmolality, succinylcholine, tissue breakdown), or excess intake",
+        "Raising extracellular K+ raises the K+ equilibrium potential, so the RESTING membrane potential becomes LESS negative (depolarized)",
+        "Sustained depolarization drives voltage-gated Na+ channels into the INACTIVATED state, so fewer channels are available: phase 0 upstroke velocity falls, conduction slows, and excitability ultimately fails",
+        "Simultaneously, high extracellular K+ INCREASES K+ conductance through the rectifier channels, accelerating phase 3 repolarization - this shortens the action potential duration and produces tall, PEAKED, NARROW-BASED T waves",
+        "Slowed conduction manifests as PR prolongation with flattening then loss of the P wave, then progressive QRS widening",
+        "Extreme widening fuses QRS with T to produce the SINE WAVE pattern, then ventricular fibrillation or asystole",
+        "Pacemaker cells are also suppressed (reduced automaticity), so bradyarrhythmias and asystole rather than tachyarrhythmias predominate"
+      ],
+      "stateChanges": {
+        "serumK": 3,
+        "apd": -1,
+        "qtInterval": -1,
+        "prInterval": 2,
+        "qrsDuration": 3,
+        "conductionAV": -2,
+        "automaticity": -2,
+        "contractility": -1,
+        "hr": -1,
+        "aldosterone": 1
+      },
+      "labs": {
+        "ecgSequence": "Peaked narrow T waves (roughly K+ 5.5-6.5) -> PR prolongation with P-wave flattening and loss, QRS widening (roughly 6.5-7.5) -> further QRS widening with bundle branch block patterns, sine wave, VF/asystole (> 7.5-8). These thresholds are approximate and correlate poorly with any individual patient",
+        "acidBase": "Often accompanied by a NORMAL anion gap (type 4) acidosis when aldosterone is deficient, because hyperkalemia suppresses proximal ammoniagenesis",
+        "pseudohyperkalemia": "Hemolyzed specimen, fist clenching during draw, prolonged tourniquet, marked leukocytosis or thrombocytosis - suspect it if the ECG is completely normal",
+        "workup": "Check renal function, glucose, pH, CK, aldosterone/renin, and a medication review; a transtubular K+ gradient or urine K+ helps separate renal from non-renal causes"
+      },
+      "exam": [
+        "Muscle weakness, often ascending flaccid paralysis, with areflexia in severe cases",
+        "Paresthesias and palpitations",
+        "Bradycardia; cardiac arrest may be the first manifestation",
+        "Often clinically SILENT until the ECG or arrest - the ECG is the true 'vital sign'"
+      ],
+      "vignetteClues": [
+        "CKD stage 5 patient who missed dialysis, K+ 7.4, wide QRS with absent P waves",
+        "Crush injury with K+ 6.8, CK 60,000, and peaked T waves",
+        "Diabetic on lisinopril and spironolactone with K+ 6.2 and a type 4 RTA pattern",
+        "Vomiting, visual changes with yellow-green halos, and hyperkalemia in a patient on digoxin (acute digoxin toxicity blocks the Na+/K+-ATPase)",
+        "Hyperkalemia after succinylcholine in a patient with a burn, crush injury, or denervation"
+      ],
+      "drugsThatHelp": [
+        "furosemide",
+        "bumetanide",
+        "hydrochlorothiazide",
+        "epinephrine",
+        "isoproterenol",
+        "digoxin-immune-fab"
+      ],
+      "drugsThatHarm": [
+        "spironolactone",
+        "eplerenone",
+        "mineralocorticoid-receptor-antagonists",
+        "amiloride",
+        "triamterene",
+        "lisinopril",
+        "captopril",
+        "enalapril",
+        "losartan",
+        "valsartan",
+        "aliskiren",
+        "sacubitril-valsartan",
+        "propranolol",
+        "carvedilol",
+        "digoxin",
+        "aspirin",
+        "heparin-unfractionated"
+      ],
+      "pitfalls": [
+        "TREATMENT ORDER: (1) IV CALCIUM gluconate or chloride immediately if there are ECG changes - it does NOT lower K+, it restores the gap between resting and threshold potential and stabilizes the myocardium within minutes; (2) SHIFT K+ into cells with insulin plus glucose, a beta-2 agonist (albuterol), and bicarbonate if acidotic; (3) REMOVE K+ with a loop diuretic, a binder (patiromer, sodium zirconium cyclosilicate), or dialysis.",
+        "Do not stop after the shifting agents - they buy 2-6 hours and the K+ rebounds. Only removal is definitive.",
+        "Digoxin toxicity is the classic exception where calcium was traditionally avoided ('stone heart' concern); modern evidence questions this, but the definitive therapy is digoxin immune Fab.",
+        "Nonselective beta blockers impair the beta-2-mediated cellular uptake of K+; insulin deficiency does the same, which is why DKA patients have high serum K+ with a profound total-body K+ DEFICIT that unmasks itself during insulin therapy.",
+        "Acidosis raises K+ mainly with MINERAL (non-anion-gap, hyperchloremic) acidoses; organic acidoses such as lactic acidosis and ketoacidosis shift K+ much less, because the organic anion accompanies H+ into the cell."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal (electrolyte disturbances) and Cardiovascular",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders",
+        "https://litfl.com/hyperkalaemia-ecg-library/",
+        "Costanzo Physiology 7e ch.4, 6"
+      ]
+    },
+    {
+      "id": "hypokalemia",
+      "name": "Hypokalemia",
+      "category": "Electrolyte disorder",
+      "oneLiner": "Serum K+ < 3.5 mEq/L hyperpolarizes the membrane and PROLONGS repolarization: flattened T waves, ST depression, prominent U waves, and torsades risk.",
+      "mechanismChain": [
+        "Renal losses (loop and thiazide diuretics, hyperaldosteronism, Bartter and Gitelman syndromes, type 1 and type 2 RTA, amphotericin B, hypomagnesemia), GI losses (diarrhea, vomiting via secondary hyperaldosteronism and bicarbonaturia), transcellular shift (insulin, beta-2 agonists, alkalosis, refeeding, hypokalemic periodic paralysis), or poor intake",
+        "Lowering extracellular K+ makes the K+ equilibrium potential more negative, HYPERPOLARIZING the resting membrane so more stimulus is needed to reach threshold - hence weakness and areflexia",
+        "Counterintuitively, low extracellular K+ DECREASES the conductance of the inward rectifier and delayed rectifier K+ channels (IK1 and IKr are paradoxically K+-dependent), so phase 3 repolarization SLOWS and the action potential duration LENGTHENS",
+        "Prolonged and dispersed repolarization produces T-wave flattening or inversion, ST depression, and prominent U waves (delayed repolarization of Purkinje fibers/M cells), lengthening the QU interval",
+        "Delayed repolarization permits early afterdepolarizations, which trigger TORSADES DE POINTES and other ventricular arrhythmias, and enhances ectopic automaticity",
+        "In the kidney, chronic hypokalemia impairs urinary concentration (downregulates aquaporin-2, causing a nephrogenic diabetes insipidus) and stimulates ammoniagenesis, worsening metabolic alkalosis"
+      ],
+      "stateChanges": {
+        "serumK": -3,
+        "apd": 2,
+        "qtInterval": 2,
+        "automaticity": 2,
+        "serumHCO3": 2,
+        "serumMg": -1,
+        "urineOutput": 1,
+        "contractility": 0,
+        "conductionAV": 0
+      },
+      "labs": {
+        "ecg": "T-wave FLATTENING then inversion, ST DEPRESSION, prominent U waves (best seen in V2-V3), apparent QT prolongation (really QU), and ventricular ectopy progressing to torsades de pointes",
+        "acidBase": "Usually a metabolic ALKALOSIS (hypokalemia drives intracellular H+ shift, increases ammoniagenesis, and increases distal H+ secretion). EXCEPTIONS with hypokalemia AND acidosis: diarrhea, type 1 RTA, type 2 RTA, and DKA",
+        "urineK": "< 20-25 mEq/day (or a low urine K+:creatinine ratio) means EXTRARENAL loss; > 25-30 mEq/day means RENAL loss",
+        "bpAndRenin": "Renal K+ wasting with HIGH blood pressure -> hyperaldosteronism, renal artery stenosis, Liddle, or apparent mineralocorticoid excess. With NORMAL/LOW blood pressure -> diuretics, vomiting, Bartter, or Gitelman",
+        "magnesium": "ALWAYS check - hypomagnesemia causes refractory hypokalemia"
+      },
+      "exam": [
+        "Muscle weakness, cramps, fatigue, and in severe cases flaccid paralysis and hyporeflexia",
+        "Ileus and constipation (smooth muscle involvement)",
+        "Polyuria and polydipsia from the concentrating defect",
+        "Rhabdomyolysis with severe depletion (K+ normally mediates exercise-induced vasodilation in muscle)"
+      ],
+      "vignetteClues": [
+        "Patient on hydrochlorothiazide with K+ 2.9, HCO3- 32, and U waves on ECG",
+        "Torsades de pointes in a patient on a QT-prolonging antiarrhythmic with K+ 2.8 and Mg2+ 1.2",
+        "Recurrent hypokalemia with metabolic alkalosis, NORMAL blood pressure, and hypocalciuria in a young adult (Gitelman syndrome - a thiazide mimic affecting the DCT NCC)",
+        "Bulimic patient with hypokalemic hypochloremic metabolic alkalosis and parotid enlargement",
+        "Potassium fails to correct despite aggressive repletion (check magnesium)"
+      ],
+      "drugsThatHelp": [
+        "spironolactone",
+        "eplerenone",
+        "amiloride",
+        "triamterene",
+        "magnesium-sulfate-antiarrhythmic",
+        "lisinopril"
+      ],
+      "drugsThatHarm": [
+        "furosemide",
+        "bumetanide",
+        "torsemide",
+        "ethacrynic-acid",
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "metolazone",
+        "indapamide",
+        "acetazolamide",
+        "epinephrine",
+        "isoproterenol",
+        "dobutamine",
+        "empagliflozin",
+        "mannitol"
+      ],
+      "pitfalls": [
+        "REPLETE MAGNESIUM FIRST in refractory hypokalemia. Intracellular Mg2+ normally BLOCKS the ROMK channel; when Mg2+ is depleted the block is released and K+ pours into the tubular lumen, so K+ cannot be retained no matter how much is given.",
+        "Hypokalemia potentiates DIGOXIN toxicity because K+ and digoxin compete for the same binding site on the Na+/K+-ATPase - the classic diuretic-plus-digoxin vignette.",
+        "Serum K+ is a poor guide to total-body stores. A fall of 1 mEq/L below 3.5 corresponds to roughly a 200-400 mEq total-body deficit.",
+        "Correct hypokalemia BEFORE giving bicarbonate or insulin for another indication - both drive K+ intracellularly and can precipitate arrhythmia.",
+        "Bartter syndrome mimics a LOOP diuretic (NKCC2/ROMK/ClC-Kb defect, HYPERcalciuria, presents in childhood); Gitelman mimics a THIAZIDE (NCC defect, HYPOcalciuria and hypomagnesemia, presents later). Both have hypokalemic metabolic alkalosis with normal or low blood pressure."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal (electrolyte disturbances, tubular defects)",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders",
+        "Costanzo Physiology 7e ch.4, 6",
+        "Boron & Boulpaep Medical Physiology 3e ch.37"
+      ]
+    },
+    {
+      "id": "hyponatremia",
+      "name": "Hyponatremia",
+      "category": "Electrolyte disorder",
+      "oneLiner": "A disorder of WATER, not of salt: serum Na+ < 135 mEq/L almost always means too much free water relative to solute, usually because ADH is present when it should not be.",
+      "mechanismChain": [
+        "Serum Na+ concentration is determined by the ratio of exchangeable Na+ plus K+ to total body water - so hyponatremia is fundamentally a water excess problem",
+        "Normally, falling plasma osmolality shuts off ADH and the kidney excretes up to 15-20 L/day of maximally dilute urine (osmolality as low as 50 mOsm/kg), which is why sustained hyponatremia nearly always requires ADH to be inappropriately present",
+        "ADH is released osmotically (SIADH, when the osmostat is reset or the stimulus is ectopic) or NON-osmotically by baroreceptor unloading (true hypovolemia, heart failure, cirrhosis) - the baroreceptor stimulus overrides the osmotic one",
+        "Water moves down its osmotic gradient into cells; brain cells swell, producing the neurologic manifestations",
+        "Within 24-48 h, brain cells extrude organic osmolytes (myoinositol, taurine, glutamate) to restore volume - this adaptation is what makes CHRONIC hyponatremia relatively asymptomatic and simultaneously makes rapid correction dangerous",
+        "If serum Na+ is corrected faster than the brain can re-accumulate osmolytes, the now-hypertonic extracellular fluid dehydrates oligodendrocytes, causing OSMOTIC DEMYELINATION"
+      ],
+      "stateChanges": {
+        "serumNa": -3,
+        "adh": 2,
+        "bloodVolume": 1,
+        "urineOutput": -1,
+        "serumHCO3": 0
+      },
+      "labs": {
+        "step1_serumOsm": "Measure SERUM OSMOLALITY first. HYPERtonic (> 295): hyperglycemia or mannitol - correct measured Na+ upward by 1.6-2.4 mEq/L for every 100 mg/dL of glucose above 100. ISOtonic (280-295): PSEUDOhyponatremia from severe hyperlipidemia or hyperproteinemia (a lab artifact of indirect potentiometry). HYPOtonic (< 275): true hyponatremia, continue the algorithm",
+        "step2_urineOsm": "Urine osmolality < 100 mOsm/kg = appropriately suppressed ADH: primary polydipsia, beer potomania, or a low-solute 'tea and toast' diet. Urine osmolality > 100 = ADH is acting",
+        "step3_volumeStatus": "HYPOvolemic (urine Na+ < 20 = extrarenal GI/skin losses or third-spacing; urine Na+ > 20 = renal losses from diuretics, adrenal insufficiency, or cerebral salt wasting). EUvolemic (SIADH, hypothyroidism, glucocorticoid deficiency). HYPERvolemic (heart failure, cirrhosis, nephrotic syndrome, advanced CKD - all with urine Na+ < 20 except CKD)",
+        "adjuncts": "Uric acid < 4 and BUN < 10 favor SIADH; uric acid and BUN are HIGH in hypovolemic hyponatremia"
+      },
+      "exam": [
+        "Mild/chronic: often asymptomatic, or gait instability, falls, and subtle cognitive impairment",
+        "Moderate: nausea, vomiting, headache, lethargy, confusion",
+        "Severe/acute: seizures, coma, respiratory arrest from brainstem herniation",
+        "Volume examination (JVP, skin turgor, orthostatics, edema) is the pivot of the diagnostic algorithm"
+      ],
+      "vignetteClues": [
+        "Marathon runner who drank large volumes of water, now with Na+ 122 and a seizure (exercise-associated hyponatremia - acute, so treat with hypertonic saline)",
+        "Na+ 128 with glucose 900 - calculate the corrected sodium before calling it hyponatremia",
+        "Beer drinker with poor food intake, Na+ 120, urine osmolality 60 (low solute intake limits free water excretion)",
+        "Na+ 118 with urine osm 550, urine Na+ 60, uric acid 2.2 in a smoker with a lung mass (SIADH)",
+        "Quadriparesis and dysarthria developing 4 days after rapid correction of chronic hyponatremia"
+      ],
+      "drugsThatHelp": [
+        "tolvaptan",
+        "conivaptan",
+        "demeclocycline",
+        "furosemide",
+        "empagliflozin"
+      ],
+      "drugsThatHarm": [
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "indapamide",
+        "metolazone",
+        "vasopressin",
+        "carvedilol",
+        "mannitol"
+      ],
+      "pitfalls": [
+        "CORRECTION LIMIT: no more than 8 mEq/L (some sources 8-10) in 24 hours, and no more than 18 mEq/L in 48 hours. Exceeding this causes OSMOTIC DEMYELINATION SYNDROME - dysarthria, dysphagia, spastic quadriparesis, and locked-in syndrome, appearing 2-6 days LATER. Highest risk: chronic hyponatremia, alcoholism, malnutrition, liver disease, hypokalemia.",
+        "'From low to high, your pons will die; from high to low, your brains will blow.'",
+        "THIAZIDES cause hyponatremia; LOOP diuretics rarely do. Thiazides block NaCl reabsorption in the cortical diluting segment (impairing dilution) while leaving the medullary gradient intact, so ADH can still concentrate. Loops destroy the gradient and impair concentration.",
+        "In HYPOVOLEMIC hyponatremia, isotonic saline is the treatment - and beware of the auto-correction overshoot: once volume is restored, the non-osmotic ADH stimulus is abruptly removed, a water diuresis begins, and Na+ can rise far faster than intended. The same happens after replacing cortisol in adrenal insufficiency or stopping a thiazide. Desmopressin can be used to re-lower or 'clamp' the rate.",
+        "Do NOT fluid-restrict a hypovolemic patient and do NOT give saline to a patient with SIADH whose urine osmolality exceeds that of the infusate - the kidney will excrete the salt and retain the water, WORSENING the hyponatremia.",
+        "Cerebral salt wasting (after subarachnoid hemorrhage or neurosurgery) looks like SIADH but the patient is HYPOvolemic; treatment is salt and volume, the opposite of fluid restriction."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal (sodium disorders)",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders",
+        "Costanzo Physiology 7e ch.6",
+        "Boron & Boulpaep Medical Physiology 3e ch.38"
+      ]
+    },
+    {
+      "id": "hypernatremia",
+      "name": "Hypernatremia",
+      "category": "Electrolyte disorder",
+      "oneLiner": "Serum Na+ > 145 mEq/L is ALWAYS hypertonic and almost always means free water loss plus impaired access to water - thirst is the defense that failed.",
+      "mechanismChain": [
+        "Free water is lost (insensible losses from fever/burns/ventilation, GI losses, osmotic diuresis from hyperglycemia or mannitol or high-protein feeds, or renal water loss in diabetes insipidus) or hypertonic sodium is gained (hypertonic saline, sodium bicarbonate, primary hyperaldosteronism - a rare and mild cause)",
+        "Rising plasma osmolality stimulates hypothalamic osmoreceptors, which trigger ADH release AND intense THIRST",
+        "Thirst is by far the more powerful defense - an intact thirst mechanism with free access to water makes sustained hypernatremia nearly impossible, even in complete diabetes insipidus",
+        "Therefore hypernatremia essentially requires an impaired thirst drive or impaired access: infants, intubated or bedbound patients, dementia, hypothalamic lesions with adipsia",
+        "Hypertonic extracellular fluid pulls water OUT of cells; brain shrinkage tears bridging veins, causing subdural and intracerebral hemorrhage",
+        "Within hours to days brain cells generate IDIOGENIC OSMOLES to restore their volume - which is why rapid correction then causes cerebral EDEMA"
+      ],
+      "stateChanges": {
+        "serumNa": 3,
+        "adh": 2,
+        "bloodVolume": -2,
+        "preload": -1,
+        "urineOutput": -1,
+        "reninActivity": 1,
+        "aldosterone": 1,
+        "map": -1
+      },
+      "labs": {
+        "urineOsm": "> 700-800 mOsm/kg with urine Na+ < 20 = appropriate renal response to extrarenal water loss. Urine osmolality < 300 with polyuria = diabetes insipidus. Urine osmolality 300-600 with high total solute output = osmotic diuresis",
+        "freeWaterDeficit": "Free water deficit (L) = total body water x (measured Na+ / 140 - 1), with TBW roughly 0.6 x weight (kg) in men and 0.5 x weight in women, and less in the elderly",
+        "workup": "Glucose (osmotic diuresis), urine output and osmolality, calcium and potassium (nephrogenic DI), medication review (lithium, demeclocycline, loop diuretics, mannitol)"
+      },
+      "exam": [
+        "Thirst - if the patient can report it. Its ABSENCE in a hypernatremic patient is itself a key clue (adipsia or impaired mentation)",
+        "Lethargy, irritability, weakness, hyperreflexia, seizures, coma",
+        "Signs of hypovolemia: dry mucous membranes, poor skin turgor, tachycardia, orthostasis",
+        "In infants: a high-pitched cry, doughy skin, fever, and poor feeding"
+      ],
+      "vignetteClues": [
+        "Nursing home resident with pneumonia and no water access, Na+ 162, urine osm 850, urine Na+ 12",
+        "Intubated ICU patient on tube feeds with rising Na+ over several days",
+        "Post-neurosurgical patient with 9 L of urine output and urine osm 90 (central DI)",
+        "Infant with diarrhea given improperly mixed formula, now with Na+ 158",
+        "Seizure occurring 12 h after starting aggressive correction of chronic hypernatremia (iatrogenic cerebral edema)"
+      ],
+      "drugsThatHelp": [
+        "vasopressin",
+        "hydrochlorothiazide",
+        "amiloride",
+        "indapamide"
+      ],
+      "drugsThatHarm": [
+        "furosemide",
+        "bumetanide",
+        "mannitol",
+        "acetazolamide",
+        "demeclocycline",
+        "tolvaptan",
+        "conivaptan",
+        "empagliflozin"
+      ],
+      "pitfalls": [
+        "CORRECTION LIMIT: no more than 10-12 mEq/L in 24 hours (roughly 0.5 mEq/L per hour) for CHRONIC hypernatremia. Faster correction causes CEREBRAL EDEMA, seizures, and herniation because the brain has accumulated idiogenic osmoles. Acute (< 48 h) hypernatremia may be corrected faster.",
+        "Restore VOLUME before restoring TONICITY: if the patient is hemodynamically unstable, give isotonic saline first, then switch to hypotonic fluid (D5W or half-normal saline) to correct the free water deficit.",
+        "Remember ongoing losses. The calculated free water deficit replaces what is already lost; you must ALSO replace continuing urinary and insensible losses or the correction will stall.",
+        "Hypernatremia is a marker of poor prognosis largely because it marks a patient who could not access water - always ask why the thirst defense failed.",
+        "Do not use hypernatremia to infer volume status: patients can be hypovolemic (most common), euvolemic (pure water loss, DI), or hypervolemic (hypertonic sodium administration, mineralocorticoid excess) - the management differs for each."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Renal (sodium disorders)",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders",
+        "Costanzo Physiology 7e ch.6",
+        "Boron & Boulpaep Medical Physiology 3e ch.38"
+      ]
+    },
+    {
+      "id": "hypercalcemia",
+      "name": "Hypercalcemia",
+      "category": "Electrolyte disorder",
+      "oneLiner": "'Stones, bones, groans, thrones, and psychiatric overtones' - and on ECG, a SHORTENED QT interval.",
+      "mechanismChain": [
+        "Excess PTH (primary hyperparathyroidism - the most common cause in OUTPATIENTS, usually a single adenoma), or malignancy (the most common cause in HOSPITALIZED patients) through PTH-related peptide, osteolytic metastases, or tumor-derived 1,25-dihydroxyvitamin D",
+        "Other causes: granulomatous disease (sarcoid, TB - macrophage 1-alpha-hydroxylase makes calcitriol), vitamin D or A toxicity, thiazides, lithium, milk-alkali syndrome, immobilization, thyrotoxicosis, and familial hypocalciuric hypercalcemia",
+        "Rising extracellular Ca2+ raises the threshold potential toward less negative values in excitable tissue: neurons and muscle become LESS excitable, giving weakness, hyporeflexia, constipation, and altered mentation",
+        "In cardiac myocytes, elevated Ca2+ accelerates inactivation of the L-type Ca2+ current, SHORTENING phase 2 (the plateau) and therefore shortening the action potential duration and the QT INTERVAL",
+        "In the kidney, Ca2+ activates the basolateral CALCIUM-SENSING RECEPTOR of the thick ascending limb, inhibiting NKCC2 and ROMK - a furosemide-like effect that causes salt wasting - and impairs collecting duct aquaporin-2, producing NEPHROGENIC DIABETES INSIPIDUS",
+        "Polyuria plus reduced oral intake from nausea causes VOLUME DEPLETION, which increases proximal Ca2+ reabsorption and further raises serum Ca2+ - a self-reinforcing loop",
+        "Chronic hypercalciuria produces nephrolithiasis (calcium oxalate/phosphate stones) and nephrocalcinosis"
+      ],
+      "stateChanges": {
+        "serumCa": 3,
+        "apd": -2,
+        "qtInterval": -2,
+        "prInterval": 1,
+        "conductionAV": -1,
+        "contractility": 1,
+        "hr": -1,
+        "urineOutput": 2,
+        "bloodVolume": -2,
+        "gfr": -1,
+        "serumCr": 1,
+        "map": 1,
+        "automaticity": -1
+      },
+      "labs": {
+        "ecg": "SHORTENED QT interval (the hallmark; contrast with the PROLONGED QT of HYPOcalcemia); at very high levels, bradycardia, PR prolongation, and an Osborn-like J wave",
+        "pthDriven": "HIGH or inappropriately normal PTH with LOW phosphate and elevated urinary calcium = primary hyperparathyroidism; also elevated chloride with a mild NORMAL anion gap acidosis (PTH is bicarbonaturic)",
+        "pthIndependent": "SUPPRESSED PTH. Then check PTHrP (squamous cell carcinoma of the lung/head and neck, renal cell, bladder), 1,25-vitamin D (lymphoma, granulomas), 25-vitamin D (intoxication), and SPEP/UPEP with a skeletal survey (multiple myeloma - lytic lesions, elevated ESR, renal failure, anemia)",
+        "correctedCalcium": "Corrected Ca = measured Ca + 0.8 x (4.0 - serum albumin); or measure IONIZED calcium directly",
+        "fhh": "Familial hypocalciuric hypercalcemia: mild hypercalcemia, high-normal PTH, and a LOW urinary calcium excretion (fractional excretion of calcium < 0.01) - an inactivating calcium-sensing receptor mutation. Do NOT operate"
+      },
+      "exam": [
+        "STONES (nephrolithiasis, nephrocalcinosis), BONES (bone pain, osteitis fibrosa cystica, fractures), GROANS (abdominal pain, constipation, nausea, pancreatitis, peptic ulcer from gastrin stimulation), THRONES (polyuria and polydipsia), PSYCHIATRIC OVERTONES (depression, confusion, stupor, coma)",
+        "Muscle weakness with HYPOreflexia and hypotonia",
+        "Shortened QT on the monitor",
+        "Band keratopathy in chronic hypercalcemia"
+      ],
+      "vignetteClues": [
+        "Asymptomatic woman with incidental Ca 11.2, PTH 88, phosphate 2.2 (primary hyperparathyroidism)",
+        "Smoker with a cavitary lung lesion, Ca 14.5, PTH suppressed, PTHrP elevated (squamous cell carcinoma)",
+        "Back pain, anemia, renal failure, and hypercalcemia with a monoclonal M spike (multiple myeloma)",
+        "Young man with sarcoidosis, hilar adenopathy, hypercalcemia, and elevated 1,25-vitamin D and ACE",
+        "Mild lifelong asymptomatic hypercalcemia with a very low urinary calcium and a family history (familial hypocalciuric hypercalcemia)"
+      ],
+      "drugsThatHelp": [
+        "furosemide",
+        "bumetanide"
+      ],
+      "drugsThatHarm": [
+        "hydrochlorothiazide",
+        "chlorthalidone",
+        "indapamide",
+        "digoxin",
+        "spironolactone"
+      ],
+      "pitfalls": [
+        "TREATMENT ORDER: (1) aggressive ISOTONIC SALINE to restore volume and restore glomerular calcium filtration - this is the single most important step; (2) CALCITONIN for rapid but short-lived reduction (tachyphylaxis within 48 h); (3) BISPHOSPHONATES (zoledronic acid, pamidronate) which take 2-4 days but are durable, or denosumab in renal failure; (4) GLUCOCORTICOIDS specifically for vitamin D-mediated causes (lymphoma, granulomatous disease); (5) dialysis for life-threatening levels.",
+        "Loop diuretics are NO LONGER routine and must never be given before volume repletion - in a volume-depleted patient they worsen the hypercalcemia. Their role is to manage volume overload during saline therapy.",
+        "Hypercalcemia POTENTIATES digoxin toxicity (both increase intracellular calcium) - a classic contraindication combination.",
+        "'Loops LOSE calcium, thiazides TAKE UP calcium.' Thiazides increase distal tubular calcium reabsorption and can unmask or cause hypercalcemia; that same property makes them useful for calcium stone prevention.",
+        "Do not confuse the QT effects: HYPERcalcemia SHORTENS QT; HYPOcalcemia PROLONGS QT (with Chvostek and Trousseau signs, tetany, and perioral paresthesias). Hypomagnesemia and hypokalemia also prolong QT."
+      ],
+      "sources": [
+        "First Aid for the USMLE Step 1 2025 - Endocrine and Renal (calcium disorders)",
+        "Goldberg's Clinical Physiology of Acid-Base and Electrolyte Disorders",
+        "Costanzo Physiology 7e ch.9",
+        "Boron & Boulpaep Medical Physiology 3e ch.52"
+      ]
+    }
+  ]
+}
