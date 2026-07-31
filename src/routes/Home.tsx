@@ -33,10 +33,28 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-6">
       <section className="relative overflow-hidden rounded-2xl border border-ink-600/60">
+        {/*
+          The still is the real content; the loop is decoration. It is muted,
+          `playsInline`, and carries the still as its poster, so a viewer who
+          blocks autoplay, is on a metered connection, or has asked for reduced
+          motion still sees the same image rather than an empty box.
+        */}
+        <video
+          className="motion-reduce:hidden absolute inset-0 h-full w-full object-cover object-right opacity-70"
+          poster={`${import.meta.env.BASE_URL}img/hero.png`}
+          src={`${import.meta.env.BASE_URL}img/hero.mp4`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+          tabIndex={-1}
+        />
         <img
           src={`${import.meta.env.BASE_URL}img/hero.png`}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-right opacity-70"
+          className="absolute inset-0 hidden h-full w-full object-cover object-right opacity-70 motion-reduce:block"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink-900 via-ink-900/85 to-transparent" />
         <div className="relative max-w-2xl px-6 py-12 sm:px-10 sm:py-16">

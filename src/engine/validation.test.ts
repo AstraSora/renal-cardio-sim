@@ -468,3 +468,58 @@ test('default state is self-consistent with the equilibrated baseline', () => {
   expect(Math.abs(d.map - BASE.map)).toBeLessThan(6)
   expect(Math.abs(d.gfr - BASE.gfr)).toBeLessThan(0.02)
 })
+
+describe('drug combinations', () => {
+  test('the "triple whammy": NSAID + ACE inhibitor + diuretic squeezes the glomerulus from both ends', () => {
+    const nsaidOnly = step(BASE, withParams((p) => (p.afferentTone = 1.55)), 2 * DAY)
+    const aceiOnly = step(BASE, withParams((p) => (p.aceActivity = 0.09)), 2 * DAY)
+    const all = step(
+      BASE,
+      withParams((p) => {
+        p.afferentTone = 1.55
+        p.aceActivity = 0.09
+        p.blockTAL = 0.7
+      }),
+      2 * DAY,
+    )
+    // Each alone lowers GFR somewhat; together they take more than either does
+    expect(nsaidOnly.gfr).toBeLessThan(BASE.gfr)
+    expect(aceiOnly.gfr).toBeLessThan(BASE.gfr)
+    expect(all.gfr).toBeLessThan(Math.min(nsaidOnly.gfr, aceiOnly.gfr))
+    expect(all.creatinine).toBeGreaterThan(BASE.creatinine * 1.2)
+  })
+
+  test('desmopressin corrects central but not nephrogenic diabetes insipidus', () => {
+    const centralDI = withParams((p) => (p.adhSecretion = 0))
+    const treatedCentral = step(BASE, { ...centralDI, adhAutonomous: 3.5 }, 12 * HOUR)
+    const untreatedCentral = step(BASE, centralDI, 12 * HOUR)
+    expect(treatedCentral.urineOsm).toBeGreaterThan(untreatedCentral.urineOsm * 2)
+    expect(treatedCentral.urineOutput).toBeLessThan(untreatedCentral.urineOutput)
+
+    // Nephrogenic: the receptor cannot hear the hormone, so replacing it does nothing
+    const nephrogenic = withParams((p) => (p.blockV2 = 0.995))
+    const treatedNephro = step(BASE, { ...nephrogenic, adhAutonomous: 3.5 }, 12 * HOUR)
+    const untreatedNephro = step(BASE, nephrogenic, 12 * HOUR)
+    expect(treatedNephro.urineOsm).toBeLessThan(untreatedNephro.urineOsm * 1.5)
+  })
+
+  test('insulin shifts potassium into cells; with failing kidneys it rebounds', () => {
+    const hyperK = { ...BASE, kBody: BASE.kBody * 1.5 }
+    const shifted = step(hyperK, withParams((p) => (p.kShiftIn = 42)), 45)
+    const untreated = step(hyperK, defaultParams(), 45)
+    expect(shifted.serumK).toBeLessThan(untreated.serumK - 0.5)
+
+    // The potassium moved, it did not leave: total body potassium is the same as
+    // in the untreated arm, to within what the kidney excreted in 45 minutes.
+    expect(Math.abs(shifted.kBody - untreated.kBody)).toBeLessThan(2)
+    expect(shifted.kShifted).toBeGreaterThan(20)
+
+    // So when the kidney cannot excrete it, the shift wears off and the level
+    // climbs straight back — which is why a shift alone is never the definitive
+    // treatment for hyperkalaemia.
+    const anuric = withParams((p) => (p.nephronMass = 0.05))
+    const ckdShifted = step(hyperK, { ...anuric, kShiftIn: 42 }, 45)
+    const ckdRebound = step(ckdShifted, anuric, 8 * HOUR)
+    expect(ckdRebound.serumK).toBeGreaterThan(ckdShifted.serumK)
+  })
+})

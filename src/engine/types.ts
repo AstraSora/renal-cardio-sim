@@ -142,6 +142,13 @@ export interface SimState {
   ecfWater: number
   /** Total body K, mEq (ECF-relevant pool). */
   kBody: number
+  /**
+   * Potassium currently displaced into cells, mEq. Insulin, β2 agonists and
+   * alkalosis move potassium across the cell membrane without removing any from
+   * the body, so this is held separately from `kBody` — and decays back when the
+   * drive stops, which is exactly why a shift alone is not a treatment.
+   */
+  kShifted: number
   /** Serum bicarbonate, mEq/L. */
   hco3: number
 

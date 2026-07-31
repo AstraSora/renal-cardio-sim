@@ -213,7 +213,8 @@ export function defaultState(): SimState {
 
     naBody: 140 * 14,
     ecfWater: 14,
-    kBody: 4.2 * 14,
+    kBody: 4.2 * 14 * 3,
+    kShifted: 0,
     hco3: 24,
 
     renin: 1,

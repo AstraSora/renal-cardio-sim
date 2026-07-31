@@ -254,10 +254,53 @@ function ListSection({
   )
 }
 
+/**
+ * Effect keys are simulator variable names. Spelling them out beats
+ * regex-splitting on capitals, which turns `serumHCO3` into "Serum H C O3".
+ */
+const EFFECT_LABEL: Record<string, string> = {
+  map: 'MAP',
+  co: 'Cardiac output',
+  hr: 'Heart rate',
+  sv: 'Stroke volume',
+  svr: 'SVR',
+  gfr: 'GFR',
+  rbf: 'Renal blood flow',
+  adh: 'ADH',
+  contractility: 'Contractility',
+  venousTone: 'Venous tone',
+  preload: 'Preload',
+  afterload: 'Afterload',
+  bloodVolume: 'Blood volume',
+  filtrationFraction: 'Filtration fraction',
+  reninActivity: 'Renin',
+  angiotensinII: 'Angiotensin II',
+  aldosterone: 'Aldosterone',
+  sympatheticTone: 'Sympathetic tone',
+  natriuresis: 'Na⁺ excretion',
+  kaliuresis: 'K⁺ excretion',
+  urineOutput: 'Urine output',
+  serumK: 'K⁺',
+  serumNa: 'Na⁺',
+  serumCa: 'Ca²⁺',
+  serumMg: 'Mg²⁺',
+  serumHCO3: 'HCO₃⁻',
+  serumCr: 'Creatinine',
+  uricAcid: 'Uric acid',
+  myocardialO2Demand: 'Myocardial O₂ demand',
+  conductionAV: 'AV conduction',
+  automaticity: 'Automaticity',
+  apd: 'Action potential duration',
+  qtInterval: 'QT',
+  prInterval: 'PR',
+  qrsDuration: 'QRS',
+}
+
 function humanise(key: string) {
-  return key
-    .replace(/([A-Z])/g, ' $1')
-    .replace(/^./, (c) => c.toUpperCase())
-    .replace('Serum ', '')
-    .trim()
+  return (
+    EFFECT_LABEL[key] ??
+    key
+      .replace(/([a-z])([A-Z])/g, '$1 $2')
+      .replace(/^./, (c) => c.toUpperCase())
+  )
 }

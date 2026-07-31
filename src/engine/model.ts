@@ -562,8 +562,19 @@ export function renal(
   // The plasma-K term is steep because the kidney defends serum K hard, but it
   // has a floor: obligatory K losses continue even in hypokalaemia, which is
   // why renal K wasting can sustain a low serum K.
+  // Whole-kidney potassium excretion is the per-nephron secretion rate times the
+  // number of nephrons left to do it. Omitting the nephron-mass term would let
+  // an almost anuric kidney go on excreting potassium normally — and would mean
+  // chronic kidney disease never produced the hyperkalaemia that defines it.
+  // Surviving nephrons also adapt: each secretes considerably more potassium per
+  // nephron than it did, largely aldosterone-independently. This is the
+  // potassium counterpart of the sodium magnification phenomenon above.
+  const kAdaptation = clamp(Math.pow(mass, -0.35), 1, 2.5)
+
   const ukv = clamp(
     70 *
+      mass *
+      kAdaptation *
       Math.pow(clamp(cdDelivery, 0.1, 12), 0.55) *
       // Aldosterone is not the only route: flow-activated BK channels secrete
       // potassium independently of it, so mineralocorticoid blockade cannot
@@ -662,7 +673,7 @@ function microStep(prev: SimState, p: Params, dt: number): SimState {
   // The effective distribution volume for potassium is larger than the ECF
   // because the very large intracellular pool buffers acute changes.
   // MODELLING CHOICE: ≈3× ECF.
-  s.serumK = clamp(s.kBody / (3 * s.ecfWater), 1.2, 9.5)
+  s.serumK = clamp((s.kBody - s.kShifted) / (3 * s.ecfWater), 1.2, 9.5)
   s.serumOsm = 2 * s.serumNa + 10
 
   // ---- Circulation ⟷ baroreflex fixed point --------------------------------
@@ -758,11 +769,24 @@ function microStep(prev: SimState, p: Params, dt: number): SimState {
 
   s.ecfWater = clamp(s.ecfWater + (waterIn - insensible - waterOut) * dt, 5, 45)
   s.naBody = clamp(s.naBody + (p.naIntake / 1440 - r.unaV / 1440) * dt, 400, 6000)
+  // The colon secretes potassium too, and that route is strongly upregulated
+  // when the kidney fails — in advanced renal disease it can carry a third of
+  // total potassium excretion. Without it the model makes chronic kidney
+  // disease far more hyperkalaemic than it really is.
+  const colonicK = clamp(10 * Math.pow(s.serumK / 4.2, 2.2), 4, 60)
+
+  // Intake and excretion change total body potassium; a transcellular shift does
+  // not. Insulin and β2 agonists load `kShifted`, which then relaxes back over a
+  // few hours — so the level rebounds unless something has actually excreted the
+  // potassium in the meantime.
   s.kBody = clamp(
-    s.kBody + (p.kIntake / 1440 - r.ukv / 1440 - p.kShiftIn / 1440) * dt,
-    12,
-    300,
+    s.kBody + (p.kIntake / 1440 - r.ukv / 1440 - colonicK / 1440) * dt,
+    30,
+    900,
   )
+  // Insulin acts on Na⁺/K⁺-ATPase within minutes, so the shift equilibrates on a
+  // ~30 min time constant — fast enough to be the emergency manoeuvre it is.
+  s.kShifted = relax(s.kShifted, p.kShiftIn, 30, dt)
 
   // ---- Acid–base ----
   // Loop and thiazide diuretics generate a hypokalaemic contraction alkalosis

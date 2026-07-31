@@ -8,6 +8,10 @@ import {
 } from '../data/prescribing'
 import { useSim } from '../state/simStore'
 import { Panel } from '../ui/primitives'
+import drugIndex from '../data/drugIndex.json'
+
+/** Agents that also have a compendium entry to link out to. */
+const DOCUMENTED = new Set(drugIndex.map((d) => d.id))
 
 const ORDER: DrugCategory[] = [
   'diuretic',
@@ -18,6 +22,7 @@ const ORDER: DrugCategory[] = [
   'inotrope',
   'vasopressor',
   'antiarrhythmic',
+  'other',
 ]
 
 export function DrugTray() {
@@ -168,12 +173,14 @@ function DrugCard({
     >
       <div className="flex items-baseline gap-2">
         <span className="text-[0.8rem] font-medium text-slate-200">{drug.name}</span>
-        <Link
-          to={`/drugs/${drug.id}`}
-          className="ml-auto text-[0.62rem] text-slate-500 underline-offset-2 hover:text-sky-300 hover:underline"
-        >
-          details
-        </Link>
+        {DOCUMENTED.has(drug.id) && (
+          <Link
+            to={`/drugs/${drug.id}`}
+            className="ml-auto text-[0.62rem] text-slate-500 underline-offset-2 hover:text-sky-300 hover:underline"
+          >
+            details
+          </Link>
+        )}
       </div>
       <div className="mb-1.5 text-[0.67rem] leading-snug text-slate-500">{drug.hook}</div>
       <div className="flex flex-wrap gap-1">

@@ -931,6 +931,65 @@ export const PRESCRIBABLE: Prescribable[] = [
       p.avConduction *= mul(1.4, d)
     },
   },
+  // ------------------------------------------------------------------- other
+  {
+    id: 'nsaid',
+    name: 'NSAID (indomethacin)',
+    category: 'other',
+    hook: 'Blocks cyclo-oxygenase — removes the prostaglandins that dilate the afferent arteriole',
+    doses: STANDARD,
+    onsetMin: 60,
+    apply: (p, d) => {
+      // Vasodilator prostaglandins matter most when the afferent arteriole is
+      // already being squeezed. Combine this with an ACE inhibitor (efferent
+      // dilation) and a diuretic (volume depletion) and you have the "triple
+      // whammy" that puts filtration pressure in a vice from both ends.
+      p.afferentTone *= mul(1.55, d)
+      p.arteriolarTone *= mul(1.08, d)
+      // Loss of prostaglandin-mediated inhibition of distal sodium reabsorption
+      p.naIntake += 25 * d
+    },
+  },
+  {
+    id: 'desmopressin',
+    name: 'Desmopressin (DDAVP)',
+    category: 'other',
+    hook: 'Selective V2 agonist — replaces ADH without the V1 vasoconstriction',
+    doses: STANDARD,
+    onsetMin: 45,
+    apply: (p, d) => {
+      p.adhAutonomous += 3.5 * d
+    },
+  },
+  {
+    id: 'insulin-dextrose',
+    name: 'Insulin + dextrose',
+    category: 'other',
+    hook: 'Drives K⁺ into cells via Na⁺/K⁺-ATPase — shifts, does not remove',
+    doses: [
+      { label: '5 units', dose: 0.5 },
+      { label: '10 units', dose: 1 },
+    ],
+    onsetMin: 15,
+    apply: (p, d) => {
+      // A shift, not a removal: total body potassium is unchanged, so the level
+      // rebounds in a few hours unless something actually excretes it.
+      p.kShiftIn += 42 * d
+    },
+  },
+  {
+    id: 'salbutamol',
+    name: 'Salbutamol (nebulised)',
+    category: 'other',
+    hook: 'β2 agonist — a second transcellular K⁺ shift, additive with insulin',
+    doses: STANDARD,
+    onsetMin: 20,
+    apply: (p, d) => {
+      p.kShiftIn += 24 * d
+      p.intrinsicHR *= mul(1.12, d)
+      p.arteriolarTone *= mul(0.93, d)
+    },
+  },
   {
     id: 'ivabradine',
     name: 'Ivabradine',
