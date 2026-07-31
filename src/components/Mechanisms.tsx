@@ -128,17 +128,14 @@ function Corner({
 
 export function GuytonPanel({ state, params }: { state: SimState; params: Params }) {
   const g = useMemo(() => guytonCurves(state, params), [state, params])
-  // Fit both curves. Clipping the venous return line turns its steep left arm
-  // into a flat top, which reads as a plateau that is not there.
-  const yMax = Math.ceil(
-    Math.max(
-      ...g.cardiac.map((c) => c.co),
-      ...g.venousReturn.map((c) => c.co),
-      state.co * 1.3,
-      6,
-    ) / 2,
-  ) * 2
+  // Frame the plot around the operating point. Fitting the whole venous return
+  // line instead would work, but in volume overload its left arm reaches many
+  // times cardiac output and flattens everything else into the baseline. The
+  // line is drawn only where it is inside the frame, so it leaves the top edge
+  // as a line rather than turning into a false plateau.
+  const yMax = Math.min(Math.max(Math.ceil(state.co * 2.4), 8), 24)
   const xMax = Math.max(20, Math.ceil(g.pms + 4))
+  const nearRightEdge = g.operating.pra > xMax * 0.55
 
   return (
     <Panel title="Cardiac output & venous return" aside={`Pms ${g.pms.toFixed(1)} mmHg`} bodyClass="p-2">
@@ -162,20 +159,32 @@ export function GuytonPanel({ state, params }: { state: SimState; params: Params
             />
             <path
               d={g.venousReturn
-                .map((c, i) => `${i ? 'L' : 'M'}${sx(c.pra)},${sy(Math.min(c.co, yMax))}`)
+                .filter((c) => c.co <= yMax)
+                .map((c, i) => `${i ? 'L' : 'M'}${sx(c.pra)},${sy(c.co)}`)
                 .join(' ')}
               fill="none"
               stroke={VENOUS}
               strokeWidth={2}
             />
 
-            {/* Direct labels — identity never rests on colour alone */}
-            <text x={sx(14)} y={sy(Math.min(g.cardiac[36]?.co ?? 5, yMax)) - 6} fontSize={8.5} fill={CARDIAC}>
+            {/* Direct labels — identity never rests on colour alone. Each sits
+                on its own curve, so they cannot collide with one another. */}
+            <text
+              x={sx(xMax * 0.62)}
+              y={sy(Math.min(g.cardiac[Math.round((xMax * 0.62 + 4) / 0.5)]?.co ?? state.co, yMax)) - 7}
+              fontSize={8.5}
+              fill={CARDIAC}
+            >
               cardiac function
             </text>
-            <text x={sx(-3.5)} y={sy(Math.min(g.venousReturn[2]?.co ?? 5, yMax)) - 6} fontSize={8.5} fill={VENOUS}>
-              venous return
-            </text>
+            {(() => {
+              const onScreen = g.venousReturn.filter((c) => c.co <= yMax * 0.92)[0]
+              return onScreen ? (
+                <text x={sx(onScreen.pra) + 5} y={sy(onScreen.co) + 11} fontSize={8.5} fill={VENOUS}>
+                  venous return
+                </text>
+              ) : null
+            })()}
 
             {/* Venous return is zero at the mean systemic filling pressure —
                 the x-intercept is a quantity, not just a crossing. */}
@@ -183,12 +192,12 @@ export function GuytonPanel({ state, params }: { state: SimState; params: Params
               x1={sx(g.pms)}
               x2={sx(g.pms)}
               y1={sy(0)}
-              y2={sy(yMax * 0.16)}
+              y2={sy(yMax * 0.11)}
               stroke={VENOUS}
               strokeWidth={1}
               strokeOpacity={0.6}
             />
-            <text x={sx(g.pms)} y={sy(yMax * 0.16) - 4} textAnchor="middle" fontSize={8} fill={VENOUS}>
+            <text x={sx(g.pms)} y={sy(yMax * 0.11) - 4} textAnchor="middle" fontSize={8} fill={VENOUS}>
               Pms
             </text>
 
@@ -200,9 +209,12 @@ export function GuytonPanel({ state, params }: { state: SimState; params: Params
               stroke="#0e1526"
               strokeWidth={2}
             />
+            {/* Below the point, while the curve label sits above its own curve —
+                so the two can never overlap wherever the operating point lands. */}
             <text
-              x={sx(g.operating.pra) + 8}
-              y={sy(Math.min(g.operating.co, yMax)) + 3}
+              x={sx(g.operating.pra) + (nearRightEdge ? -9 : 9)}
+              y={sy(Math.min(g.operating.co, yMax)) + 15}
+              textAnchor={nearRightEdge ? 'end' : 'start'}
               fontSize={8.5}
               fill="#e2e8f0"
               className="tnum"

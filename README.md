@@ -13,7 +13,7 @@ delivery to the collecting duct rose — not because a table said so.
 
 | Mode | What it does |
 |---|---|
-| **Simulator** | 14 patients. A monitor with reference ranges and deltas, a live pressure–volume loop, the Guyton cardiac-output/venous-return diagram, the nephron sodium cascade, and the neurohumoral panel. 60 agents can be prescribed and titrated. |
+| **Simulator** | 14 patients. A monitor with reference ranges and deltas, a live pressure–volume loop, the Guyton cardiac-output/venous-return diagram, the nephron sodium cascade, and the neurohumoral panel. 72 agents can be prescribed and titrated. |
 | **Cases** | Predict-then-reveal. Commit to a direction for each variable, then the engine actually performs the intervention — its output is the mark scheme. |
 | **Loops** | The nine feedback circuits as causal diagrams, with live values on every node. |
 | **Pharmacology** | 109 agents by mechanism: molecular target, site of action, adverse effects, discriminating facts. |
