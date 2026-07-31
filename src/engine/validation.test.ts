@@ -18,11 +18,6 @@ function withParams(mut: (p: Params) => void): Params {
   return p
 }
 
-/** Apply a change to an already-equilibrated healthy person and run for `minutes`. */
-function perturb(mut: (p: Params) => void, minutes: number, from: SimState = BASE) {
-  return step(from, withParams(mut), minutes)
-}
-
 const HOUR = 60
 const DAY = 1440
 

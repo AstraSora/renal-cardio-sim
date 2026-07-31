@@ -285,7 +285,7 @@
         "Increased wall thickness and interstitial fibrosis shift the passive diastolic pressure-volume curve upward and to the left, reducing ventricular compliance (dV/dP)",
         "A normal end-diastolic volume now requires a markedly elevated end-diastolic pressure, which is transmitted back to the left atrium and pulmonary capillaries",
         "Elevated pulmonary capillary hydrostatic pressure drives transudation and dyspnea; the left atrium dilates and fibrillates",
-        "Loss of the atrial kick (which contributes up to 25-30 percent of filling in a stiff ventricle) precipitates decompensation when atrial fibrillation supervenes",
+        "Loss of the atrial kick (20-30 percent of filling in a normal ventricle, rising to as much as 40 percent in a stiff one) precipitates decompensation when atrial fibrillation supervenes",
         "Tachycardia shortens diastole disproportionately, so exertion or fast AF acutely collapses stroke volume"
       ],
       "stateChanges": {
@@ -352,7 +352,7 @@
         "The single highest-yield distinction: in HFpEF the filling PRESSURE is high while the end-diastolic VOLUME is normal or small. Do not equate 'high preload' with 'high LVEDV' here.",
         "Inotropes are useless - contractility is already normal. The problem is filling, not ejecting.",
         "HFpEF is steeply preload-dependent; aggressive diuresis or nitrates can drop the patient off the steep part of the curve into hypotension.",
-        "SGLT2 inhibitors are the only class with consistent outcome benefit in HFpEF (EMPEROR-Preserved, DELIVER); the classic HFrEF neurohormonal quartet does not translate.",
+        "SGLT2 inhibitors are the first class with consistent outcome benefit in HFpEF (EMPEROR-Preserved, DELIVER), and the nonsteroidal MRA finerenone is the second (FINEARTS-HF, EF >= 40 percent: fewer HF hospitalizations, no significant mortality benefit). The rest of the HFrEF neurohormonal quartet does not translate.",
         "Controlling the hypertension that caused the hypertrophy is the real disease-modifying intervention."
       ],
       "sources": [
@@ -569,7 +569,7 @@
         "afterload": 2,
         "sympatheticTone": 3,
         "contractility": 1,
-        "gfr": -3,
+        "gfr": -2,
         "rbf": -3,
         "filtrationFraction": 1,
         "urineOutput": -3,
@@ -733,7 +733,7 @@
       "stateChanges": {
         "gfr": -2,
         "serumCr": 2,
-        "rbf": -2,
+        "rbf": -3,
         "co": -2,
         "preload": 3,
         "venousTone": 2,
@@ -906,8 +906,8 @@
         "preload": -2,
         "co": -1,
         "map": -1,
-        "gfr": -3,
-        "rbf": -2,
+        "gfr": -2,
+        "rbf": -3,
         "filtrationFraction": 1,
         "serumCr": 2,
         "natriuresis": -3,
@@ -1073,7 +1073,7 @@
         "serumCa": -1,
         "serumMg": 1,
         "uricAcid": 1,
-        "map": 1
+        "map": 0
       },
       "labs": {
         "fena": "> 2 percent (except contrast and rhabdomyolysis, where it is < 1 percent)",
@@ -1131,7 +1131,7 @@
         "Obstruction occurs at the bladder outlet (BPH, prostate cancer, neurogenic bladder, anticholinergics), at both ureters (retroperitoneal fibrosis or malignancy, bilateral stones), or in a solitary functioning kidney",
         "Pressure builds retrograde into the collecting system and into Bowman space",
         "Net filtration pressure = glomerular capillary hydrostatic pressure - (Bowman space hydrostatic pressure + glomerular capillary oncotic pressure); rising Bowman pressure directly abolishes filtration",
-        "Early (first 12-24 h) there is a compensatory rise in renal blood flow, then sustained afferent arteriolar vasoconstriction (thromboxane A2, angiotensin II) drops RBF and GFR further",
+        "The renal hemodynamic response is triphasic: a brief HYPEREMIC phase in only the first 1-2 h (prostaglandin- and nitric-oxide-mediated afferent vasodilation transiently RAISES renal blood flow), then from roughly 3-5 h onward sustained afferent vasoconstriction (angiotensin II, then thromboxane A2 and endothelin) drops RBF and GFR progressively - so by the time a patient presents, renal blood flow is already falling",
         "Prolonged obstruction damages the collecting duct: impaired responsiveness to aldosterone and ADH produces a hyperkalemic, hyperchloremic normal-anion-gap acidosis (type 4 renal tubular acidosis) and a concentrating defect",
         "After relief, accumulated solute, retained urea, downregulated transporters, and the concentrating defect cause POST-OBSTRUCTIVE DIURESIS"
       ],
@@ -1488,7 +1488,7 @@
       "pitfalls": [
         "Loop diuretics are highly protein bound and must be SECRETED into the tubular lumen to work; in nephrotic syndrome, filtered albumin in the tubular fluid binds the drug and hypoalbuminemia reduces delivery, so higher doses are required (diuretic resistance).",
         "Do not treat the low TOTAL calcium - ionized calcium is normal. Corrected calcium = measured Ca + 0.8 x (4.0 - albumin).",
-        "Causes to know cold: children = minimal change disease (T-cell cytokine-mediated podocyte injury, often post-infectious, steroid-responsive); adults = FSGS (most common overall in the US, HIV/heroin/obesity/sickle cell), membranous (anti-PLA2R, also hepatitis B, solid tumors, SLE, NSAIDs, penicillamine), and diabetic nephropathy (Kimmelstiel-Wilson nodules) which is the most common cause overall.",
+        "Causes to know cold: children = minimal change disease (T-cell cytokine-mediated podocyte injury, often post-infectious, steroid-responsive); adults = FSGS (the most common PRIMARY/idiopathic nephrotic syndrome in US adults, especially in patients of African ancestry - HIV/heroin/obesity/sickle cell) and membranous (the most common primary cause in white adults; anti-PLA2R, also hepatitis B, solid tumors, SLE, NSAIDs, penicillamine). Counting secondary causes, diabetic nephropathy (Kimmelstiel-Wilson nodules) is the most common cause of nephrotic syndrome overall.",
         "ACE inhibitors and ARBs are antiproteinuric because efferent arteriolar dilation lowers glomerular capillary pressure - this benefit is independent of blood pressure lowering.",
         "Nephrotic and nephritic features can coexist (diffuse proliferative lupus nephritis, membranoproliferative GN) - the question stem will give both heavy proteinuria and RBC casts."
       ],
@@ -1544,7 +1544,7 @@
       "vignetteClues": [
         "Child 2 weeks after streptococcal pharyngitis (or 3-6 weeks after impetigo) with cola-colored urine, periorbital edema, hypertension, and low C3 - poststreptococcal GN, subEPITHELIAL humps on EM",
         "Young man with gross hematuria 1-3 DAYS after an upper respiratory infection, normal complement, mesangial IgA on IF - IgA nephropathy (synpharyngitic)",
-        "Boy with hematuria, sensorineural hearing loss, and lens dislocation - Alport syndrome, type IV collagen, 'basket-weave' GBM",
+        "Boy with hematuria, sensorineural hearing loss, and ANTERIOR LENTICONUS (conical bulging of the anterior lens capsule, plus dot-and-fleck retinopathy - NOT the lens DISLOCATION of Marfan or homocystinuria) - Alport syndrome, type IV collagen, 'basket-weave' GBM",
         "Hemoptysis plus hematuria with LINEAR IgG on immunofluorescence - anti-GBM (Goodpasture) disease"
       ],
       "drugsThatHelp": [
@@ -1734,7 +1734,8 @@
         "Spironolactone is a nonselective steroid antagonist and causes GYNECOMASTIA, decreased libido, and menstrual irregularity by blocking androgen receptors and inhibiting steroidogenesis; eplerenone is selective and avoids these.",
         "Look-alikes with LOW renin AND LOW aldosterone: Liddle syndrome (constitutively active ENaC, treat with amiloride or triamterene, NOT spironolactone) and syndrome of apparent mineralocorticoid excess (11-beta-HSD2 deficiency or licorice/glycyrrhetinic acid, letting cortisol act on the mineralocorticoid receptor - responds to spironolactone).",
         "Aldosterone escape explains the absence of edema and is a favorite exam distinction from secondary hyperaldosteronism (heart failure, cirrhosis, nephrotic syndrome), where the patient IS edematous and renin is HIGH.",
-        "MRAs must be stopped for 4-6 weeks before ARR testing, and beta blockers falsely raise the ratio by suppressing renin - a common source of test error."
+        "MRAs must be stopped for 4-6 weeks before ARR testing, and beta blockers falsely raise the ratio by suppressing renin - a common source of test error.",
+        "Thiazides appear on BOTH drug lists here: they are useful add-on antihypertensives once an MRA is on board, but given alone they DEEPEN the hypokalemia and metabolic alkalosis and can obscure the diagnosis. The MRA (or amiloride/triamterene if an MRA is not tolerated) must be the backbone."
       ],
       "sources": [
         "First Aid for the USMLE Step 1 2025 - Endocrine and Renal Pathology",
@@ -2114,7 +2115,8 @@
         "ISCHEMIC STROKE is the other exception in the opposite direction: permissive hypertension is maintained (do not treat below roughly 220/120, or 185/110 if thrombolysis is planned) because the penumbra depends on perfusion pressure.",
         "These patients are usually VOLUME DEPLETED from pressure natriuresis - aggressive diuresis worsens renin release and blood pressure. Give diuretics only for pulmonary edema.",
         "Sodium nitroprusside releases cyanide from its nitroso groups; prolonged or high-dose infusion, especially in renal or hepatic impairment, causes CYANIDE TOXICITY (altered mental status, lactic acidosis, high mixed venous O2 saturation) treated with sodium thiosulfate or hydroxocobalamin.",
-        "In pheochromocytoma or cocaine-associated hypertension, give phentolamine or a combined blocker - never a pure beta blocker first, which leaves alpha-mediated vasoconstriction UNOPPOSED."
+        "In pheochromocytoma or cocaine-associated hypertension, give phentolamine or a combined blocker - never a pure beta blocker first, which leaves alpha-mediated vasoconstriction UNOPPOSED.",
+        "Nifedipine appears on BOTH lists for a reason: IMMEDIATE-RELEASE oral or 'sublingual' nifedipine is contraindicated because it causes an uncontrolled precipitous drop in pressure with reflex tachycardia, precipitating stroke and MI. Titratable IV dihydropyridines (clevidipine, nicardipine) are appropriate; a long-acting oral dihydropyridine is appropriate only for hypertensive URGENCY."
       ],
       "sources": [
         "First Aid for the USMLE Step 1 2025 - Cardiovascular Pathology and Pharmacology",

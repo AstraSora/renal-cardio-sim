@@ -1,0 +1,281 @@
+{
+  "auditVersion": "1.0.0",
+  "auditedAt": "2026-07-31",
+  "scope": {
+    "filesAudited": [
+      "drugs.diuretics.json",
+      "drugs.raas-htn.json",
+      "drugs.hf-inotropes.json",
+      "drugs.antiarrhythmics.json",
+      "drugs.lipids-thrombosis.json",
+      "concepts.renal.json",
+      "concepts.cardio.json",
+      "concepts.pathophys.json",
+      "concepts.quantmodel.json"
+    ],
+    "allowedKeyVocabularySource": "concepts.quantmodel.json -> stateVariables[].key (54 keys)",
+    "referencesChecked": {
+      "drugIdsDefined": 109,
+      "drugsThatHelpRefs": 230,
+      "drugsThatHarmRefs": 277,
+      "drugEffectEntries": 910,
+      "conditionStateChangeEntries": 457,
+      "otherCrossRefFields": [
+        "drugs.diuretics.json:nephronSegments[].drugsActingHere",
+        "drugs.antiarrhythmics.json:cardiacActionPotential[].drugsActingHere",
+        "drugs.raas-htn.json:raasCascade[].drugsInhibiting"
+      ]
+    }
+  },
+
+  "danglingIds": [],
+
+  "invalidKeys": [],
+
+  "conflicts": [
+    {
+      "id": "ivabradine",
+      "severity": "medium",
+      "type": "cross-file contradiction (prose vs prose, effect key present vs absent)",
+      "files": ["drugs.hf-inotropes.json", "drugs.antiarrhythmics.json"],
+      "conflictingValues": {
+        "drugs.hf-inotropes.json": "effects.prInterval = 1; site field states 'HCN4 is also expressed in the AV node, so a modest rate-dependent PR prolongation can occur'",
+        "drugs.antiarrhythmics.json": "effects.prInterval absent; moa states 'without affecting contractility, blood pressure, AV conduction, or repolarization'; pearl states 'no change in contractility, BP, PR, QRS, or QT'"
+      },
+      "assessment": "Each record is internally self-consistent, so this is an editorial disagreement rather than a data defect. Real pharmacology favours the hf-inotropes record (HCN4 is expressed in the AV node and modest PR prolongation is documented). The Step 1 testable teaching point favours the antiarrhythmics record (ivabradine is presented as purely SA-nodal). Both cannot be shown to a student for the same drug id.",
+      "recommendation": "Editorial decision required; NOT auto-fixed. Suggested resolution: keep effects.prInterval = 0 or omit it for Step 1 fidelity, and move the HCN4/AV-node nuance into a pearl so the exam-level answer stays clean.",
+      "autoFixed": false
+    },
+    {
+      "id": "ivabradine",
+      "severity": "low",
+      "type": "cross-file divergence in which key carries the cardiac-output story",
+      "files": ["drugs.hf-inotropes.json", "drugs.antiarrhythmics.json"],
+      "conflictingValues": {
+        "drugs.hf-inotropes.json": "sv = 1, preload = 1, co absent (implies CO preserved)",
+        "drugs.antiarrhythmics.json": "co = -1, sv absent (implies CO falls)"
+      },
+      "assessment": "Not a sign conflict (different keys), but the two records imply opposite net cardiac-output behaviour. Both files' effectNotes prose says cardiac output is 'largely preserved', which favours the hf-inotropes encoding.",
+      "recommendation": "Align on one encoding; prose in both files supports CO-preserved.",
+      "autoFixed": false
+    },
+    {
+      "id": "sacubitril-valsartan",
+      "severity": "low",
+      "type": "duplicate id, divergent magnitudes and key coverage",
+      "files": ["drugs.raas-htn.json", "drugs.hf-inotropes.json"],
+      "conflictingValues": {
+        "bloodVolume": "raas-htn = -2 vs hf-inotropes = -1",
+        "filtrationFraction": "raas-htn = -1 vs hf-inotropes = -2",
+        "serumK": "raas-htn = 1 vs hf-inotropes = 2",
+        "keysOnlyInRaasHtn": ["angiotensinII = 1", "reninActivity = 2", "venousTone = -2"]
+      },
+      "assessment": "No opposing signs. Magnitudes differ by one step and the hf-inotropes record omits three keys.",
+      "autoFixed": false
+    },
+    {
+      "id": "verapamil",
+      "severity": "low",
+      "type": "duplicate id, divergent magnitudes and key coverage",
+      "files": ["drugs.raas-htn.json", "drugs.antiarrhythmics.json"],
+      "conflictingValues": {
+        "conductionAV": "raas-htn = -2 vs antiarrhythmics = -3",
+        "hr": "raas-htn = -2 vs antiarrhythmics = -1",
+        "map": "raas-htn = -1 vs antiarrhythmics = -2",
+        "svr": "raas-htn = -1 vs antiarrhythmics = -2",
+        "keysOnlyInRaasHtn": ["afterload = -1"]
+      },
+      "assessment": "No opposing signs. Divergence reflects each file's emphasis (antihypertensive vs antiarrhythmic framing) and is defensible, but the same id resolving to two effect vectors is a hazard for any code that merges drugs by id.",
+      "autoFixed": false
+    },
+    {
+      "id": "diltiazem",
+      "severity": "low",
+      "type": "duplicate id, divergent magnitudes and key coverage",
+      "files": ["drugs.raas-htn.json", "drugs.antiarrhythmics.json"],
+      "conflictingValues": {
+        "automaticity": "raas-htn = -1 vs antiarrhythmics = -2",
+        "hr": "raas-htn = -2 vs antiarrhythmics = -1",
+        "map": "raas-htn = -2 vs antiarrhythmics = -1",
+        "svr": "raas-htn = -2 vs antiarrhythmics = -1",
+        "keysOnlyInRaasHtn": ["afterload = -2"]
+      },
+      "assessment": "No opposing signs. Note the hr/svr divergence runs opposite in magnitude to verapamil's, which is directionally correct (verapamil is the more cardioselective of the two, diltiazem the more vasoselective) but is encoded inconsistently between the two files.",
+      "autoFixed": false
+    },
+    {
+      "id": "esmolol",
+      "severity": "low",
+      "type": "duplicate id, divergent magnitudes and key coverage",
+      "files": ["drugs.raas-htn.json", "drugs.antiarrhythmics.json"],
+      "conflictingValues": {
+        "hr": "raas-htn = -3 vs antiarrhythmics = -2",
+        "map": "raas-htn = -2 vs antiarrhythmics = -1",
+        "myocardialO2Demand": "raas-htn = -3 vs antiarrhythmics = -2",
+        "prInterval": "raas-htn = 1 vs antiarrhythmics = 2",
+        "keysOnlyInRaasHtn": ["co = -2", "reninActivity = -1"],
+        "keysOnlyInAntiarrhythmics": ["automaticity = -2"]
+      },
+      "assessment": "No opposing signs.",
+      "autoFixed": false
+    },
+    {
+      "id": "nitroglycerin",
+      "severity": "low",
+      "type": "duplicate id, divergent magnitudes and key coverage",
+      "files": ["drugs.raas-htn.json", "drugs.lipids-thrombosis.json"],
+      "conflictingValues": {
+        "myocardialO2Demand": "raas-htn = -3 vs lipids-thrombosis = -2",
+        "keysOnlyInLipidsThrombosis": ["afterload = -1", "contractility = 1", "reninActivity = 1", "sv = -1"]
+      },
+      "assessment": "No opposing signs. The lipids-thrombosis record additionally encodes the reflex sympathetic response (contractility +1, reninActivity +1), which is correct for nitrates; the raas-htn record omits it.",
+      "autoFixed": false
+    }
+  ],
+
+  "gaps": [
+    {
+      "area": "Arrhythmias as simulatable conditions",
+      "severity": "high",
+      "detail": "drugs.antiarrhythmics.json defines 21 drugs and a full cardiacActionPotential model, and the engine exposes prInterval/qrsDuration/qtInterval/qtc, but concepts.pathophys.json contains ZERO arrhythmia conditions among its 35 entries. Atrial fibrillation, atrial flutter, AVNRT, WPW/pre-excitation, monomorphic VT, torsades de pointes, congenital long QT, and 1st-degree / Mobitz I / Mobitz II / 3rd-degree AV block are mentioned only in prose (atrial fibrillation appears 69 times, AV block 68, torsades 51) and have no stateChanges entry. The entire antiarrhythmic dataset therefore has no disease state to act on.",
+      "suggestedAdditions": ["atrial-fibrillation", "atrial-flutter", "avnrt", "wpw", "ventricular-tachycardia", "torsades-de-pointes", "long-qt-syndrome", "av-block-first", "av-block-mobitz-i", "av-block-mobitz-ii", "av-block-complete"]
+    },
+    {
+      "area": "Ischemic heart disease",
+      "severity": "high",
+      "detail": "No condition entry for stable angina, unstable angina/NSTEMI, STEMI, Prinzmetal (vasospastic) angina, or post-MI complications, despite drugs.lipids-thrombosis.json carrying an antianginalTable, full antiplatelet/anticoagulant/thrombolytic coverage, and concepts.cardio.json carrying myocardial-oxygen-supply-demand and coronary-flow-physiology. 'Myocardial infarction' appears only 5 times, all in prose. Missing high-yield content: coronary territory-to-lead mapping, troponin/CK-MB timeline, and the post-MI complication timeline (free wall rupture, papillary muscle rupture, VSD, Dressler).",
+      "suggestedAdditions": ["stable-angina", "acute-coronary-syndrome", "stemi", "prinzmetal-angina", "post-mi-complications"]
+    },
+    {
+      "area": "Specific glomerular diseases",
+      "severity": "high",
+      "detail": "concepts.pathophys.json lumps all glomerular disease into two entries, 'nephrotic-syndrome' and 'nephritic-syndrome'. Step 1 tests the individual entities by their light microscopy / immunofluorescence / electron microscopy triad. Missing: minimal change disease, FSGS, membranous nephropathy, membranoproliferative GN, diabetic nephropathy (mentioned 15x in prose but no entry), renal amyloidosis, PSGN, IgA nephropathy (Berger), rapidly progressive/crescentic GN, anti-GBM (Goodpasture), lupus nephritis, Alport syndrome, and thin basement membrane disease.",
+      "suggestedAdditions": ["minimal-change-disease", "fsgs", "membranous-nephropathy", "mpgn", "diabetic-nephropathy", "psgn", "iga-nephropathy", "rpgn", "anti-gbm-disease", "lupus-nephritis", "alport-syndrome"]
+    },
+    {
+      "area": "NSAIDs as a drug entry",
+      "severity": "high",
+      "detail": "NSAIDs are referenced 42 times across the datasets — including as the worked example for afferent arteriolar constriction in concepts.renal.json arrowTables.glomerular-dynamics-table — but no NSAID drug record exists in any of the five drug files. The simulator therefore cannot model the single most-tested renal drug interaction, the 'triple whammy' (NSAID + ACE inhibitor/ARB + diuretic) causing prerenal AKI, nor NSAID-induced acute interstitial nephritis, nor prostaglandin-dependent GFR in renal artery stenosis.",
+      "suggestedAdditions": ["nsaids (ibuprofen, indomethacin, ketorolac)", "celecoxib"]
+    },
+    {
+      "area": "Conditions with no linked therapy",
+      "severity": "high",
+      "detail": "Three conditions have an empty drugsThatHelp array because the corresponding drug classes do not exist in any drug file: 'anemia-of-ckd' (no erythropoiesis-stimulating agents — epoetin alfa, darbepoetin — and no IV iron), 'ckd-mineral-bone-disorder' (no phosphate binders such as sevelamer / calcium acetate / lanthanum, no vitamin D analogues such as calcitriol or paricalcitol, no calcimimetic such as cinacalcet), and 'intrinsic-aki'.",
+      "suggestedAdditions": ["epoetin-alfa", "darbepoetin", "iron-sucrose", "sevelamer", "calcium-acetate", "calcitriol", "cinacalcet"]
+    },
+    {
+      "area": "Acute hyperkalemia management",
+      "severity": "high",
+      "detail": "The 'hyperkalemia' condition exists and ecgElectrolyteCorrelates covers the ECG progression, but none of the acute treatment agents exist as drug entries: calcium gluconate/chloride (membrane stabilisation), insulin + dextrose, inhaled beta-2 agonist (albuterol), sodium bicarbonate, and the potassium binders (patiromer, sodium zirconium cyclosilicate, sodium polystyrene sulfonate). This is a very high-frequency Step 1 management sequence and is currently unmodelable.",
+      "suggestedAdditions": ["calcium-gluconate", "insulin-dextrose", "albuterol-nebulized", "sodium-bicarbonate", "patiromer"]
+    },
+    {
+      "area": "Central diabetes insipidus therapy",
+      "severity": "medium",
+      "detail": "'central-diabetes-insipidus' exists as a condition and desmopressin is named 23 times in prose, but there is no desmopressin/DDAVP drug record. The dataset has V2 antagonists (conivaptan, tolvaptan, demeclocycline) and V1-acting vasopressin as a vasopressor, but no selective V2 agonist — so the water-deprivation-test logic in concepts.pathophys.json cannot be closed with a therapeutic agent.",
+      "suggestedAdditions": ["desmopressin"]
+    },
+    {
+      "area": "Secondary hypertension beyond renal causes",
+      "severity": "medium",
+      "detail": "The 'Secondary hypertension' category has only renal-artery-stenosis and primary-hyperaldosteronism. Missing high-yield causes: pheochromocytoma (named 13 times in prose but no condition entry), coarctation of the aorta, Cushing syndrome, thyroid disease, and obstructive sleep apnea. Relatedly, the alpha-blocker class has only the quinazoline alpha-1 blockers — phenoxybenzamine (irreversible) and phentolamine (reversible) are absent, so the classic 'alpha blockade before beta blockade in pheochromocytoma' sequence cannot be demonstrated.",
+      "suggestedAdditions": ["pheochromocytoma", "coarctation-of-the-aorta", "cushing-syndrome", "phenoxybenzamine", "phentolamine"]
+    },
+    {
+      "area": "Valvular disease coverage",
+      "severity": "medium",
+      "detail": "Only aortic-stenosis, mitral-regurgitation and hypertrophic-cardiomyopathy are present. Aortic regurgitation (wide pulse pressure, water-hammer/Corrigan pulse, Austin Flint murmur) and mitral stenosis (opening snap, S2-OS interval, LA enlargement, atrial fibrillation risk) are absent as conditions even though both are discussed in the pv-loop-valvular-and-hf concept and appear in prose (aortic regurgitation 15x, mitral stenosis 10x). Mitral valve prolapse is also absent.",
+      "suggestedAdditions": ["aortic-regurgitation", "mitral-stenosis", "mitral-valve-prolapse"]
+    },
+    {
+      "area": "Additional high-yield AKI etiologies",
+      "severity": "medium",
+      "detail": "acute-tubular-necrosis exists generically, but the named high-yield precipitants have no structured entry: rhabdomyolysis (11 prose mentions), tumor lysis syndrome (6), contrast-induced nephropathy (contrast appears 47 times), aminoglycoside and amphotericin B toxicity, and cisplatin. Acute interstitial nephritis and hemolytic uremic syndrome / TTP (0 mentions) are absent entirely. Calcineurin inhibitors (cyclosporine 8 mentions, tacrolimus 3) have no drug entry despite being the classic afferent-vasoconstriction nephrotoxin.",
+      "suggestedAdditions": ["rhabdomyolysis", "tumor-lysis-syndrome", "contrast-nephropathy", "acute-interstitial-nephritis", "hemolytic-uremic-syndrome", "cyclosporine", "tacrolimus"]
+    },
+    {
+      "area": "Nephrolithiasis and cystic disease",
+      "severity": "medium",
+      "detail": "Kidney stones (nephrolithiasis 6 prose mentions) have no condition entry despite being high-yield: the calcium oxalate / calcium phosphate / struvite / uric acid / cystine classification keyed to urine pH and crystal morphology. ADPKD (polycystic, 3 mentions) is absent as a condition even though tolvaptan — its disease-modifying therapy — is already a drug entry. Allopurinol and probenecid are also absent, though concepts.renal.json already models uricAcid as a state variable and discusses probenecid's OAT blockade in a concept arrow.",
+      "suggestedAdditions": ["nephrolithiasis", "adpkd", "allopurinol", "probenecid"]
+    },
+    {
+      "area": "Pulmonary hypertension and right heart failure",
+      "severity": "medium",
+      "detail": "No condition entry for pulmonary arterial hypertension or cor pulmonale (12 prose mentions), and no pulmonary vasodilator drugs (PDE5 inhibitors such as sildenafil, endothelin receptor antagonists such as bosentan, prostacyclin analogues such as epoprostenol). The engine exposes pulmonaryTone, pvr and paMean parameters/state that are currently unexercised by any dataset entry.",
+      "suggestedAdditions": ["pulmonary-arterial-hypertension", "cor-pulmonale", "sildenafil", "bosentan", "epoprostenol"]
+    },
+    {
+      "area": "Venous thromboembolism",
+      "severity": "medium",
+      "detail": "drugs.lipids-thrombosis.json carries a complete anticoagulant and thrombolytic roster plus an anticoagulationQuickTable, but there is no DVT or pulmonary embolism condition to apply them to, and no Virchow triad / inherited thrombophilia (factor V Leiden, prothrombin G20210A, antithrombin deficiency) content. Reversal agents are also missing: protamine, vitamin K / 4-factor PCC, idarucizumab, and andexanet alfa.",
+      "suggestedAdditions": ["deep-vein-thrombosis", "pulmonary-embolism", "protamine", "vitamin-k-phytonadione", "idarucizumab", "andexanet-alfa"]
+    },
+    {
+      "area": "Capillary Starling forces and edema",
+      "severity": "medium",
+      "detail": "concepts.renal.json covers Starling forces at the GLOMERULUS, but neither concept file covers Starling forces at the SYSTEMIC CAPILLARY — the four-pressure model of edema formation, lymphatic drainage, and the mechanistic separation of the causes of edema (heart failure raising Pc, nephrotic syndrome/cirrhosis lowering pi_c, inflammation raising Kf and permeability, lymphatic obstruction). The engine already exposes lungWater and peripheralEdema, and several conditions set them, but the underlying concept is undocumented.",
+      "suggestedAdditions": ["capillary-starling-forces-and-edema"]
+    },
+    {
+      "area": "Restrictive cardiomyopathy",
+      "severity": "low",
+      "detail": "constrictive-pericarditis and cardiac-tamponade are present, but restrictive cardiomyopathy (6 prose mentions) has no condition entry. The constrictive-vs-restrictive discrimination (respiratophasic ventricular interdependence, septal bounce, BNP level, equalization of diastolic pressures) is a classic Step 1 comparison and the dataset currently has only one side of it.",
+      "suggestedAdditions": ["restrictive-cardiomyopathy"]
+    },
+    {
+      "area": "Fetal and congenital circulation",
+      "severity": "low",
+      "detail": "Zero coverage of fetal circulation (0 mentions) — the umbilical vein / ductus venosus / foramen ovale / ductus arteriosus shunts and the transition at birth — and no congenital heart disease conditions (ASD, VSD, PDA, tetralogy of Fallot, transposition, Eisenmenger). Coarctation appears once in prose. This is standard Step 1 cardiovascular material, though it sits furthest from the simulator's adult hemodynamic core and may be deliberately out of scope.",
+      "suggestedAdditions": ["fetal-circulation", "atrial-septal-defect", "ventricular-septal-defect", "patent-ductus-arteriosus", "tetralogy-of-fallot", "eisenmenger-syndrome"]
+    },
+    {
+      "area": "Vocabulary gap: urineCa",
+      "severity": "low",
+      "detail": "'urineCa' is used as a column key in concepts.renal.json arrowTables.diuretic-electrolyte-table and in tubularDisorderComparison.rows, and it carries the highest-yield thiazide-vs-loop discrimination (thiazides lower urine Ca and are used for calcium stones; loops raise it and are used for hypercalcemia). It is NOT in concepts.quantmodel.json stateVariables, so unlike serumCa and serumMg it can never be a simulator output or a drug effects key. Not auto-added because introducing a state variable obliges the engine to compute it.",
+      "suggestedAdditions": ["add urineCa to stateVariables with a producing equation, or document it explicitly as a display-only table column"]
+    },
+    {
+      "area": "Unexercised model state variables",
+      "severity": "low",
+      "detail": "18 of the 54 declared stateVariables are never referenced by any drug effects or condition stateChanges object: ecfVolume, totalBodyNa, sbp, dbp, pulsePressure, pra, pcwp, pms, venousReturn, mapHalfSetpoint, pgc, rAff, rEff, renalPerfusionPressure, mdNaCl, urineOsm, plasmaOsm, autoregTone. Several are pure internals, but pcwp, pulsePressure, urineOsm and pgc are directly clinically meaningful and are described in prose (for example the shock tables use PCWP, and the water-deprivation test turns on urine osmolality) while never being set as structured data. Conditions encode preload instead of pcwp throughout.",
+      "suggestedAdditions": ["encode pcwp, pulsePressure, urineOsm and pgc in the relevant condition stateChanges so the tables and the sim agree"]
+    }
+  ],
+
+  "fixesApplied": [
+    {
+      "file": "concepts.quantmodel.json",
+      "path": "structuralEquations[EQ37-angiotensin-II].output",
+      "before": "angiotensinII",
+      "after": "angiotensinII, effectiveAT1",
+      "reason": "EQ37's formula defines a second quantity, effectiveAT1 = angiotensinII * (1 - arbBlockade), but the output field named only the primary quantity. Six equations (EQ13, EQ20, EQ24, EQ25, EQ36, EQ40) consume effectiveAT1, so any tool resolving variables against declared outputs flagged it as undefined. Uses the file's existing comma-separated multi-output convention (compare 'pra, co' and 'kaliuresis, serumK'). This distinction is load-bearing: the dataset's own notes warn that wiring effectors to circulating angiotensinII instead of effectiveAT1 would make ARBs lose their entire mechanism."
+    },
+    {
+      "file": "concepts.quantmodel.json",
+      "path": "structuralEquations[EQ38-aldosterone].output",
+      "before": "aldosterone",
+      "after": "aldosterone, effectiveMR",
+      "reason": "Same defect: EQ38's formula defines effectiveMR = aldosterone * (1 - mrBlockade), consumed by EQ25, EQ27 and EQ41, but the output field named only 'aldosterone'. Without this, spironolactone's natriuresis has no declared source term even though measured aldosterone rises on the drug."
+    }
+  ],
+
+  "notFixed": [
+    "danglingIds and invalidKeys were both empty, so the requested id repair and key normalization had nothing to act on. All 507 drugsThatHelp/drugsThatHarm references across 35 conditions resolve against the 109 defined drug ids, and all 1367 effects/stateChanges/changes entries use in-vocabulary keys.",
+    "No opposing-sign effect conflicts exist anywhere in the corpus, so no sign reconciliation was performed. The six duplicate drug ids differ only in magnitude and key coverage, and every divergence is individually defensible in its own file's context.",
+    "The ivabradine prInterval conflict was left unmodified: both records are internally self-consistent and the hf-inotropes record explicitly justifies its value via HCN4 expression in the AV node. Overwriting well-reasoned content on a genuinely debatable point of pharmacology is an editorial call for the research team, not a mechanical fix.",
+    "urineCa was not added to stateVariables because declaring a state variable implies the engine must produce it, which is a modelling decision rather than a consistency repair."
+  ],
+
+  "verification": {
+    "allFilesValidJson": true,
+    "danglingIdCount": 0,
+    "invalidKeyCount": 0,
+    "unresolvedEquationVariablesBefore": ["effectiveAT1", "effectiveMR"],
+    "unresolvedEquationVariablesAfter": [],
+    "duplicateConceptOrConditionIds": 0,
+    "drugIndexInSyncWithResearchFiles": true,
+    "crossFileTableConsistency": "concepts.pathophys.json shockDiscriminationTable, drugs.hf-inotropes.json shockProfiles, and the three shock conditions' stateChanges agree on CO/SVR/filling-pressure direction for every shock type."
+  }
+}

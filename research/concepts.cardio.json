@@ -58,7 +58,7 @@
       ],
       "facts": [
         "Preload is best defined as end-diastolic sarcomere length; clinically it is approximated by LV end-diastolic volume, and even more loosely by LVEDP, PCWP, or CVP. Venous tone and blood volume are the dominant physiologic determinants.",
-        "Afterload for the left ventricle is dominated by aortic (systemic) diastolic pressure at the moment of valve opening, plus wall stress by Laplace; for the right ventricle it is pulmonary vascular resistance.",
+        "Afterload for the left ventricle is approximated on Step 1 by MEAN ARTERIAL PRESSURE (afterload is proportional to MAP, and MAP is proportional to TPR); the rigorous definition is systolic ventricular WALL STRESS by Laplace (sigma = P x r / 2h), which is why a dilated ventricle faces high afterload at a normal blood pressure. Aortic diastolic pressure is only the threshold the ventricle must exceed to OPEN the aortic valve, not afterload itself. For the right ventricle, afterload is pulmonary vascular resistance / pulmonary artery pressure.",
         "Contractility is the intrinsic inotropic state at any given preload and afterload; the pressure-volume loop index of contractility is the slope of the end-systolic pressure-volume relation (ESPVR, Emax).",
         "Contractility is increased by: catecholamines acting at beta-1 receptors (Gs -> cAMP -> PKA -> phosphorylation of L-type Ca channels and phospholamban), increased intracellular calcium, decreased extracellular sodium (slows NCX extrusion), digoxin (Na/K-ATPase inhibition raises intracellular Na, so NCX extrudes less Ca).",
         "Contractility is decreased by: beta-1 blockade, non-dihydropyridine calcium channel blockers (verapamil, diltiazem), systolic heart failure, acidosis, hypoxia/hypercapnia, class IA and IC antiarrhythmics.",
@@ -294,7 +294,8 @@
         "First Aid for the USMLE Step 1 2025, Pressure-volume loops and cardiac cycle",
         "Costanzo Physiology 7e, ch. 4",
         "Boron & Boulpaep Medical Physiology 4e, ch. 22",
-        "https://cvphysiology.com/cardiac-function/cf012"
+        "https://cvphysiology.com/cardiac-function/cf024",
+        "https://cvphysiology.com/cardiac-function/cf025"
       ]
     },
     {
@@ -385,7 +386,7 @@
         "First Aid for the USMLE Step 1 2025, Valvular disease and pressure-volume loops",
         "Costanzo Physiology 7e, ch. 4",
         "Boron & Boulpaep Medical Physiology 4e, ch. 22",
-        "https://cvphysiology.com/heart-disease/hd004"
+        "https://cvphysiology.com/heart-disease/hd009"
       ]
     },
     {
@@ -416,7 +417,7 @@
         "Classic paired results: increased inotropy alone -> CO increases, RAP DECREASES (the stronger heart pumps the venous reservoir down). Increased blood volume alone -> CO increases, RAP INCREASES. The direction of the RAP change is the discriminator.",
         "Heart failure alone -> CO decreases, RAP increases. Hemorrhage alone -> CO decreases, RAP decreases.",
         "Arteriovenous fistula (a large low-resistance shunt): TPR falls, so the vascular function curve rotates steeper AND venous return rises; the result is increased CO with increased RAP - a high-output state.",
-        "Exercise combines several shifts: increased inotropy (cardiac curve up), sympathetic venoconstriction and muscle pump (vascular curve right), and skeletal muscle arteriolar vasodilation (vascular curve rotated steeper). Net: markedly increased cardiac output with a nearly unchanged or slightly reduced right atrial pressure."
+        "Exercise combines several shifts: increased inotropy (cardiac curve up), sympathetic venoconstriction and muscle pump (vascular curve right), and skeletal muscle arteriolar vasodilation (vascular curve rotated steeper). Net: markedly increased cardiac output with a nearly UNCHANGED right atrial pressure - the cardiac-curve shift (which alone would lower RAP) and the vascular-curve shift (which alone would raise it) roughly cancel, so sources differ on whether the residual change is a small rise or a small fall. Only 'CO rises markedly, RAP barely moves' is safe to answer."
       ],
       "arrows": [
         {
@@ -481,7 +482,7 @@
         "First Aid for the USMLE Step 1 2025, Cardiac and vascular function curves",
         "Costanzo Physiology 7e, ch. 4",
         "Boron & Boulpaep Medical Physiology 4e, ch. 22-23",
-        "https://cvphysiology.com/cardiac-function/cf018"
+        "https://cvphysiology.com/cardiac-function/cf027"
       ]
     },
     {
@@ -542,7 +543,7 @@
         "First Aid for the USMLE Step 1 2025, Cardiac cycle and heart sounds",
         "Costanzo Physiology 7e, ch. 4",
         "Boron & Boulpaep Medical Physiology 4e, ch. 22",
-        "https://cvphysiology.com/heart-sounds/hs001"
+        "https://cvphysiology.com/heart-disease/hd010"
       ]
     },
     {
@@ -584,7 +585,7 @@
             "hr": "increase",
             "sympatheticTone": "increase"
           },
-          "explanation": "Pericardial pressure equalizes across all four chambers, restricting diastolic filling. JVP is elevated with a preserved (often prominent) x descent and an ABSENT y descent; Beck triad is hypotension, distended neck veins, and muffled heart sounds, with pulsus paradoxus and electrical alternans."
+          "explanation": "Pericardial pressure equalizes across all four chambers, restricting diastolic filling, so filling PRESSURE (JVP/RAP/CVP) rises while ventricular end-diastolic VOLUME - scored here as preload - falls. JVP is elevated with a preserved (often prominent) x descent and an ABSENT y descent; Beck triad is hypotension, distended neck veins, and muffled heart sounds, with pulsus paradoxus and electrical alternans."
         },
         {
           "scenario": "Third-degree (complete) AV block",
@@ -606,11 +607,11 @@
         {
           "scenario": "Constrictive pericarditis",
           "changes": {
-            "preload": "increase",
+            "preload": "decrease",
             "sv": "decrease",
             "co": "decrease"
           },
-          "explanation": "A rigid pericardium permits brisk early diastolic filling that halts abruptly, producing a prominent y descent, a pericardial knock, and Kussmaul sign. JVP is elevated with prominent x AND y descents."
+          "explanation": "A rigid pericardium permits brisk early diastolic filling that halts abruptly, producing a prominent y descent, a pericardial knock, and Kussmaul sign. JVP is elevated with prominent x AND y descents. Note the dissociation that both constriction and tamponade share and that questions exploit: FILLING PRESSURES (JVP, RAP, CVP) are HIGH while true ventricular preload (end-diastolic VOLUME) is LOW. 'preload' is scored here as end-diastolic volume, consistently with the tamponade entry above."
         }
       ],
       "pitfalls": [
@@ -800,7 +801,7 @@
         "First Aid for the USMLE Step 1 2025, Coronary circulation / Autoregulation",
         "Costanzo Physiology 7e, ch. 4 (Special Circulations)",
         "Boron & Boulpaep Medical Physiology 4e, ch. 24",
-        "https://cvphysiology.com/blood-flow/bf007"
+        "https://cvphysiology.com/blood-flow/bf001"
       ]
     },
     {
@@ -818,7 +819,7 @@
       ],
       "facts": [
         "CAROTID SINUS receptors sit at the bifurcation of the common carotid; afferents travel in the nerve of Hering, a branch of the GLOSSOPHARYNGEAL NERVE (CN IX), to the nucleus tractus solitarius in the medulla. They respond to BOTH increases and decreases in arterial pressure.",
-        "AORTIC ARCH receptors send afferents in the aortic depressor nerve, a branch of the VAGUS NERVE (CN X), also to the nucleus tractus solitarius. Their firing threshold is roughly 30 mm Hg HIGHER than the carotid sinus (about 100-110 mm Hg versus about 50 mm Hg), so the aortic receptors mainly police pressure PEAKS while the carotid sinus covers the troughs. On Step 1 this is taught as: carotid sinus responds to BOTH increases and decreases in pressure; aortic arch responds mainly to INCREASES.",
+        "AORTIC ARCH receptors send afferents in the aortic depressor nerve, a branch of the VAGUS NERVE (CN X), also to the nucleus tractus solitarius. Their firing threshold is roughly 50-60 mm Hg HIGHER than the carotid sinus (about 110 mm Hg versus about 50 mm Hg), so the aortic receptors mainly police pressure PEAKS while the carotid sinus covers the troughs (the carotid sinus encodes pressures over roughly 60-180 mm Hg and is the quantitatively dominant receptor). On Step 1 this is taught as: carotid sinus responds to BOTH increases and decreases in pressure; aortic arch responds mainly to INCREASES.",
         "Efferent limb: vagal (parasympathetic) fibers to the SA and AV nodes from the nucleus ambiguus/dorsal motor nucleus, and sympathetic fibers from the rostral ventrolateral medulla via the intermediolateral cell column to the heart (beta-1) and vasculature (alpha-1).",
         "RESPONSE TO HYPOTENSION (e.g., hemorrhage, standing up): decreased stretch -> decreased afferent firing -> decreased vagal tone and increased sympathetic outflow -> increased heart rate, increased contractility, arteriolar constriction (increased SVR), and venoconstriction (increased venous return). Result: pressure is defended.",
         "RESPONSE TO HYPERTENSION: increased stretch -> increased afferent firing -> increased vagal tone and sympathetic withdrawal -> bradycardia, decreased contractility, vasodilation, venodilation. Result: pressure falls.",
@@ -851,10 +852,9 @@
             "sympatheticTone": "decrease",
             "hr": "decrease",
             "conductionAV": "decrease",
-            "prInterval": "increase",
-            "co": "decrease"
+            "prInterval": "increase"
           },
-          "explanation": "Mechanical stretch of the sinus increases CN IX afferent firing, raising vagal outflow to the AV node; slowed AV nodal conduction can terminate a reentrant circuit that uses the AV node."
+          "explanation": "Mechanical stretch of the sinus increases CN IX afferent firing, raising vagal outflow to the AV node; slowed AV nodal conduction can terminate a reentrant circuit that uses the AV node. Cardiac output is deliberately NOT scored: during the massage itself the transient AV block lowers it, but if the maneuver converts the AVNRT the restored sinus rhythm gives a longer diastole and a HIGHER cardiac output than the tachycardia did - which is the whole therapeutic point."
         },
         {
           "scenario": "Bilateral carotid artery stenosis proximal to the sinus",
@@ -908,7 +908,7 @@
         }
       ],
       "facts": [
-        "PERIPHERAL chemoreceptors: CAROTID BODIES at the carotid bifurcation, afferents via the GLOSSOPHARYNGEAL NERVE (CN IX); AORTIC BODIES along the aortic arch, afferents via the VAGUS NERVE (CN X). They respond to decreased PaO2 (below ~60 mm Hg), increased PaCO2, and decreased arterial pH.",
+        "PERIPHERAL chemoreceptors: CAROTID BODIES at the carotid bifurcation, afferents via the GLOSSOPHARYNGEAL NERVE (CN IX); AORTIC BODIES along the aortic arch, afferents via the VAGUS NERVE (CN X). As a group they respond to decreased PaO2 (below ~60 mm Hg), increased PaCO2, and decreased arterial pH - but the pH sensitivity belongs to the carotid bodies (see next point), so an aortic-body-only stimulus list is PaO2 and PaCO2.",
         "Carotid bodies respond to arterial PO2 (dissolved oxygen tension), NOT oxygen content; they are therefore not stimulated by anemia or carbon monoxide poisoning, in which PaO2 is normal.",
         "Only the CAROTID bodies respond appreciably to a fall in arterial pH; the aortic bodies do not.",
         "CENTRAL chemoreceptors sit in the medulla and respond to the pH of the brain interstitial fluid/CSF. CO2 crosses the blood-brain barrier freely and is hydrated to carbonic acid, lowering CSF pH; H+ and HCO3- cross poorly. Central chemoreceptors DO NOT respond to hypoxemia.",
@@ -961,7 +961,7 @@
         "First Aid for the USMLE Step 1 2025, Chemoreceptors / Respiratory control",
         "Costanzo Physiology 7e, ch. 5 (Control of Breathing)",
         "Boron & Boulpaep Medical Physiology 4e, ch. 32",
-        "https://cvphysiology.com/blood-pressure/bp015"
+        "https://cvphysiology.com/blood-pressure/bp014"
       ]
     },
     {
@@ -1018,7 +1018,8 @@
         "First Aid for the USMLE Step 1 2025, Cushing reflex / Intracranial pressure",
         "Costanzo Physiology 7e, ch. 4 (Special Circulations)",
         "Boron & Boulpaep Medical Physiology 4e, ch. 24",
-        "https://cvphysiology.com/blood-pressure/bp017"
+        "StatPearls: Cushing Reflex (NBK549801)",
+        "https://www.ncbi.nlm.nih.gov/books/NBK549801/"
       ]
     },
     {
@@ -1044,7 +1045,7 @@
         "Pressure sequence (systolic/diastolic in mm Hg): left ventricle 120/0-10 -> aorta 120/80 -> large arteries -> arterioles (largest pressure drop) -> capillaries ~35 at the arteriolar end down to ~15 at the venular end -> venules -> vena cava/right atrium ~2-6 mean.",
         "Right side: right atrium mean 2-6 -> right ventricle 25/4 -> pulmonary artery 25/10 (mean 10-18) -> pulmonary capillaries ~10 -> pulmonary veins/left atrium mean 4-12 (PCWP 6-12) -> left ventricle.",
         "ARTERIOLES are the site of the greatest resistance and the largest pressure drop; they are the main regulators of systemic vascular resistance and of capillary hydrostatic pressure. Constriction of arterioles lowers downstream capillary pressure; constriction of VENULES raises it.",
-        "VEINS are the capacitance vessels, holding about 65-70% of total blood volume; they have the highest compliance (roughly 10-20 times that of arteries). Venoconstriction shifts unstressed volume into the effective circulation.",
+        "VEINS are the capacitance vessels, holding about 65-70% of total blood volume; they have the highest compliance - Guyton computes a systemic vein as roughly 24 times as compliant as its corresponding artery (about 8 times as distensible with about 3 times the volume). Venoconstriction shifts unstressed volume into the effective circulation.",
         "CAPILLARIES have the largest total cross-sectional area and therefore the LOWEST blood velocity, favoring exchange; the AORTA has the smallest cross-sectional area and the highest velocity.",
         "The pulmonary circulation is a low-pressure, low-resistance, high-compliance bed carrying the entire cardiac output; PVR is about one-tenth of SVR. Unlike systemic vessels, pulmonary arterioles CONSTRICT in response to hypoxia (hypoxic pulmonary vasoconstriction), which matches perfusion to ventilation.",
         "Pulmonary vascular resistance is lowest near functional residual capacity: at low lung volumes extra-alveolar vessels are compressed, and at high lung volumes alveolar vessels are compressed.",
@@ -1105,7 +1106,7 @@
         "First Aid for the USMLE Step 1 2025, Circulation through organs / Capillary fluid exchange",
         "Costanzo Physiology 7e, ch. 4",
         "Boron & Boulpaep Medical Physiology 4e, ch. 19-20, 31",
-        "https://cvphysiology.com/blood-pressure/bp003"
+        "https://cvphysiology.com/microcirculation/m011"
       ]
     }
   ],
@@ -1270,7 +1271,7 @@
       "parameter": "Filtration fraction (FF)",
       "value": "about 0.20 (20%)",
       "units": "fraction",
-      "notes": "FF = GFR / RPF. INCREASED by efferent arteriolar constriction (angiotensin II) and by dehydration (rising oncotic pressure); DECREASED by ACE inhibitors/ARBs (efferent dilation), by increased plasma protein concentration, and by ureteral obstruction. AFFERENT arteriolar constriction (NSAIDs) lowers RPF and GFR roughly proportionally, so FF shows NO CHANGE - do not record it as a fall."
+      "notes": "FF = GFR / RPF. INCREASED by efferent arteriolar constriction (angiotensin II) and by dehydration - in dehydration the mechanism is angiotensin II-mediated EFFERENT constriction, which drops RPF more than GFR; the accompanying rise in plasma oncotic pressure acts in the OPPOSITE direction (it opposes filtration) and is not the cause of the high FF. DECREASED by ACE inhibitors/ARBs (efferent dilation), by increased plasma protein concentration in isolation (higher glomerular oncotic pressure lowers GFR at unchanged RPF), and by ureteral obstruction (higher Bowman space pressure lowers GFR at unchanged RPF). AFFERENT arteriolar constriction (NSAIDs) lowers RPF and GFR roughly proportionally, so FF shows NO CHANGE - do not record it as a fall."
     },
     {
       "parameter": "Serum sodium",

@@ -160,7 +160,7 @@ export function computeEffective(p: Params, s: SimState, symp: number): Effectiv
 
   // Venoconstriction shrinks the unstressed venous reservoir, converting
   // capacitance volume into stressed volume (↑ mean systemic filling pressure).
-  const v0Ven = clamp(V0_VEN * (1 + 0.14 * (1 - venousF * p.venousTone)), V0_VEN * 0.8, V0_VEN * 1.25)
+  const v0Ven = clamp(V0_VEN * (1 + 0.3 * (1 - venousF * p.venousTone)), V0_VEN * 0.78, V0_VEN * 1.3)
 
   const cArt = C_ART / clamp(p.arterialStiffness, 0.3, 4)
 
@@ -475,7 +475,12 @@ export function renal(
   // Pressure natriuresis acts largely by reducing proximal reabsorption (raised
   // peritubular hydrostatic pressure, medullary washout, reduced ATII). This is
   // the near-infinite-gain loop that ultimately sets long-term arterial pressure.
-  const pn = clamp(1 - 0.13 * (rpp / 93 - 1), 0.78, 1.15)
+  // The lower clamps set the maximum fractional sodium excretion the kidney can
+  // reach. They have to be wide enough for a severely reduced nephron mass to
+  // achieve sodium balance at all — a remnant kidney excretes 10% or more of its
+  // filtered sodium. Too narrow a ceiling and the model cannot balance, so volume
+  // expands without limit instead of settling at a higher pressure.
+  const pn = clamp(1 - 0.13 * (rpp / 93 - 1), 0.66, 1.15)
   const atIIProximal = clamp(1 + 0.05 * (e.angII - 1), 0.9, 1.09)
   // Natriuretic peptides inhibit sodium reabsorption directly — a modest
   // proximal effect and a strong one on the inner medullary collecting duct.
@@ -504,11 +509,21 @@ export function renal(
   // distal limb is what gives the renal function curve its steep (near
   // infinite-gain) slope, so that a failing kidney reaches sodium balance at a
   // realistic pressure rather than running away.
-  const pnDistal = clamp(1 - 0.35 * (rpp / 93 - 1), 0.35, 1.25)
-  const aldoENaC = clamp(0.55 + 0.45 * e.aldo, 0.25, 1.18)
+  const pnDistal = clamp(1 - 0.35 * (rpp / 93 - 1), 0.18, 1.25)
+  const aldoENaC = clamp(0.55 + 0.45 * e.aldo, 0.15, 1.18)
   const anpDistal = clamp(1 - 0.022 * (s.anp - 1), 0.72, 1.03)
+
+  // Adaptation of the remnant kidney (Bricker's intact nephron hypothesis, the
+  // "magnification phenomenon"). As nephrons are lost, each survivor faces a far
+  // larger solute load and reduces its *fractional* reabsorption, so fractional
+  // sodium excretion climbs from under 1% toward 10% or more. Without this the
+  // model can only excrete sodium by raising pressure, and a severely reduced
+  // nephron mass could never reach balance at any survivable blood pressure —
+  // it would expand its extracellular volume without limit instead.
+  const remnantEscape = clamp(Math.pow(mass, 0.7), 0.1, 1)
+
   const fCd = clamp(
-    DELIVERED_FRACTION.cd * (1 - p.blockENaC) * aldoENaC * pnDistal * anpDistal,
+    DELIVERED_FRACTION.cd * (1 - p.blockENaC) * aldoENaC * pnDistal * anpDistal * remnantEscape,
     0,
     0.99,
   )
@@ -549,7 +564,10 @@ export function renal(
   const ukv = clamp(
     70 *
       Math.pow(clamp(cdDelivery, 0.1, 12), 0.55) *
-      clamp(0.35 + 0.65 * e.aldo, 0.12, 3.2) *
+      // Aldosterone is not the only route: flow-activated BK channels secrete
+      // potassium independently of it, so mineralocorticoid blockade cannot
+      // switch distal potassium secretion off entirely.
+      clamp(0.5 + 0.5 * e.aldo, 0.25, 3.0) *
       (1 - 0.75 * p.blockENaC) *
       clamp(Math.pow(s.serumK / 4.2, 2.5), 0.15, 3.5),
     8,

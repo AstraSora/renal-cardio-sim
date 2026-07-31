@@ -178,13 +178,13 @@
         "Minimal change disease: effacement (fusion) of podocyte foot processes on electron microscopy with a normal light microscopy and negative immunofluorescence; the loss of the charge barrier produces SELECTIVE albuminuria. Classically follows a recent infection or immunization in a child; excellent steroid response.",
         "Alport syndrome: mutation in type IV collagen alpha-3/4/5 chains (most often X-linked) -> irregular thinning and 'basket-weave' splitting of the GBM; hematuria, sensorineural deafness, and ocular abnormalities (anterior lenticonus).",
         "Goodpasture (anti-GBM) disease: autoantibodies against the alpha-3 chain of type IV collagen -> linear IF on biopsy, crescentic (RPGN) glomerulonephritis plus pulmonary hemorrhage.",
-        "Diabetic nephropathy: nonenzymatic glycation of the GBM causes thickening and loss of negative charge, producing early microalbuminuria; mesangial expansion produces Kimmelstiel-Wilson nodules and eventual GFR loss."
+        "Diabetic nephropathy: nonenzymatic glycation of the GBM causes thickening and loss of negative charge, producing early microalbuminuria. Note the GFR time course - glycation of the EFFERENT arteriole (hyaline arteriolosclerosis) raises intraglomerular pressure, so the earliest stage is HYPERfiltration with an INCREASED GFR; mesangial expansion then produces Kimmelstiel-Wilson nodules and GFR falls only later. Do not answer 'GFR unchanged or low' for an early diabetic."
       ],
       "arrows": [
         {
-          "scenario": "Loss of GBM negative charge (early diabetic nephropathy, minimal change disease)",
+          "scenario": "Isolated loss of GBM negative charge (minimal change disease)",
           "changes": { "gfr": "noChange" },
-          "explanation": "Charge-barrier loss lets polyanionic albumin through without changing pore size or filtration surface area, so filtration rate is initially preserved while albuminuria appears. GFR falls only later, when structural damage reduces Kf."
+          "explanation": "Charge-barrier loss lets polyanionic albumin through without changing pore size or filtration surface area, so filtration rate is preserved while selective albuminuria appears. GFR falls only later, when structural damage reduces Kf. Diabetic nephropathy also loses the charge barrier, but it is NOT a 'GFR unchanged' scenario: efferent hyaline arteriolosclerosis makes its earliest hemodynamic stage a hyperfiltration state with an increased GFR."
         },
         {
           "scenario": "Diffuse GBM thickening or mesangial proliferation reducing filtration surface area",
@@ -461,7 +461,7 @@
         "TF/P Na+ ~1.0 throughout the proximal tubule: Na+ and water are reabsorbed isosmotically, in proportion, so the concentration never changes even though ~67% of the filtered Na+ is gone.",
         "TF/P osmolarity ~1.0 throughout the proximal tubule for the same reason. The fluid becomes hyposmotic only after the thick ascending limb.",
         "TF/P glucose, amino acids: fall steeply to ~0 within the first third of the proximal tubule - reabsorbed far faster than water.",
-        "TF/P HCO3-: falls to ~0.2 by the end of the proximal tubule (~80-90% reclaimed).",
+        "TF/P HCO3-: falls to ~0.2 by the end of the proximal tubule. Beware the arithmetic: with TF/P inulin = 3, a TF/P of 0.2 means 0.2/3 = ~7% of the filtered load remains, i.e., ~93% reabsorbed - slightly more than the round '80-90% reclaimed proximally' figure textbooks quote in prose. Both numbers are standard; do not try to derive one from the other on an exam.",
         "TF/P Cl-: RISES to ~1.2-1.3 along the proximal tubule. HCO3- and water are removed preferentially in the early proximal tubule, so the remaining fluid becomes relatively chloride-rich; this chloride gradient then drives passive paracellular Cl- reabsorption in the late proximal tubule.",
         "TF/P PAH: rises rapidly and exceeds TF/P inulin, because PAH is actively SECRETED in addition to being filtered and concentrated by water removal.",
         "TF/P creatinine also slightly exceeds TF/P inulin, for the same reason (secretion).",
@@ -934,9 +934,9 @@
         },
         {
           "name": "Metabolic alkalosis compensation",
-          "formula": "PaCO2 rises ~0.7 mmHg for every 1 mEq/L rise in [HCO3-]  (equivalently expected PaCO2 ~ 0.7 x [HCO3-] + 20 to 21, +/- 2)",
+          "formula": "PaCO2 rises ~0.7 mmHg for every 1 mEq/L rise in [HCO3-], i.e., expected PaCO2 = 40 + 0.7 x ([HCO3-] - 24), +/- 2",
           "units": "mmHg",
-          "notes": "Hypoventilation is limited by hypoxemia, so the compensatory PaCO2 rarely exceeds ~55 mmHg. Different textbooks give the intercept as 20 or 21; the per-unit rule of thumb is the safer form to rely on."
+          "notes": "Hypoventilation is limited by hypoxemia, so the compensatory PaCO2 rarely exceeds ~55 mmHg. Some texts quote the algebraically rearranged form 'expected PaCO2 = 0.7 x [HCO3-] + 20 (or +21)', but that version must carry a wider band (+/- 5) because it does not pass through the normal point (0.7 x 24 + 20 = 36.8, not 40). Use the anchored per-unit form: start at 40 and add 0.7 mmHg per mEq/L of bicarbonate above 24."
         },
         {
           "name": "Acute respiratory acidosis",
@@ -977,9 +977,9 @@
       ],
       "arrows": [
         {
-          "scenario": "DKA: pH 7.15, HCO3- 8, PaCO2 20",
+          "scenario": "DKA: pH 7.22, HCO3- 8, PaCO2 20",
           "changes": { "serumHCO3": "decrease" },
-          "explanation": "Winter's predicts 1.5(8) + 8 = 20 +/- 2, so the measured PaCO2 of 20 is exactly appropriate - a pure high-anion-gap metabolic acidosis with adequate respiratory compensation (Kussmaul respirations), not a mixed disorder."
+          "explanation": "Winter's predicts 1.5(8) + 8 = 20 +/- 2, so the measured PaCO2 of 20 is exactly appropriate - a pure high-anion-gap metabolic acidosis with adequate respiratory compensation (Kussmaul respirations), not a mixed disorder. Check the internal consistency with Henderson-Hasselbalch: 6.1 + log[8 / (0.03 x 20)] = 7.22, which is the pH this gas must have."
         },
         {
           "scenario": "Salicylate overdose: pH 7.44, HCO3- 14, PaCO2 21",
