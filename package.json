@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run build:baseline && npm run build:data && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "build:data": "node scripts/build-data.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:baseline": "tsx scripts/build-baseline.mjs"
   },
   "dependencies": {
     "react": "^19.2.8",

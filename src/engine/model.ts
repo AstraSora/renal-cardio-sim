@@ -1,3 +1,4 @@
+import baselineJson from './baseline.json'
 import type { Params, SimState } from './types'
 import {
   BODY_SURFACE_AREA,
@@ -958,6 +959,18 @@ function sanitize(s: SimState, prev: SimState): SimState {
 // ---------------------------------------------------------------------------
 // Convenience
 // ---------------------------------------------------------------------------
+
+/**
+ * The equilibrated healthy adult, precomputed at build time by
+ * `scripts/build-baseline.mjs`. Settling this state takes several seconds,
+ * which is far too long to spend on first paint; every scenario starts from
+ * the same healthy person, so it is computed once and cached.
+ * `baseline.test.ts` asserts the cached value still matches a fresh
+ * equilibration, so it cannot silently go stale.
+ */
+export function healthyBaseline(): SimState {
+  return { ...(baselineJson as unknown as SimState), t: 0 }
+}
 
 /**
  * Run the model forward until it stops moving, so a scenario starts from a true

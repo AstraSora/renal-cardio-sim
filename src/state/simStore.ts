@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { defaultParams } from '../engine/constants'
-import { equilibrate, step } from '../engine/model'
+import { equilibrate, healthyBaseline, step } from '../engine/model'
 import type { Params, SimState } from '../engine/types'
 import { applyPrescriptions, type ActivePrescription } from '../data/prescribing'
 import { SCENARIO_BY_ID, SCENARIOS, type Scenario } from '../data/scenarios'
@@ -102,7 +102,7 @@ function buildScenario(scenario: Scenario) {
 
   // Start every patient from a settled healthy person so the lesion is the only
   // difference, then let the lesion express itself over its natural time course.
-  let s = equilibrate(defaultParams())
+  let s = healthyBaseline()
   if (scenario.bolus) s = scenario.bolus(s)
   if (scenario.settleMinutes > 0) {
     s = equilibrate(lesionParams, scenario.settleMinutes, s)

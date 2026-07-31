@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CHALLENGES, type Challenge, type Direction } from '../data/challenges'
 import { SCENARIO_BY_ID } from '../data/scenarios'
 import { defaultParams } from '../engine/constants'
-import { equilibrate, step } from '../engine/model'
+import { equilibrate, healthyBaseline, step } from '../engine/model'
 import type { SimState } from '../engine/types'
 import { Panel } from '../ui/primitives'
 import { METRIC_BY_KEY } from '../ui/ranges'
@@ -251,7 +251,7 @@ function runChallenge(c: Challenge): Result {
   const lesion = defaultParams()
   scenario.lesion(lesion)
 
-  let before = equilibrate(defaultParams())
+  let before = healthyBaseline()
   if (scenario.bolus) before = scenario.bolus(before)
   if (scenario.settleMinutes > 0) before = equilibrate(lesion, scenario.settleMinutes, before)
 
